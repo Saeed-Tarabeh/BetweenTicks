@@ -75,3 +75,37 @@ It is judged on honesty and judgment, not length: what you kept, what you change
 - Rejected (and why): I passed on using SampleScene for mechanics tests and kept it unchanged. MechanicsTest is excluded from the Windows build scene list.
 - How I verified it: - How I verified it: I opened MechanicsTest in Unity and verified the geometry layout, the connection between the floor and wall, the open ledge, and the collider configurations. I entered Play Mode and confirmed that all three objects remained stationary and no new Console errors appeared. I checked the Windows build scene list and confirmed that MechanicsTest was excluded. All seven manual checks passed. Acceptance criteria 4–7 remain pending the implementation of the required gameplay systems.
 - Time spent: 30 mins
+
+## 2026-11-30 · Session 4 · Horizontal Movement and Independent Player Physics
+
+- Goal: Plan, implement, and verify HA02 Feature 02 in `MechanicsTest`, establishing horizontal traversal and player physics that can continue during future environmental freeze.
+- Model: Codex (GPT-6).
+- Key prompts (verbatim excerpts from the session):
+  - "Before writing the specification, identify unresolved design decisions and interview me one question at a time. Recommend suitable prototype values when appropriate."
+  - "Preserve the existing bindings in the shared Input Actions asset for potential future use, but restrict gameplay movement to the approved keyboard controls."
+  - "Preserve vertical Rigidbody2D velocity when applying horizontal movement so gravity and future jumping remain unaffected."
+  - "I approve Docs/Specs/PlayerMovement.md."
+  - "Implement Feature 02 — Horizontal Movement and Independent Player Physics strictly according to the approved specification."
+  - "Record only what actually happened and quote my key prompts accurately."
+- What the AI produced: Read the project guidance, HLD, backlog, and Permanent Platforms spec, then inspected `Player/Move` and `MechanicsTest`. After the six design decisions were resolved, the AI wrote `Docs/Specs/PlayerMovement.md` and showed it for approval before implementation. After approval, it created `PlayerController.cs`, which owns movement input, exposes effective horizontal input independently of body velocity, and applies player-driven horizontal speed during `FixedUpdate`. It cloned and filtered the existing `Player/Move` action at runtime so the player could use the approved keys while preserving the shared action and its other bindings. The controller writes only the Rigidbody2D’s horizontal velocity, leaving gravity and vertical velocity under Unity physics with no dependency on environmental time. The AI configured and saved the player and its physics material through the Unity Editor. The existing geometry and camera were left in place.
+  - The AI used virtual keyboard and gamepad input and stepped the controller and Unity 2D physics during Play Mode. It also observed idle settling during normal Play Mode. The final Unity checks passed all eight Player Movement criteria:
+    1. The blue rectangle had the approved bounds, spawn and physics settings, and settled upright on the floor.
+    2. All four approved keys moved at the expected speed, release stopped movement on the next physics step, and vertical keys and virtual gamepad input had no effect.
+    3. Same-direction keys gave normal speed, opposite directions cancelled, and releasing either side restored the remaining direction on the next step.
+    4. The floor supported the player, the wall stopped travel, and the player could reverse away from it. **Permanent Platforms criterion 4 passed.**
+    5. The player walked beneath the full raised platform without sticking or leaving the floor.
+    6. The player fell past the open ledge, could stop or steer horizontally in the air, and continued falling while opposing inputs cancelled. **Permanent Platforms criterion 5 passed.**
+    7. Holding input toward the wall while airborne stopped horizontal travel while the player continued falling and landed upright.
+    8. An Inspector speed of 3 produced 3 units per second in both directions, the Gravity Scale field was editable, and the saved speed stayed at 5.
+  - Unity recompiled after the scene was saved. The Editor Console showed zero errors and zero warnings. The AI supplied manual Play Mode steps for physical input and visual review.
+- Accepted: I approved all six design decisions, approved `Docs/Specs/PlayerMovement.md` before implementation, and accepted the Feature 02 implementation.
+  1. Use A / Left Arrow and D / Right Arrow only, as defined in the HLD. Ignore vertical input and preserve the other shared bindings for future use.
+  2. Opposing directions cancel, same-direction keys count as one, and releasing one side restores the other immediately. Gravity is unaffected. This keeps keyboard input predictable and lets a future environmental time controller read cancelled input as zero when the player is grounded and still.
+  3. Start, stop, and reverse on the next physics step at the same speed on the ground and in the air. Immediate control helps position the player near ledges and steer while falling. Preserving vertical velocity supports gravity and future jumping, and keeping player-driven movement separate leaves room for future passive platform carry.
+  4. Default to 5 Unity units per second in both directions, exposed as a private serialized field. This gives a roughly four-second crossing of a clear 20-unit floor and lets me tune the pace in the Inspector.
+  5. Use a dynamic Rigidbody2D with Inspector-configurable Gravity Scale 1, frozen Z rotation, and a Physics Material 2D with zero friction and bounce. These settings keep the player upright and allow a clean fall against a wall, with gravity available for future jump tuning.
+  6. Use an adjustable blue rectangle sized 0.75 × 0.9 units, with a matching BoxCollider2D, centered at (−4, 0.5). Blue distinguishes the player from the geometry. The spawn gives the player clear floor to start on, and the height fits beneath the raised platform’s 1-unit clearance.
+- Changed (and why): The first automated alignment check compared 3D bounds and failed because the sprite renderer reports depth while the BoxCollider2D has none. The AI inspected the live bounds, corrected the check to compare X and Y, and reran the tests. The player setup required no change.
+- Rejected (and why): No design proposal was rejected. Jumping, grounded state detection, environmental time, moving platforms, death, restart, and camera follow were deferred to keep Feature 02 within the approved scope.
+- How I verified it:I reviewed PlayerController.cs and confirmed that horizontal movement preserves vertical physics and follows the approved specification. I tested the player in Unity Play Mode using all four movement keys, simultaneous and opposing inputs, direction changes, wall collisions, and movement underneath the raised platform. I verified gravity, airborne movement, falling against a wall without sticking, and configurable movement speed through the Inspector. All 12 manual checks passed, with no Console errors or warnings. Permanent Platforms acceptance criteria 4 and 5 were also verified successfully.
+- Time spent: 30 mins
