@@ -56,4 +56,22 @@ It is judged on honesty and judgment, not length: what you kept, what you change
 - Changed (and why): The AI corrected its initial CLI command names from `scene_get_hierarchy`, `console_status`, and `console_get` to `scene get_hierarchy`, `console status`, and `console get` after the server reported the supported syntax. The corrected queries succeeded. The three failed attempts appeared in the Console, which showed no compilation failures or warnings.
 - Rejected (and why): No project instruction or architecture proposal was rejected in this session.
 - How I verified it:I reviewed CLAUDE.md and AGENTS.md and confirmed that the proposed architecture matches the intended game mechanics. I inspected the staged Git diff to ensure that only the intended documentation files were changed. I reviewed the Unity CLI connectivity report. No gameplay testing was performed because no gameplay features have been implemented yet.
-- Time spent: 2 hrs
+- Time spent: 1 hrs
+
+## 2026-11-30 · Session 3 · HA02 planning and Permanent Platforms
+
+- Goal: Set the HA02 implementation order and specify, implement, and verify Feature 01 — Permanent Platforms.
+- Model: Codex (GPT-6).
+- Key prompts (verbatim excerpts from the session):
+  - "Arrange the features in implementation order, prioritizing early verification of the central environmental freeze mechanic and the moving platform passenger problem."
+  - "I approve the proposed HA02 feature breakdown with one change: move Player Jumping immediately after Movement State Detection, before the Environmental Time Controller."
+  - "Use a dedicated test scene named MechanicsTest.unity under Assets/Scenes/."
+  - "Use simple rectangular placeholder sprites and solid 2D colliders. Leave enough unobstructed floor space for horizontal movement tests."
+  - "I approve Docs/Specs/PermanentPlatforms.md."
+  - "Implement Feature 01 strictly according to the approved specification."
+- What the AI produced: The approved HA02 order was permanent platforms, horizontal movement with independent player physics, movement state detection, player jumping, environmental time controller, moving platforms, passenger handling, rotating blades, environmental death detection, automatic restart, manual restart, basic camera, The Awakening, and a provisional ending. The AI wrote `Docs/Specs/PermanentPlatforms.md` for approval before implementation. After approval, it created and saved `Assets/Scenes/MechanicsTest.unity` through the Unity Editor CLI. The approved layout used rectangular placeholder sprites and solid BoxCollider2D components. The floor is 20 × 1 at (0, −0.5), the left wall is 1 × 4 at (−10.5, 2), and the adjustable raised platform is 3 × 0.5 at (4, 1.25). Positions are centers in Unity units. The layout leaves clear floor space for movement and an open ledge on the right. A stationary orthographic camera frames the geometry. The AI reported that criteria 1–3 passed for layout, solid and stationary geometry, and Windows build exclusion. Play Mode produced no new Console errors. Criteria 4–7 remain pending the player controller for ground, wall, and ledge tests, jumping for the raised platform test, and the environmental time controller for collision across time states.
+- Accepted: I approved the revised order, test layout, and feature spec. I accepted the Feature 01 implementation.
+- Changed (and why): I moved jumping immediately after movement state detection so it comes before environmental time. I chose a dedicated MechanicsTest scene so later HA02 features can reuse the same test layout independently of The Awakening.
+- Rejected (and why): I passed on using SampleScene for mechanics tests and kept it unchanged. MechanicsTest is excluded from the Windows build scene list.
+- How I verified it: - How I verified it: I opened MechanicsTest in Unity and verified the geometry layout, the connection between the floor and wall, the open ledge, and the collider configurations. I entered Play Mode and confirmed that all three objects remained stationary and no new Console errors appeared. I checked the Windows build scene list and confirmed that MechanicsTest was excluded. All seven manual checks passed. Acceptance criteria 4–7 remain pending the implementation of the required gameplay systems.
+- Time spent: 30 mins
