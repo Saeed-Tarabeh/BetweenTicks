@@ -1,0 +1,43 @@
+# BETWEEN TICKS · One-page HLD
+
+*The world only moves when you don't.*
+
+**One-line pitch:** A 2D puzzle platformer set in an abandoned mechanical city where the player controls the movement of the environment by moving or standing still.
+
+**Genre · view · platform:** Puzzle platformer · 2D side view · Windows PC · Unity.
+
+## Target experience
+
+The player should feel isolated and curious while exploring a mysterious mechanical city. Solving puzzles should create satisfaction through manipulating time, understanding environmental patterns and carefully planning movement.
+
+## Core loop
+
+Observe → Plan → Manipulate → Traverse. Each completed puzzle brings the player closer to escaping the city.
+
+**Core rule:** The environment freezes during horizontal movement input (even against a wall), jumping or falling. It resumes when the player is grounded and still, including when carried by a moving platform without input. Player physics remain independent; environmental objects retain their state and resume from where they stopped. Frozen hazards remain dangerous. No dedicated time-control button, cooldown or energy meter.
+
+## Win and lose conditions
+
+- **Win:** Complete four connected, handcrafted puzzle rooms and reach the final exit (target playtime: 10–15 minutes).
+- **Lose:** Contact with environmental hazards or falling into a deadly pit instantly restarts the current room. Retries are unlimited; manual restart is available. Restart restores environmental objects to their initial state.
+
+## Controls
+
+- A / Left Arrow — Move left; D / Right Arrow — Move right.
+- Space / W / Up Arrow — Jump.
+- R — Restart current room; Esc — Pause (game and environment freeze).
+
+## Must-have features
+
+- Horizontal movement, jumping, movement state detection, environmental time controller and independent player physics.
+- Permanent platforms, moving platforms and passenger handling, rotating blades, moving doors and environmental death detection.
+- Automatic and manual room restart, four handcrafted puzzle rooms, connecting corridors and basic camera system.
+- Main menu, pause menu and game ending.
+
+## Look and sound
+
+Dark silhouette visuals, atmospheric lighting and abandoned mechanical environments. Subtle ambient music and machinery sound effects reinforce the contrast between a moving and frozen world.
+
+## Out of scope this semester
+
+Combat, AI-controlled enemies, health and limited lives, inventory and collectibles, additional abilities and upgrades, multiplayer, procedural generation, persistent save system, level selection, complex animations, and extensive dialogue and cutscenes.
