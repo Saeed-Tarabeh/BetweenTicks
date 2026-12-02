@@ -20,7 +20,7 @@ The project currently has no gameplay scripts. Use these conventions as the star
 
 ## Workflow
 
-1. Read the relevant feature spec before implementation. Confirm missing requirements or unresolved architecture decisions with the project owner.
+1. Plan from the HLD, Backlog, relevant specs, and existing architecture. Resolve routine technical decisions independently and record the chosen approaches and reasoning in the spec. Ask the project owner one question at a time only for ambiguous or conflicting requirements, significant gameplay or scope changes, changes to existing architecture or approved behavior, or choices with meaningful trade-offs. Present the complete new or revised feature spec for approval before implementing it.
 2. Implement one small working step at a time. Compile in Unity and check the Console before proceeding.
 3. Provide Play Mode steps tied to the spec's acceptance criteria, with expected results and verification status.
 

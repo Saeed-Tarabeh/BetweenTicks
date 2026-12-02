@@ -796,6 +796,7 @@ GameObject:
   - component: {fileID: 1542970662}
   - component: {fileID: 1542970661}
   - component: {fileID: 1542970666}
+  - component: {fileID: 1542970667}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -978,6 +979,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 943161c7d0c48d842ac46a351d968703, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlatformPassengerTransportation
+--- !u!114 &1542970667
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1542970660}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: af001e880839f4845b3f76ebf41e02e0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnvironmentalDeath
+  fallDeathY: -4
 --- !u!1 &1600783727
 GameObject:
   m_ObjectHideFlags: 0
