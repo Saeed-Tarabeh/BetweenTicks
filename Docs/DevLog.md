@@ -454,3 +454,32 @@ It is judged on honesty and judgment, not length: what you kept, what you change
 - Rejected (and why): Manual per-object reset would require separate reset logic for each gameplay system. The approved scene reload restores the saved room through normal initialization. A configurable delay, manual restart input, animations, transitions, audio, and additive room management remain outside Feature 10.
 - How I verified it: I manually verified automatic restart after falling and hazard contact, restoration of authored player and environmental states, repeated restarts, movement and jumping after reload, passenger transportation, environmental time smoothing and restart component disablement and re-enablement. All nine manual checks passed. The AI separately verified the eight acceptance criteria through 62 Editor checks and 22 Windows standalone checks.
 - Time spent: 20 mins
+
+## 2026-12-02 · Session 14 · Manual Room Restart
+
+- Goal: Specify, implement, and verify HA02 Feature 11 so the player can press R to restart the current room, including after death.
+- Model: Codex (GPT-6).
+- Key prompts (verbatim excerpts from the session):
+  - “I approve ManualRoomRestart.md.”
+  - “Reuse RoomRestart.RequestRestart() without introducing another loading mechanism.”
+  - “Prevent repeated restarts when R is held across scene reloads or component re-enablement.”
+  - “Include non-state keyboard events in regression testing.”
+  - “Run the actual executable and report the results and exit code.”
+- What the AI produced: Created `Docs/Specs/ManualRoomRestart.md` and presented the complete specification for approval before implementation. Added `Player/Restart` to the existing Unity Input System asset with a single press-only R binding and initial state checking off. Wired the dedicated `ManualRoomRestartInput` component to the existing `RoomRestart` root. Existing gameplay scripts and input bindings were preserved.
+  - The input component owns a clone of the restart action, subscribes on enable, unsubscribes and disables it on disable, and disposes of it on destruction. It calls `RoomRestart.RequestRestart()` independently of `PlayerController`, so it can request a reload while the player is moving, jumping, passively carried, or dead. Manual and automatic requests share the existing queue and load guard. If R is already held when the action enables, the component waits for release before accepting a fresh press.
+  - All **eight acceptance criteria passed**. Initial automated verification covered **96 Editor checks across 13 reloads** and **32 Windows standalone checks across four reloads**. The standalone executable exited with code 0.
+    1. **Action and wiring.** Verified one restart input component on the existing root and a single press-only R binding. Existing movement and jump actions and bindings matched the original asset.
+    2. **One press, one load.** Verified short taps between physics ticks, held R across reload and re-enablement, quiet release, and one load on the next fresh press.
+    3. **Supported player states.** Verified restart while idle, moving, airborne, passively carried, and dead with `PlayerController` disabled.
+    4. **Shared request guard.** Confirmed coincident death and R produced one load and a fresh press during loading did not queue another. Automatic hazard and fall restarts still worked without R.
+    5. **Restored room state.** Verified the authored player spawn, cleared jump and carrier state, initial platform position and direction, blade pose, and a fresh environmental grace period and ramp.
+    6. **Availability and recovery.** Verified bounded diagnostics for missing or invalid references, quiet disablement, and recovery after correction and a fresh press.
+    7. **Editor and Windows.** Verified Editor Play Mode with `MechanicsTest` excluded from the normal Windows build and ran the temporary standalone executable with a test-only scene list.
+    8. **Features 01–10 regressions.** Verified solid geometry, movement and opposing inputs, jumping, grounding and gravity, environmental freeze and resumption, passive carry, blade motion, death, and automatic restart.
+  - After the held-key correction, **35 additional Editor regression checks passed across six reloads**. The final Windows executable passed **35 regression checks across seven reloads** and exited with **code 0**. The suites exercised text and configuration events while R was blocked, full-state and delta-state input, release and a fresh press in the same update, and observer cleanup after release, disablement, and reload. The Windows run included five held-R manual reload cycles and an automatic reload with R held. There were no duplicate reloads or stale observers.
+  - The AI removed the temporary builds, fixtures, and instrumentation and restored incidental Unity settings changes. The original Windows build configuration still lists only `SampleScene`. Unity recompiled successfully after cleanup, and the final Console showed **zero errors or warnings**.
+- Accepted: I approved the complete specification before implementation. The HLD's R input uses the existing room restart mechanism, and a held key must be released before it can request another restart.
+- Changed (and why): Physical held-R testing exposed an `ArgumentException`. The full Editor stack trace showed that `ObserveRelease()` called `ReadValueFromEvent()` on a keyboard `TEXT` event. The earlier simulated keyboard tests sent state events only, so they never exercised that path. The AI restricted key-state reads to `StateEvent` and `DeltaStateEvent`, preserving release-before-rearm and a fresh press in the same input update. I then completed five consecutive held-R restart cycles with a physical keyboard and observed no Console errors or warnings.
+- Rejected (and why): Separate scene-loading logic would duplicate Feature 10's queue, guard, and room reset. Restart UI, menus, configurable keybindings, controller bindings, and animations remain outside Feature 11.
+- How I verified it: I manually tested R-based room restart, including holding R across reloads. I discovered an ArgumentException during held-key testing and reported it to the AI. After the correction, I repeated the held-key, release and fresh-press tests successfully without Console errors or warnings. The AI additionally verified the corrected implementation through Editor and Windows standalone regression tests.
+- Time spent: 20 minutes.

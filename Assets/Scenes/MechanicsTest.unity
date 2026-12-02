@@ -266,6 +266,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1038428409}
   - component: {fileID: 1038428410}
+  - component: {fileID: 1038428411}
   m_Layer: 0
   m_Name: RoomRestart
   m_TagString: Untagged
@@ -301,6 +302,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::RoomRestart
   playerDeath: {fileID: 1542970667}
+--- !u!114 &1038428411
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1038428408}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: feb64e896ee3b8441b3196f85f6214bf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ManualRoomRestartInput
+  restartAction: {fileID: -7324771289632014386, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
 --- !u!1 &1194749612
 GameObject:
   m_ObjectHideFlags: 0
