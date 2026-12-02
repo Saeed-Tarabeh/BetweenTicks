@@ -483,3 +483,38 @@ It is judged on honesty and judgment, not length: what you kept, what you change
 - Rejected (and why): Separate scene-loading logic would duplicate Feature 10's queue, guard, and room reset. Restart UI, menus, configurable keybindings, controller bindings, and animations remain outside Feature 11.
 - How I verified it: I manually tested R-based room restart, including holding R across reloads. I discovered an ArgumentException during held-key testing and reported it to the AI. After the correction, I repeated the held-key, release and fresh-press tests successfully without Console errors or warnings. The AI additionally verified the corrected implementation through Editor and Windows standalone regression tests.
 - Time spent: 20 minutes.
+
+## 2026-12-02 · Session 15 · Basic Camera
+
+- Goal: Give HA02 Feature 12 a stable side view of the entire `MechanicsTest` puzzle so the player can read routes and observe moving platforms and hazards. Establish a framing approach for The Awakening.
+- Model: Codex (GPT-6).
+- Key prompts (verbatim excerpts from the session):
+  - “Prioritize puzzle readability and simplicity.”
+  - “I approve BasicCamera.md and the fixed orthographic camera approach.”
+  - “Reuse the existing Inspection Camera.”
+  - “Test all five specified resolutions and compare measured viewport bounds against the specification.”
+  - “Provide screenshots of the room at 16:9 and 4:3 for visual review.”
+- What the AI produced: Created [BasicCamera.md](Specs/BasicCamera.md) and presented the full specification for approval before implementation. Reused the existing fixed orthographic `Inspection Camera` through Unity, with position **(1.25, 1, −10)**, rotation **(0°, 0°, 0°)**, and orthographic size **9.5**. Inspector settings provide the framing without a dedicated camera script. The existing URP 2D renderer, viewport, background, AudioListener, gameplay systems, and room geometry were preserved.
+  - All **six acceptance criteria passed**, with **44 automated checks** in the final Editor Play Mode run.
+    1. **Camera setup.** Confirmed one enabled orthographic camera, the authored pose and size, a full viewport, the existing URP configuration, and one AudioListener.
+    2. **Puzzle visibility.** The full core puzzle fit at 4:3 and wider, including the spawn, wall, floor, raised platform, moving platform path and rider clearance, full blade sweep, and right ledge. At 16:9 and 4:3, both platform endpoints and the blade's horizontal and vertical passes were observed in frame.
+    3. **Resolution and aspect.** All measured viewport edges were within **0.01 world units** of the specification. Switching Game View resolutions during Play Mode preserved the center and 19-unit vertical span.
+    4. **Fall visibility.** The held-right ledge fall reached the detected death pose at **(15.20002, −4.14962)**. The full player sprite stayed visible through detection at 16:10 and 16:9, with minimum edge clearance of **0.875 units** and **2.564 units**, respectively. At 4:3, the ledge departure and initial descent were visible before continued rightward travel took the player out of frame.
+    5. **Fixed framing during gameplay.** The camera pose, size, and projection of fixed geometry stayed constant at the same viewport size during movement, jumping, landing, and passive carry, through Frozen, Grace Period, Accelerating, and Full Speed.
+    6. **Restart and regression.** The first rendered frame after automatic and R restarts used the same framing and one active camera and AudioListener. Movement, solid collision, jumping, carry, blade motion, smoothing, hazards, and both restart paths passed their regression checks.
+
+    | Game View resolution | Aspect | Measured X bounds | Measured Y bounds |
+    |---|---|---|---|
+    | 1280 × 720 | 16:9 | −15.63889 to 18.13889 | −8.50000 to 10.50000 |
+    | 1920 × 1080 | 16:9 | −15.63889 to 18.13889 | −8.50000 to 10.50000 |
+    | 1280 × 800 | 16:10 | −13.95000 to 16.45000 | −8.50000 to 10.50000 |
+    | 1024 × 768 | 4:3 | −11.41667 to 13.91667 | −8.50000 to 10.50000 |
+    | 2520 × 1080 | 21:9 | −20.91667 to 23.41667 | −8.50000 to 10.50000 |
+
+  - Created two Game View screenshots for visual review. [16:9 at 1920 × 1080](BasicCamera-16x9.png) and [4:3 at 1024 × 768](BasicCamera-4x3.png).
+  - Removed the temporary probe and fixtures, restored the original Game View settings, and confirmed that `MechanicsTest` remained excluded from the normal Windows scene list. Unity recompiled successfully, and the final Console showed **zero errors or warnings**.
+- Accepted: I approved the complete specification and the fixed, room-owned orthographic view before implementation. At 4:3, an extended fall beyond the right ledge may leave the frame before death. Death remains governed by the world-space boundary. Future puzzle rooms can author their own framing in the Inspector.
+- Changed (and why): The initial verification probe logged seven errors during Game View preset removal because it passed custom-list indices where Unity expected indices in the full list. The AI corrected the probe to use full-list indices, removed the temporary presets, and reran verification successfully. The saved camera settings required no correction.
+- Rejected (and why): A fixed shot keeps the puzzle visible while the player plans a move. Camera follow, runtime zoom, letterboxing, corridor cameras, shake, and transitions remain outside Feature 12.
+- How I verified it: I manually confirmed puzzle visibility at 16:9 and 4:3, stationary camera framing during movement, jumping and passenger transportation, player visibility during ledge falls at 16:9, and consistent framing after automatic and manual restarts. All five manual checks passed without unexpected Console errors or warnings. The AI additionally completed 44 automated checks across all six acceptance criteria.
+- Time spent: 20 minutes.
