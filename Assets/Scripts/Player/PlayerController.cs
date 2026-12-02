@@ -21,6 +21,13 @@ public sealed class PlayerController : MonoBehaviour
     private InputAction keyboardJump;
     private bool jumpRequested;
     private readonly List<ContactPoint2D> contacts = new(8);
+    private MovingPlatform carrier;
+    private Rigidbody2D previousCarryBody;
+    private float previousVerticalCarry;
+    private Vector2 solvedCarrierVelocity;
+    private bool hasSolvedCarrierVelocity;
+    private float horizontalCommand;
+    private bool carryPending;
 
     public float EffectiveHorizontalInput => keyboardMove.ReadValue<Vector2>().x;
     public bool IsGrounded { get; private set; }
@@ -67,6 +74,8 @@ public sealed class PlayerController : MonoBehaviour
         keyboardJump.Disable();
         jumpRequested = false;
         IsGrounded = false;
+        carrier = null;
+        carryPending = false;
     }
 
     private void OnDestroy()
@@ -83,8 +92,11 @@ public sealed class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        IsGrounded = HasGroundSupport();
-        body.linearVelocityX = EffectiveHorizontalInput * movementSpeed;
+        RefreshGroundSupport();
+        RemovePreviousVerticalCarry();
+        horizontalCommand = EffectiveHorizontalInput * movementSpeed;
+        body.linearVelocityX = horizontalCommand;
+        carryPending = carrier != null;
 
         if (!jumpRequested)
             return;
@@ -95,14 +107,50 @@ public sealed class PlayerController : MonoBehaviour
 
         body.linearVelocityY = jumpSpeed;
         IsGrounded = false;
+        carrier = null;
+        carryPending = false;
     }
 
-    private bool HasGroundSupport()
+    internal void ApplyPassengerTransportation()
     {
-        if (playerCollider == null)
-            return false;
+        if (!carryPending || !isActiveAndEnabled)
+            return;
 
-        int contactCount = playerCollider.GetContacts(contacts);
+        carryPending = false;
+        if (!IsGrounded || carrier == null || !carrier.CanCarryPassengers)
+        {
+            carrier = null;
+            return;
+        }
+
+        Vector2 velocity = carrier.PassengerVelocity;
+        body.linearVelocity = new Vector2(horizontalCommand + velocity.x, velocity.y);
+        previousVerticalCarry = velocity.y;
+        previousCarryBody = carrier.PassengerBody;
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision) => CaptureSolvedCarrierVelocity();
+
+    private void OnCollisionStay2D(Collision2D collision) => CaptureSolvedCarrierVelocity();
+
+    private void CaptureSolvedCarrierVelocity()
+    {
+        if (previousCarryBody == null)
+            return;
+
+        // The platform can be stopped between this solved contact and the next support check.
+        solvedCarrierVelocity = previousCarryBody.linearVelocity;
+        hasSolvedCarrierVelocity = true;
+    }
+
+    private void RefreshGroundSupport()
+    {
+        IsGrounded = false;
+        contacts.Clear();
+        int contactCount = playerCollider != null ? playerCollider.GetContacts(contacts) : 0;
+        MovingPlatform bestCarrier = null;
+        float bestNormalY = 0f;
+        bool keepCarrier = false;
         for (int i = 0; i < contactCount; i++)
         {
             ContactPoint2D contact = contacts[i];
@@ -112,14 +160,63 @@ public sealed class PlayerController : MonoBehaviour
             Rigidbody2D supportBody = contact.rigidbody == body
                 ? contact.otherRigidbody
                 : contact.rigidbody;
-            Vector2 supportVelocity = supportBody != null
-                ? supportBody.GetPointVelocity(contact.point)
-                : Vector2.zero;
+            Vector2 supportVelocity = Vector2.zero;
+            if (supportBody != null)
+            {
+                supportVelocity = hasSolvedCarrierVelocity && supportBody == previousCarryBody
+                    ? solvedCarrierVelocity
+                    : supportBody.GetPointVelocity(contact.point);
+            }
             Vector2 relativeVelocity = body.GetPointVelocity(contact.point) - supportVelocity;
-            if (Vector2.Dot(relativeVelocity, contact.normal) <= GroundSeparationSpeedTolerance)
-                return true;
+            if (Vector2.Dot(relativeVelocity, contact.normal) > GroundSeparationSpeedTolerance)
+                continue;
+
+            IsGrounded = true;
+            MovingPlatform platform = supportBody != null ? supportBody.GetComponent<MovingPlatform>() : null;
+            if (platform == null)
+            {
+                carrier = null;
+                return;
+            }
+
+            if (!platform.CanCarryPassengers)
+                continue;
+
+            keepCarrier |= platform == carrier;
+            float normalY = contact.normal.y;
+            if (bestCarrier == null || normalY > bestNormalY ||
+                (normalY == bestNormalY && platform.GetInstanceID() < bestCarrier.GetInstanceID()))
+            {
+                bestCarrier = platform;
+                bestNormalY = normalY;
+            }
         }
 
-        return false;
+        if (!keepCarrier)
+            carrier = bestCarrier;
+    }
+
+    private void RemovePreviousVerticalCarry()
+    {
+        hasSolvedCarrierVelocity = false;
+        Rigidbody2D carryBody = previousCarryBody;
+        previousCarryBody = null;
+        if (previousVerticalCarry == 0f)
+            return;
+
+        // An opposing solid contact can already have stopped the carry in the solver.
+        foreach (ContactPoint2D contact in contacts)
+        {
+            Rigidbody2D other = contact.rigidbody == body ? contact.otherRigidbody : contact.rigidbody;
+            if (other != carryBody && contact.normalImpulse > 0f &&
+                contact.normal.y * previousVerticalCarry < 0f)
+            {
+                previousVerticalCarry = 0f;
+                return;
+            }
+        }
+
+        body.linearVelocityY -= previousVerticalCarry;
+        previousVerticalCarry = 0f;
     }
 }

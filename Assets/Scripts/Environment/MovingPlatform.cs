@@ -17,6 +17,12 @@ public sealed class MovingPlatform : MonoBehaviour
     private bool arrivalStepRequested;
     private bool warnedAboutConfiguration;
 
+    internal bool CanCarryPassengers => isActiveAndEnabled && HasValidMotionConfiguration();
+
+    internal Vector2 PassengerVelocity => body.linearVelocity;
+
+    internal Rigidbody2D PassengerBody => body;
+
     private void Awake()
     {
         body = GetComponent<Rigidbody2D>();
