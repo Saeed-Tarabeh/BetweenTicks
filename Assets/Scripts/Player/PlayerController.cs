@@ -3,6 +3,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 [RequireComponent(typeof(Rigidbody2D))]
+[DefaultExecutionOrder(-100)]
 public sealed class PlayerController : MonoBehaviour
 {
     private const float MinimumGroundNormalY = 0.7f;
