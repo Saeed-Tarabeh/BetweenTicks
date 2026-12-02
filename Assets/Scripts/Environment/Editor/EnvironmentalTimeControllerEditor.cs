@@ -13,7 +13,8 @@ public sealed class EnvironmentalTimeControllerEditor : Editor
         var controller = (EnvironmentalTimeController)target;
         using (new EditorGUI.DisabledScope(true))
         {
-            EditorGUILayout.Toggle(nameof(EnvironmentalTimeController.IsRunning), controller.IsRunning);
+            EditorGUILayout.FloatField("Speed Multiplier", controller.SpeedMultiplier);
+            EditorGUILayout.TextField("Status", ObjectNames.NicifyVariableName(controller.State.ToString()));
         }
     }
 

@@ -13,8 +13,8 @@ BetweenTicks is a Windows 2D puzzle platformer set in an abandoned mechanical ci
 The project currently has no gameplay scripts. Use these conventions as the starting point for approved feature specs.
 
 - A player controller owns input, grounding, jumping and `Rigidbody2D` movement. Player physics keep running during environmental freeze.
-- One environmental time controller reads player state. Freeze on horizontal input (even against a wall), jumping or falling. Resume when grounded and still. Passive platform carry counts as still while grounded and without movement input.
-- Moving platforms and blades each own their motion and advance only while environmental time runs. Preserve their motion progress while frozen and keep hazard collision active. Keep passenger transport and room reset separate from the freeze decision.
+- One environmental time controller reads player state and owns the normalized speed multiplier. Freeze on effective horizontal input, including against a wall, or when airborne. Continuous grounded idle starts the grace period and smoothstep ramp defined in Feature 08.5. Passive platform carry with zero effective input counts as idle.
+- Moving platforms and blades own their motion and use the shared current-tick multiplier. Hold motion at zero, retain motion progress, and keep hazard collision active. Apply passenger transport using the platform’s actual current-tick velocity. Keep passenger transport and room reset separate from the environmental time decision.
 - Group scripts by feature under `Assets/Scripts/`. Give each component one responsibility. Match script filenames to class names, use PascalCase for types and methods, and camelCase for private fields.
 - Expose designer-tunable values such as speed, jump strength and travel distance as private serialized fields on the owning component. Use values from the approved spec.
 

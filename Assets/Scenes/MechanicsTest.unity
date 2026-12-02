@@ -1390,6 +1390,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnvironmentalTimeController
   player: {fileID: 1542970661}
+  idleGracePeriod: 0.06
+  accelerationDuration: 0.5
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

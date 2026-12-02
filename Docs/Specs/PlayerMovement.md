@@ -14,7 +14,7 @@ Use a dynamic `Rigidbody2D` with Z rotation frozen and an Inspector-configurable
 
 Use an adjustable blue rectangular placeholder in `MechanicsTest`, initially **0.75 × 0.9 Unity units** and centered at **(−4, 0.5)**. The player settles onto the floor at spawn and can walk underneath the existing raised platform. Use the existing fixed inspection camera and permanent geometry.
 
-Keep effective horizontal input available independently of actual body velocity. A later movement-state feature can distinguish blocked input at a wall from a grounded, stationary player holding opposing directions. In the latter case, effective input is zero and the future environmental time controller should let the environment run. Keep player physics independent of environmental time and leave room for later grounding, jumping, and passive platform carry by keeping player-driven horizontal motion distinct from future platform displacement.
+Keep effective horizontal input available independently of actual body velocity. A later movement-state feature can distinguish blocked input at a wall from a grounded, stationary player holding opposing directions. Opposing directions produce zero effective input and make a supported player eligible for the idle grace period and ramp defined in Feature 08.5. Keep player physics independent of environmental time and leave room for later grounding, jumping, and passive platform carry by keeping player-driven horizontal motion distinct from future platform displacement.
 
 ## Acceptance criteria
 

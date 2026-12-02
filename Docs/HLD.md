@@ -14,7 +14,7 @@ The player should feel isolated and curious while exploring a mysterious mechani
 
 Observe → Plan → Manipulate → Traverse. Each completed puzzle brings the player closer to escaping the city.
 
-**Core rule:** The environment freezes during horizontal movement input (even against a wall), jumping or falling. It resumes when the player is grounded and still, including when carried by a moving platform without input. Player physics remain independent; environmental objects retain their state and resume from where they stopped. Frozen hazards remain dangerous. No dedicated time-control button, cooldown or energy meter.
+**Core rule:** The environment freezes immediately on effective horizontal input, even against a wall, or when the player jumps or falls. Continuous grounded stillness starts a short grace period followed by a smooth return to full environmental speed. The player counts as still while carried by a platform with zero effective input. Player physics remain independent. Environmental objects resume from their retained positions and motion progress, and frozen hazards remain dangerous. The mechanic uses no dedicated time-control button, cooldown or energy meter.
 
 ## Win and lose conditions
 

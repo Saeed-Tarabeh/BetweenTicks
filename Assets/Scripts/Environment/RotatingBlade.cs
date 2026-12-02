@@ -35,14 +35,13 @@ public sealed class RotatingBlade : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (!HasValidConfiguration() || environmentalTimeController == null ||
-            !environmentalTimeController.IsRunning)
+        if (!HasValidConfiguration() || environmentalTimeController == null)
         {
             StopRotation();
             return;
         }
 
-        body.angularVelocity = angularSpeed;
+        body.angularVelocity = angularSpeed * environmentalTimeController.SpeedMultiplier;
     }
 
     private bool HasValidConfiguration()

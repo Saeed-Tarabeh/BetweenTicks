@@ -32,6 +32,7 @@ public sealed class PlayerController : MonoBehaviour
     public float EffectiveHorizontalInput => keyboardMove.ReadValue<Vector2>().x;
     public bool IsGrounded { get; private set; }
     public bool HasHorizontalInput => EffectiveHorizontalInput != 0f;
+    internal uint DisableCount { get; private set; }
 
     private void Awake()
     {
@@ -69,6 +70,7 @@ public sealed class PlayerController : MonoBehaviour
 
     private void OnDisable()
     {
+        DisableCount++;
         keyboardMove.Disable();
         keyboardJump.performed -= OnJumpPressed;
         keyboardJump.Disable();

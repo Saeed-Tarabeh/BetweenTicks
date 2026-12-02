@@ -1,4 +1,4 @@
-﻿# Feature 01 — Permanent Platforms
+# Feature 01 — Permanent Platforms
 
 ## Goal
 
@@ -36,7 +36,7 @@ Keep the floor open between the wall and the raised platform. Leave the space be
 
 ### Requires the player controller and environmental time
 
-7. **Collision across time states.** Starting grounded and idle on the floor with environmental time running, walk into the left wall, continue holding input briefly, then release it. Confirm the running, frozen, and resumed states using the time controller. All three rectangles retain their transforms and enabled colliders throughout. The floor supports the player and the wall blocks movement during the freeze.
+7. **Collision across time states.** Starting grounded and idle on the floor with environmental time running, walk into the left wall, continue holding input briefly, then release it. Use the controller to observe Full Speed, Frozen, Grace Period, Accelerating, and Full Speed in that order while checking that the permanent geometry stays stationary and solid. All three rectangles retain their transforms and enabled colliders throughout. The floor supports the player and the wall blocks movement during the freeze.
 
 ## Edge cases
 

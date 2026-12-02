@@ -65,7 +65,8 @@ public sealed class MovingPlatform : MonoBehaviour
         }
         arrivalStepRequested = false;
 
-        if (environmentalTimeController == null || !environmentalTimeController.IsRunning ||
+        float multiplier = environmentalTimeController != null ? environmentalTimeController.SpeedMultiplier : 0f;
+        if (multiplier == 0f ||
             speed == 0f || start.Equals(destination))
         {
             StopMotion();
@@ -74,7 +75,7 @@ public sealed class MovingPlatform : MonoBehaviour
 
         Vector2 remaining = target - position;
         float distance = remaining.magnitude;
-        float step = speed * Time.fixedDeltaTime;
+        float step = speed * Time.fixedDeltaTime * multiplier;
         arrivalStepRequested = distance <= step;
         Vector2 displacement = arrivalStepRequested ? remaining : remaining * (step / distance);
         body.linearVelocity = displacement / Time.fixedDeltaTime;

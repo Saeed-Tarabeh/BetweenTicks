@@ -14,7 +14,7 @@ Effort: S = Small, M = Medium, L = Large. Estimates are relative, not measured d
 | Horizontal movement | Must | Basic traversal | S |
 | Player jumping | Must | Essential platforming | S |
 | Movement state detection | Must | Determines environmental time | M |
-| Environmental time controller | Must | Core game mechanic | M |
+| Environmental time controller | Must | Core mechanic with immediate freeze and smooth resumption after continuous grounded idle | M |
 | Independent player physics | Must | Player moves while the world is frozen | M |
 | Permanent platforms | Must | Basic level geometry | S |
 | Moving platforms | Must | Core timing puzzles | M |
@@ -68,10 +68,12 @@ What has to be playable by each deadline. Musts come first.
 
 | Deadline | What must be playable | Backlog items |
 |---|---|---|
-| Home Assignment 02 · Prototype · Lesson 7 | Core loop playable from start to end, with at least one complete puzzle and a provisional ending; placeholder assets are fine. | Horizontal movement, jumping, movement state detection, environmental time controller, independent player physics, permanent and moving platforms, passenger handling, rotating blades, environmental death detection, automatic and manual room restart, basic camera, initial puzzle and ending. |
+| Home Assignment 02 · Prototype · Lesson 7 | Core loop playable from start to end, with at least one complete puzzle and a provisional ending; placeholder assets are fine. | Horizontal movement, jumping, movement state detection, environmental time controller with Feature 08.5 environmental time smoothing, independent player physics, permanent and moving platforms, passenger handling, rotating blades, environmental death detection, automatic and manual room restart, basic camera, initial puzzle and ending. |
 | Home Assignment 03 · Agentic Workflow · Lesson 10 | All four connected puzzle rooms and complete gameplay flow from menu to ending. | Moving doors, remaining puzzle rooms, connecting corridors, main menu, pause menu and final gameplay ending; stabilize existing Musts. |
 | Home Assignment 04 · Generative Assets · Lesson 12 | AI-made visuals, music, SFX and UI integrated into the playable game. | Silhouette art, mechanical city environments, atmospheric lighting, ambient soundtrack, machinery and movement SFX, UI assets and world-state visual feedback. |
 | Final Project · 3 days before Lesson 14 | Every Must done. A finished, tested Windows game. | All 19 Musts complete and verified; remaining Shoulds and Coulds only as time permits. |
+
+HA02 implementation order places Feature 08.5 — Environmental Time Smoothing after Feature 08 — Rotating Blades and before Feature 09 — Environmental Death Detection.
 
 **Course deliverables:** HA02 includes `AGENTS.md` (in place of `CLAUDE.md`), feature specifications, a Windows build and the updated Dev Log. HA03 includes the agentic workflow, planning/implementation/review skills and an additional custom skill or Editor tool. HA04 includes asset provenance. The final project includes a tested build and a backup demonstration video.
 
