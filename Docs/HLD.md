@@ -18,21 +18,26 @@ Observe → Plan → Manipulate → Traverse. Each completed puzzle brings the p
 
 ## Win and lose conditions
 
-- **Win:** Complete four connected, handcrafted puzzle rooms and reach the final exit (target playtime: 10–15 minutes).
-- **Lose:** Contact with environmental hazards or falling into a deadly pit instantly restarts the current room. Retries are unlimited; manual restart is available. Restart restores environmental objects to their initial state.
+- **HA02 win:** Reach the green doorway in The Awakening. The completion overlay appears, the player and machinery stop, and R replays the room.
+- **Semester win target:** Complete four connected, handcrafted puzzle rooms and reach the final exit. Target playtime is 10–15 minutes.
+- **Lose:** Contact with environmental hazards or falling into a deadly pit automatically restarts the current room. Retries are unlimited. Restart restores environmental objects to their initial state.
 
 ## Controls
 
 - A / Left Arrow — Move left; D / Right Arrow — Move right.
 - Space / W / Up Arrow — Jump.
-- R — Restart current room; Esc — Pause (game and environment freeze).
+- R — Restart the current room or replay after completion.
+- Esc — Pause the game and environment, planned for HA03.
 
-## Must-have features
+## Implemented in HA02
 
 - Horizontal movement, jumping, movement state detection, environmental time controller and independent player physics.
-- Permanent platforms, moving platforms and passenger handling, rotating blades, moving doors and environmental death detection.
-- Automatic and manual room restart, four handcrafted puzzle rooms, connecting corridors and basic camera system.
-- Main menu, pause menu and game ending.
+- Permanent and moving platforms, passenger transportation, rotating blades, and environmental death detection.
+- Automatic and manual room restart, a fixed room camera, The Awakening, and a provisional ending with replay.
+
+## Future semester scope
+
+Moving doors, three more puzzle rooms, connecting corridors, main and pause menus, and the final ending are planned for HA03. HA04 adds the final visual and audio treatment described below.
 
 ## Look and sound
 

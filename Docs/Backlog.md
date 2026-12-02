@@ -64,18 +64,20 @@ Effort: S = Small, M = Medium, L = Large. Estimates are relative, not measured d
 
 ## Scope plan
 
-What has to be playable by each deadline. Musts come first.
+The MoSCoW priorities describe the semester game. The HA02 row records the implemented prototype. The later rows describe planned work.
 
 | Deadline | What must be playable | Backlog items |
 |---|---|---|
-| Home Assignment 02 · Prototype · Lesson 7 | Core loop playable from start to end, with at least one complete puzzle and a provisional ending; placeholder assets are fine. | Horizontal movement, jumping, movement state detection, environmental time controller with Feature 08.5 environmental time smoothing, independent player physics, permanent and moving platforms, passenger handling, rotating blades, environmental death detection, automatic and manual room restart, basic camera, initial puzzle and ending. |
+| Home Assignment 02 · Prototype · Lesson 7 | Implemented. The Awakening is playable from spawn to provisional completion, with R replay and placeholder presentation. | Horizontal movement, jumping, movement state detection, environmental time controller with Feature 08.5 environmental time smoothing, independent player physics, permanent and moving platforms, passenger handling, rotating blades, environmental death detection, automatic and manual room restart, fixed camera, The Awakening and provisional ending. |
 | Home Assignment 03 · Agentic Workflow · Lesson 10 | All four connected puzzle rooms and complete gameplay flow from menu to ending. | Moving doors, remaining puzzle rooms, connecting corridors, main menu, pause menu and final gameplay ending; stabilize existing Musts. |
 | Home Assignment 04 · Generative Assets · Lesson 12 | AI-made visuals, music, SFX and UI integrated into the playable game. | Silhouette art, mechanical city environments, atmospheric lighting, ambient soundtrack, machinery and movement SFX, UI assets and world-state visual feedback. |
 | Final Project · 3 days before Lesson 14 | Every Must done. A finished, tested Windows game. | All 19 Musts complete and verified; remaining Shoulds and Coulds only as time permits. |
 
 HA02 implementation order places Feature 08.5 — Environmental Time Smoothing after Feature 08 — Rotating Blades and before Feature 09 — Environmental Death Detection.
 
-**Course deliverables:** HA02 includes `AGENTS.md` (in place of `CLAUDE.md`), feature specifications, a Windows build and the updated Dev Log. HA03 includes the agentic workflow, planning/implementation/review skills and an additional custom skill or Editor tool. HA04 includes asset provenance. The final project includes a tested build and a backup demonstration video.
+**Course deliverables.** HA02 requires root `CLAUDE.md`, feature specifications, a Windows build, and the updated Dev Log. The repository also keeps `AGENTS.md` to direct Codex to `CLAUDE.md`. HA03 includes the agentic workflow, planning/implementation/review skills and an additional custom skill or Editor tool. HA04 includes asset provenance. The final project includes a tested build and a backup demonstration video.
+
+Lesson 6 lists tests for one core system in its class checklist. Whether HA02 requires a committed automated suite remains unconfirmed.
 
 ## Puzzle room progression
 
@@ -86,6 +88,6 @@ HA02 implementation order places Feature 08.5 — Environmental Time Smoothing a
 | 3 — The Trap | Freeze dangerous moving machinery at safe positions to traverse the room. |
 | 4 — The Last Tick | Combine previously learned mechanics to reach the final exit. |
 
-Rooms are connected by short corridors. Target total playtime: 10–15 minutes.
+The Awakening is implemented in HA02. Rooms 2–4 and the short connecting corridors are planned for HA03. The semester target is 10–15 minutes total.
 
 **Riskiest Must, and my plan B:** The environmental time controller and its interaction with independent player physics and moving-platform passengers are the greatest risk. The player must remain controllable when the environment freezes, be carried by platforms without freezing them, and see moving objects resume from the same state. Avoid freezing Unity's entire physics simulation; use a centralized environmental time controller with individually controlled objects. If complex physics interactions are unreliable, simplify them to predictable scripted movement and simplify puzzle layouts, preserving the core time-control rules and a complete playable game.

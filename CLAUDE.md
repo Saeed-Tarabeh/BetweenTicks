@@ -2,19 +2,18 @@
 
 ## Project
 
-BetweenTicks is a Windows 2D puzzle platformer set in an abandoned mechanical city. The world only moves when the player stands still.
+BetweenTicks is a Windows 2D puzzle platformer set in an abandoned mechanical city. HA02 ships The Awakening and its provisional ending. Keep SampleScene and MechanicsTest out of the build.
 
 - Unity 6000.3.28f1, Universal 2D template 6.1.6, URP 17.3.0 with the 2D Renderer.
 - Input System Package only (1.20.1). Use the project's Input Actions asset.
-- Read `Docs/HLD.md` for gameplay rules and `Docs/Backlog.md` for scope. HA02 targets one complete playable puzzle with a provisional ending.
+- Read `Docs/HLD.md` for gameplay rules, `Docs/Backlog.md` for scope, and `Docs/Specs/` for approved behavior and tuning.
 
-## Proposed architecture and conventions
+## Architecture and conventions
 
-The project currently has no gameplay scripts. Use these conventions as the starting point for approved feature specs.
-
-- A player controller owns input, grounding, jumping and `Rigidbody2D` movement. Player physics keep running during environmental freeze.
-- One environmental time controller reads player state and owns the normalized speed multiplier. Freeze on effective horizontal input, including against a wall, or when airborne. Continuous grounded idle starts the grace period and smoothstep ramp defined in Feature 08.5. Passive platform carry with zero effective input counts as idle.
-- Moving platforms and blades own their motion and use the shared current-tick multiplier. Hold motion at zero, retain motion progress, and keep hazard collision active. Apply passenger transport using the platform’s actual current-tick velocity. Keep passenger transport and room reset separate from the environmental time decision.
+- Preserve the fixed-step order: death, completion, player control and grounding, environmental time, platform and blade motion, then passenger transportation.
+- The room owns one environmental time controller. Effective horizontal input or airborne movement freezes the machinery. Grounded idle starts the grace period and smoothstep ramp in Feature 08.5. Passive carry counts as idle. Keep player physics and hazard collision active during environmental freeze.
+- Moving platforms and blades use the same current-tick multiplier and retain their progress during a hold. Passenger transportation uses the platform’s actual current-tick velocity.
+- Death and completion stop the player through separate scene-local components. Automatic death restart and R share the room’s reload path. Reload the authored scene to reset it. Author the fixed camera in the scene.
 - Group scripts by feature under `Assets/Scripts/`. Give each component one responsibility. Match script filenames to class names, use PascalCase for types and methods, and camelCase for private fields.
 - Expose designer-tunable values such as speed, jump strength and travel distance as private serialized fields on the owning component. Use values from the approved spec.
 
@@ -24,7 +23,7 @@ The project currently has no gameplay scripts. Use these conventions as the star
 2. Implement one small working step at a time. Compile in Unity and check the Console before proceeding.
 3. Provide Play Mode steps tied to the spec's acceptance criteria, with expected results and verification status.
 
-Unity CLI is already on Windows PATH at `%LOCALAPPDATA%\Unity\bin\unity.exe`. The Codex sandbox blocks access to it. Use approved execution outside the sandbox. `unity status` verified the Editor connection through Unity Pipeline 1.0.1. Check `unity --help` and `unity list` for supported CLI and Editor commands.
+The Unity CLI is at `%LOCALAPPDATA%\Unity\bin\unity.exe` and connects through Unity Pipeline 1.0.1. Use approved execution if the sandbox blocks it. Check `unity status`, `unity --help`, and `unity list` before driving the Editor.
 
 ## Never do
 
