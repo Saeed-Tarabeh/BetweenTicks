@@ -19,9 +19,24 @@ BetweenTicks is a Windows 2D puzzle platformer set in an abandoned mechanical ci
 
 ## Workflow
 
-1. Plan from the HLD, Backlog, relevant specs, and existing architecture. Resolve routine technical decisions independently and record the chosen approaches and reasoning in the spec. Ask the project owner one question at a time only for ambiguous or conflicting requirements, significant gameplay or scope changes, changes to existing architecture or approved behavior, or choices with meaningful trade-offs. Present the complete new or revised feature spec for approval before implementing it.
-2. Implement one small working step at a time. Compile in Unity and check the Console before proceeding.
-3. Provide Play Mode steps tied to the spec's acceptance criteria, with expected results and verification status.
+Follow this sequence for Home Assignment 03.
+
+1. Select one feature from `Docs/Backlog.md`.
+2. Use `$plan-feature` to write its specification and numbered implementation plan. Record routine technical decisions and their rationale. Ask the owner one question at a time about unresolved requirements or design trade-offs.
+3. Obtain and record explicit owner approval of both documents before implementation. Obtain renewed approval if either changes.
+4. Create a dedicated branch from the intended base for one approved task whose dependencies are complete. Preserve the approved specification and plan when creating the first task branch. Both files belong in that branch and its pull request. They count as in-scope changes, and the owner may commit them separately on that branch before implementation.
+5. Use `$implement-task` to implement only that task in small steps. Recompile in Unity and check the Console after each step.
+6. Use `$write-feature-tests` when new automated tests are appropriate.
+7. Use `$review-task` for independent verification against the approved acceptance criteria.
+8. Return failed reviews to `$implement-task` for correction and repeat independent review.
+9. Complete required owner verification. Provide Play Mode steps, expected results, and verification status tied to the acceptance criteria. Return verification failures for correction and re-review. Resolve blocked checks and obtain a review PASS before proceeding.
+10. Use `$devlog` to document the session.
+11. The owner reviews the diff and log and commits the work.
+12. After the owner commits the completed task, the agent opens one pull request for it as a separate step.
+13. Only the owner reviews and manually merges the pull request.
+14. Begin the next task only after its dependencies are complete.
+
+Never skip required stages, make unauthorized design changes, combine tasks, commit as the agent, push directly to `main`, or merge pull requests as the agent or through automation.
 
 The Unity CLI is at `%LOCALAPPDATA%\Unity\bin\unity.exe` and connects through Unity Pipeline 1.0.1. Use approved execution if the sandbox blocks it. Check `unity status`, `unity --help`, and `unity list` before driving the Editor.
 
