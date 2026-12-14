@@ -597,3 +597,18 @@ Subsequent verification is recorded in [Session 4](#2026-11-30--session-4--horiz
 - Rejected (and why): I kept temporary verification code and debug output out of the release payload. Lesson 6 mentions tests for one core system, but a permanent automated suite as an HA02 submission requirement remains unconfirmed. I did not add a permanent suite on that assumption.
 - How I verified it: I completed all 14 outstanding owner-dependent acceptance-criterion groups in Unity. I extracted the final Windows ZIP into a separate folder and launched BetweenTicks.exe outside Unity. I verified startup, movement, jumping, environmental time control, automatic restart, manual restart, passenger transportation, puzzle completion, completion feedback and replay. All 10 standalone manual checks passed.
 - Time spent: 20 minutes.
+
+## 2026-12-14 · Session 19 · Feature Planning Skill
+
+- **Goal:** Audit the current project and establish the feature planning skill for Home Assignment 03.
+- **Model:** GPT-6.2 Sol.
+- **Key prompts:**
+  - “Perform a read-only audit of the current project to establish our starting point.”
+  - “Create the project-specific `plan-feature` skill for BetweenTicks, following Lesson 7 and Home Assignment 03.”
+  - “After explicit owner approval, update the plan's Approval field to record the approval status and date.”
+- **What the AI produced:** A repository audit, the `plan-feature` skill, a specification template and an implementation plan template.
+- **Accepted:** The planning skill and both templates, adapted to the existing BetweenTicks architecture and specification conventions.
+- **Changed (and why):** Added persistent approval tracking, required renewed approval after specification or plan revisions, and restricted the skill's modifications to the selected feature's specification and plan. These changes prevent unauthorized implementation and scope expansion.
+- **Rejected (and why):** None.
+- **How I verified it:** I reviewed all three files, checked their compliance with the assignment requirements and Lesson 7, and confirmed that `$plan-feature` appears as a project-level skill in a fresh Codex session in VS Code. Structural checks passed, but the bundled validator could not run because PyYAML was unavailable. Full feature planning execution has not yet been tested.
+- **Time spent:** 20 minutes.
