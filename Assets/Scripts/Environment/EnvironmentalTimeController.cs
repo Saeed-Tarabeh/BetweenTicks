@@ -21,13 +21,22 @@ public sealed class EnvironmentalTimeController : MonoBehaviour
     private float evaluatedAccelerationDuration;
     private bool settingsChanged;
     private bool warnedAboutTiming;
-    private double graceElapsed;
-    private double accelerationElapsed;
-    private float speedMultiplier;
-    private ResumptionState state;
+    private readonly EnvironmentalTimeResumption resumption = new();
 
-    public float SpeedMultiplier => HasCurrentEvaluation ? speedMultiplier : 0f;
-    public ResumptionState State => HasCurrentEvaluation ? state : ResumptionState.Frozen;
+    public float SpeedMultiplier => HasCurrentEvaluation ? resumption.SpeedMultiplier : 0f;
+    public ResumptionState State
+    {
+        get
+        {
+            if (!HasCurrentEvaluation)
+                return ResumptionState.Frozen;
+            if (resumption.IsInGracePeriod)
+                return ResumptionState.GracePeriod;
+            if (resumption.SpeedMultiplier == 1f)
+                return ResumptionState.FullSpeed;
+            return resumption.SpeedMultiplier > 0f ? ResumptionState.Accelerating : ResumptionState.Frozen;
+        }
+    }
 
     private bool HasCurrentEvaluation => isActiveAndEnabled && PlayerIsAvailable &&
         player.DisableCount == evaluatedPlayerDisableCount && !settingsChanged && MatchesEvaluation();
@@ -36,14 +45,14 @@ public sealed class EnvironmentalTimeController : MonoBehaviour
 
     private void OnEnable()
     {
-        ResetResumption();
+        resumption.Reset();
         if (player == null)
             Debug.LogWarning("EnvironmentalTimeController needs a PlayerController reference. Environmental time will remain frozen.", this);
     }
 
     private void OnDisable()
     {
-        ResetResumption();
+        resumption.Reset();
     }
 
 #if UNITY_EDITOR
@@ -60,7 +69,7 @@ public sealed class EnvironmentalTimeController : MonoBehaviour
     {
         uint disableCount = PlayerIsAvailable ? player.DisableCount : 0;
         if (settingsChanged || !MatchesEvaluation() || disableCount != evaluatedPlayerDisableCount)
-            ResetResumption();
+            resumption.Reset();
 
         evaluatedPlayer = player;
         evaluatedPlayerDisableCount = disableCount;
@@ -70,7 +79,7 @@ public sealed class EnvironmentalTimeController : MonoBehaviour
 
         if (!IsValidDuration(idleGracePeriod) || !IsValidDuration(accelerationDuration))
         {
-            ResetResumption();
+            resumption.Reset();
             if (!warnedAboutTiming)
             {
                 Debug.LogWarning("EnvironmentalTimeController requires finite, non-negative Idle Grace Period and Acceleration Duration values. Environmental time will remain frozen.", this);
@@ -80,37 +89,10 @@ public sealed class EnvironmentalTimeController : MonoBehaviour
         }
 
         warnedAboutTiming = false;
-        if (!PlayerIsAvailable || !player.IsGrounded || player.HasHorizontalInput)
-        {
-            ResetResumption();
-            return;
-        }
-
-        double step = Time.fixedDeltaTime;
-        if (!ReachedDuration(graceElapsed, idleGracePeriod))
-        {
-            graceElapsed += step;
-            state = ResumptionState.GracePeriod;
-            return;
-        }
-
-        if (state == ResumptionState.FullSpeed)
-            return;
-
-        accelerationElapsed += step;
-        if (ReachedDuration(accelerationElapsed, accelerationDuration))
-        {
-            speedMultiplier = 1f;
-            state = ResumptionState.FullSpeed;
-            return;
-        }
-
-        double progress = accelerationElapsed / accelerationDuration;
-        // Keep the published float in the accelerating range until the
-        // duration boundary, even if the sample itself rounds to 0 or 1.
-        speedMultiplier = Mathf.Clamp((float)(progress * progress * (3d - 2d * progress)),
-            float.Epsilon, 0.99999994f);
-        state = ResumptionState.Accelerating;
+        bool playerAvailable = PlayerIsAvailable;
+        bool grounded = playerAvailable && player.IsGrounded;
+        resumption.Step(playerAvailable, grounded, grounded && player.HasHorizontalInput,
+            Time.fixedDeltaTime, idleGracePeriod, accelerationDuration);
     }
 
     private bool MatchesEvaluation() => ReferenceEquals(player, evaluatedPlayer) &&
@@ -119,16 +101,4 @@ public sealed class EnvironmentalTimeController : MonoBehaviour
 
     private static bool IsValidDuration(float duration) => float.IsFinite(duration) && duration >= 0f;
 
-    // The serialized durations and fixed timestep originate as floats. Allow
-    // their representation error at intended boundaries, using double sums.
-    private static bool ReachedDuration(double elapsed, float duration) =>
-        elapsed >= duration - 1e-6d * duration;
-
-    private void ResetResumption()
-    {
-        graceElapsed = 0d;
-        accelerationElapsed = 0d;
-        speedMultiplier = 0f;
-        state = ResumptionState.Frozen;
-    }
 }
