@@ -627,3 +627,18 @@ Subsequent verification is recorded in [Session 4](#2026-11-30--session-4--horiz
 - **Rejected (and why):** None.
 - **How I verified it:** I reviewed the complete implementation skill against Home Assignment 03 and the relevant lectures. I checked its approval requirements, task isolation, scope restrictions, testing procedure, evidence reporting and Git restrictions. Structural checks and git diff --check passed. I confirmed that Codex recognizes the skill in a fresh session. The bundled validator was unavailable because PyYAML was missing. Actual task implementation through the skill has not yet been tested.
 - **Time spent:** 20 minutes.
+
+## 2026-12-14 ? Session 21 ? Task Review Skill
+
+- **Goal:** Create the BetweenTicks task review skill for Home Assignment 03.
+- **Model:** Codex (GPT-6).
+- **Key prompts:**
+  - ?Create the project-specific `review-task` skill for BetweenTicks, following Home Assignment 03 and the supplied course materials.?
+  - ?Mandatory failed or unverified criteria must prevent a PASS verdict.?
+  - ?Keep pull request creation separate.?
+- **What the AI produced:** Created `.agents/skills/review-task/SKILL.md` after reading the project rules, plan template, implementation skill, Home Assignment 03 and the relevant instructions from Lessons 6 and 7. Confirmed a clean working tree on `ha03/setup-plan-feature` before editing. The skill passed a dependency-free structural check. The bundled validator could not run because PyYAML was unavailable. The new skill was not invoked.
+- **Accepted:** I approved the review-task skill without revisions.
+- **Changed (and why):** No revisions were requested or made after the skill was delivered.
+- **Rejected (and why):** None. No contributions were rejected during this session.
+- **How I verified it:**
+- **Time spent:** 20 minutes.
