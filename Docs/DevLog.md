@@ -687,3 +687,19 @@ Subsequent verification is recorded in [Session 4](#2026-11-30--session-4--horiz
 - **Rejected (and why):** I recorded no rejections of the delivered hooks. The earlier JSON parsing approach was replaced because it could not read the Unity CLI envelope or preserve its diagnostics.
 - **How I verified it:** I confirmed Unity was open with BetweenTicks, reviewed the scripts, approved installation for live testing, and reported selecting “Trust all hooks and continue” and launching with `--no-daemon`. The AI ran the inventory and live checks, observed the PowerShell guard blocks and allowed text control, captured the deliberate compilation error and recovery, and observed the automatic Stop diagnostic. The AI reproduced the `apply_patch` gap and checked that the temporary files were removed and Unity was compiled and ready. I accept the hooks on that evidence. A passing Edit Mode run and automatic execution in the VS Code extension remain unverified.
 - **Time spent:** 20 minutes (estimate).
+
+## 2026-12-14 · Session 24 · Feature Test Writing Skill
+
+- **Goal:** Add the project-specific `write-feature-tests` skill for Home Assignment 03.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - “Create the additional project-specific `write-feature-tests` skill for BetweenTicks to satisfy Home Assignment 03.”
+  - “Respect the documented Codex hook limitations and explicitly verify compilation and test execution when automatic hooks are unavailable.”
+  - “Create the skill only. Do not write actual tests yet.”
+  - "I approve the write-feature-tests skill without revisions."
+- **What the AI produced:** Read Lessons 6 and 7, Home Assignment 03, the project instructions, neighboring skills, specification conventions, and Unity test and hook configuration. Confirmed a clean starting tree on `ha03/setup-plan-feature`, Unity Test Framework 1.6.0, and no tracked test assembly. Created `.agents/skills/write-feature-tests/SKILL.md`. A dependency-free check passed for the frontmatter, seven numbered steps, prohibitions, and workflow coverage. The bundled validator could not start because Python lacked PyYAML.
+- **Accepted:** I approved the `write-feature-tests` skill without revisions.
+- **Changed (and why):** Added a repeatable procedure for deriving deterministic tests from one approved feature specification and reporting evidence by acceptance criterion. It covers first-time test assembly setup, routes checks that depend on Unity's game loop or player observation to the appropriate mode, and requires explicit compilation and test execution when hook coverage is absent or unconfirmed.
+- **Rejected (and why):** I recorded no rejected contributions or reasons during this session.
+- **How I verified it:** I reviewed the skill's frontmatter, numbered steps, and Don't section. I checked that assertions come from the approved specification, that Edit Mode cases use fresh state and explicit inputs, and that the skill requires observed compilation and test results, with direct verification when hooks are unavailable or unconfirmed. I checked that production changes require separate approval. The AI separately ran the structural check described above. Fresh-session skill discovery and execution remain pending, including Unity compilation, test execution, and hook verification for this workflow.
+- **Time spent:** 20 minutes (estimate).
