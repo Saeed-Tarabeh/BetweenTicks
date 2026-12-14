@@ -25,6 +25,13 @@ BetweenTicks is a Windows 2D puzzle platformer set in an abandoned mechanical ci
 
 The Unity CLI is at `%LOCALAPPDATA%\Unity\bin\unity.exe` and connects through Unity Pipeline 1.0.1. Use approved execution if the sandbox blocks it. Check `unity status`, `unity --help`, and `unity list` before driving the Editor.
 
+## Lesson 7 hook usage
+
+- Edit C# through the verified PowerShell path so the automatic compilation hook runs. The installed Codex version has an observed `apply_patch` hook coverage gap.
+- Never use `apply_patch` or direct text editing on Unity scenes, prefabs, or serialized assets. Modify them through the Unity Editor or supported Unity CLI commands.
+- Automatic hook execution was verified in the terminal Codex CLI. Automatic execution in the VS Code extension remains unverified.
+- Record missing tests and unavailable verification tools as incomplete checks. A successful check requires the relevant tool to run and report a passing result.
+
 ## Never do
 
 - Never use `Time.timeScale` to freeze the entire game for the core environmental freeze mechanic.

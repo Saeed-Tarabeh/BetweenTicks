@@ -658,3 +658,32 @@ Subsequent verification is recorded in [Session 4](#2026-11-30--session-4--horiz
 - **Rejected (and why):** None.
 - **How I verified it:** I reviewed the complete skill and checked that it preserves the existing Dev Log template, records actual session information, handles session numbering, prevents duplicate entries and prohibits fabricated verification. I confirmed skill discovery in Codex. Full skill execution has not yet been tested.
 - **Time spent:** 20 minutes (estimate).
+
+## 2026-12-14 · Session 23 · Lesson 7 Hooks
+
+- **Goal:** Prepare and install the three Lesson 7 Unity hooks for BetweenTicks on Codex for Windows, then verify automatic execution on the setup branch.
+- **Model:** Codex (GPT-6).
+- **Key prompts:**
+  - “Create the three mandatory Lesson 7 hooks for BetweenTicks, adapted to Codex on Windows.”
+  - “Do not assume Claude Code and Codex use identical tool names or payloads.”
+  - “Prepare the proposed `.codex/hooks.json` configuration for review, but do not install it in its active location or activate the hooks until I approve the complete scripts and configuration.”
+  - “Implement the necessary hook corrections identified in your live Unity CLI verification.”
+  - “Distinguish personal verification from AI-executed checks.”
+  - “I approve the reviewed hook scripts for live testing. Final acceptance remains dependent on successful live verification.”
+  - “Perform live verification of the three installed Lesson 7 hooks for BetweenTicks.”
+  - “Check the current hook inventory and trust status. Do not rely on previous session results.”
+  - “Do not manually invoke hooks as a substitute for automatic verification.”
+  - “Investigate and resolve the apply_patch coverage gap in the Lesson 7 hooks.”
+  - “Verify whether C# changes through apply_patch trigger automatic compilation.”
+  - “I accept the three Lesson 7 hooks with the documented apply_patch coverage limitation. Final successful Edit Mode test verification remains pending.”
+- **What the AI produced:** Created the Unity asset guard, compilation check, Stop test hook, shared PowerShell helper, and reviewed project hook configuration. PowerShell parsing and dependency-free fixtures passed.
+  - The initial inventory showed three enabled but untrusted handlers. After I selected “Trust all hooks and continue” and ran the interactive terminal CLI with `--no-daemon`, a fresh Codex inventory reported all three enabled and trusted, with zero inventory warnings or errors.
+  - Automatic PreToolUse blocked disposable `.unity`, `.prefab`, and `.asset` writes through PowerShell. The `.txt` control succeeded. Automatic PostToolUse surfaced `CS1525` on a deliberately invalid C# probe edit. Valid edits returned successfully, and Unity's Editor log confirmed compilation and a domain reload after restoration.
+  - The automatic Stop hook ran at turn end and propagated Unity Pipeline exit 6, HTTP 400, and `No EditMode tests found.` That verified Stop execution and diagnostic propagation. A passing Edit Mode test run remains pending because the project has no permanent Edit Mode tests.
+  - Repeat tests showed an `apply_patch` coverage gap in the installed runner. The three disposable asset writes and the text control all succeeded, and the invalid C# edit produced no automatic compilation diagnostic. Local traces did not establish whether dispatch was absent or the payload was unrecognized. Automatic hook execution in the VS Code extension remains unverified.
+  - Removed all disposable files and the C# probe with its generated `.meta`. After cleanup, Unity reported compilation `completed`, `compilationFailed: false`, zero errors, and Editor 6000.3.28f1 `ready` on port 7800. The final Git and filesystem checks found no temporary hook verification files.
+- **Accepted:** I approved installation for live testing and accept the three Lesson 7 hooks with the documented `apply_patch` coverage limitation. I requested the verified PowerShell editing convention and Unity asset rules in `CLAUDE.md`. Final successful Edit Mode test verification remains pending.
+- **Changed (and why):** Corrected the shared Unity CLI parser to read the multiline JSON envelope, extract `data.result`, and preserve top-level `errors`. This made compiler errors and the zero-test diagnostic visible. Compilation polling remains bounded and reports the last polling error on timeout. The reviewed configuration was installed after my approval, and trust was granted through the terminal CLI. The AI updated the `devlog` skill earlier in the session to require a completed verification field with clear attribution. The final `CLAUDE.md` update documents which edit path triggers the hooks, how Unity assets must be edited, and how incomplete verification should be reported.
+- **Rejected (and why):** I recorded no rejections of the delivered hooks. The earlier JSON parsing approach was replaced because it could not read the Unity CLI envelope or preserve its diagnostics.
+- **How I verified it:** I confirmed Unity was open with BetweenTicks, reviewed the scripts, approved installation for live testing, and reported selecting “Trust all hooks and continue” and launching with `--no-daemon`. The AI ran the inventory and live checks, observed the PowerShell guard blocks and allowed text control, captured the deliberate compilation error and recovery, and observed the automatic Stop diagnostic. The AI reproduced the `apply_patch` gap and checked that the temporary files were removed and Unity was compiled and ready. I accept the hooks on that evidence. A passing Edit Mode run and automatic execution in the VS Code extension remain unverified.
+- **Time spent:** 20 minutes (estimate).
