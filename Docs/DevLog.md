@@ -759,3 +759,21 @@ Subsequent verification is recorded in [Session 4](#2026-11-30--session-4--horiz
 - **Rejected (and why):** I recorded no explicit rejections.
 - **How I verified it:** I confirmed the PR scope, approved the template without revisions, and accepted preserving the metadata in chat. My hands-on verification is pending. The AI checked the Git refs, GitHub PR list and active branch rule, template contents, and diff. Session 25 records 12 passing Edit Mode tests. Unity and the tests were last run in Session 25. I still need to set up GitHub CLI authentication scoped to BetweenTicks and verify it from my terminal. Checking the rendered PR template and final GitHub diff remains pending until PR creation.
 - **Time spent:** 20 minutes (estimate).
+
+## 2026-12-14 · Session 28 · Final HA03 Infrastructure Verification
+
+- **Goal:** Verify GitHub access and branch state, Unity compilation and the full Edit Mode suite, and automatic Stop execution on the HA03 setup branch.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - “Perform the final HA03 infrastructure verification on ha03/setup-plan-feature.”
+  - “Run the full Edit Mode suite and confirm all 12 tests pass.”
+  - “Obtain actual evidence that it ran successfully. Do not interpret silence alone as proof of execution.”
+  - “Leave the temporary comment for cleanup in the following turn.”
+- **What the AI produced:** Verified live GitHub identity as `Saeed-Tarabeh` and repository permission as `ADMIN`. The working tree started clean on `ha03/setup-plan-feature` at `298e713`, nine commits ahead of and zero behind local `main`, with no upstream. Local `main`, cached `origin/main` and live GitHub `main` matched at `e23f003`. The live remote had no setup branch. No token was retrieved or displayed.
+  - Unity Editor 6000.3.28f1 was ready on port 7800. Compilation reported `up_to_date` with no errors. The current Editor Console had zero errors and warnings before and after testing. Its retained capture buffer contained one historical error. The direct full Edit Mode run returned 12 passed, 0 failed, and 0 skipped.
+  - A fresh inventory reported PreToolUse, PostToolUse and Stop enabled and trusted, with zero inventory warnings or errors. The AI appended one temporary comment through PowerShell and left it for the next turn. The direct test run wrote `TestResults.xml` at 18:27:18 UTC. Before any further test command, the AI found a fresh automatic run in `TestResults.xml`. It started at 18:28:18 UTC and finished at 18:28:19 UTC with 12 passed, 0 failed, and 0 skipped. The XML was updated at 18:28:19.119 UTC, about 61 seconds after the direct-run baseline. Unity's Editor log independently recorded 12 passed, and the Codex turn completed at 18:28:19.223 UTC. No additional direct test command was issued.
+- **Accepted:** Pending my review of this verification. I asked the AI to leave the temporary comment for cleanup in the following turn.
+- **Changed (and why):** Added one temporary comment to give the automatic Stop hook a C# diff, then removed it after collecting the evidence. The raw Git blob hash for the restored test matched HEAD exactly. No temporary verification files remained. Gameplay, test assertions, hook definitions and security settings were preserved.
+- **Rejected (and why):** No contributions were rejected.
+- **How I verified it:** I have not reported personal execution of these checks. The AI verified GitHub access, the initial clean tree and branch refs, Unity connectivity and compilation, the current Console counts, and the 12 passing tests from the direct Unity run. It checked hook trust and enabled state and added the temporary comment. The AI compared the existing XML against the direct-run baseline and correlated the fresh 12-pass result with Unity's Editor log and the Codex turn-end timestamp. It removed the temporary comment, verified the test file byte for byte against HEAD, and checked Git status and whitespace.
+- **Time spent:** 20 minutes (estimate).
