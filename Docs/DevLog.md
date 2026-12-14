@@ -612,3 +612,18 @@ Subsequent verification is recorded in [Session 4](#2026-11-30--session-4--horiz
 - **Rejected (and why):** None.
 - **How I verified it:** I reviewed all three files, checked their compliance with the assignment requirements and Lesson 7, and confirmed that `$plan-feature` appears as a project-level skill in a fresh Codex session in VS Code. Structural checks passed, but the bundled validator could not run because PyYAML was unavailable. Full feature planning execution has not yet been tested.
 - **Time spent:** 20 minutes.
+
+## 2026-12-14 · Session 20 · Task Implementation Skill
+
+- **Goal:** Create the BetweenTicks task implementation skill for Home Assignment 03.
+- **Model:** GPT-6.2 Sol.
+- **Key prompts:**
+  - “Create the project-specific `implement-task` skill for BetweenTicks, following Home Assignment 03 and the supplied lectures, particularly Lessons 3, 4, 6 and 7.”
+  - “Continue on the existing HA03 workflow setup branch, `ha03/setup-plan-feature`. Verify that the working tree is clean before editing.”
+  - “Do not invoke the new skill, modify gameplay, create additional skills or hooks, commit, push or merge.”
+- **What the AI produced:** Created `.agents/skills/implement-task/SKILL.md` after reading the project rules, planning skill and plan template, HA03, and the relevant lectures. Confirmed a clean working tree on `ha03/setup-plan-feature` before editing. The bundled skill validator could not run because PyYAML was unavailable.
+- **Accepted:** [?]
+- **Changed (and why):** Used the plan template's dated approval field and task sections as the implementation gates. Required verified dependencies, a dedicated branch, and Editor-based Unity changes to keep implementation within the approved task. Required raw command evidence and criterion-by-criterion results for independent review.
+- **Rejected (and why):** None.
+- **How I verified it:** I reviewed the complete implementation skill against Home Assignment 03 and the relevant lectures. I checked its approval requirements, task isolation, scope restrictions, testing procedure, evidence reporting and Git restrictions. Structural checks and git diff --check passed. I confirmed that Codex recognizes the skill in a fresh session. The bundled validator was unavailable because PyYAML was missing. Actual task implementation through the skill has not yet been tested.
+- **Time spent:** 20 minutes.
