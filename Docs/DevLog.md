@@ -622,23 +622,39 @@ Subsequent verification is recorded in [Session 4](#2026-11-30--session-4--horiz
   - “Continue on the existing HA03 workflow setup branch, `ha03/setup-plan-feature`. Verify that the working tree is clean before editing.”
   - “Do not invoke the new skill, modify gameplay, create additional skills or hooks, commit, push or merge.”
 - **What the AI produced:** Created `.agents/skills/implement-task/SKILL.md` after reading the project rules, planning skill and plan template, HA03, and the relevant lectures. Confirmed a clean working tree on `ha03/setup-plan-feature` before editing. The bundled skill validator could not run because PyYAML was unavailable.
-- **Accepted:** [?]
+- **Accepted:** I approved the implementation skill, including its task isolation, approval gates, testing requirements and verification evidence reporting.
 - **Changed (and why):** Used the plan template's dated approval field and task sections as the implementation gates. Required verified dependencies, a dedicated branch, and Editor-based Unity changes to keep implementation within the approved task. Required raw command evidence and criterion-by-criterion results for independent review.
 - **Rejected (and why):** None.
 - **How I verified it:** I reviewed the complete implementation skill against Home Assignment 03 and the relevant lectures. I checked its approval requirements, task isolation, scope restrictions, testing procedure, evidence reporting and Git restrictions. Structural checks and git diff --check passed. I confirmed that Codex recognizes the skill in a fresh session. The bundled validator was unavailable because PyYAML was missing. Actual task implementation through the skill has not yet been tested.
 - **Time spent:** 20 minutes.
 
-## 2026-12-14 ? Session 21 ? Task Review Skill
+## 2026-12-14 · Session 21 · Task Review Skill
 
 - **Goal:** Create the BetweenTicks task review skill for Home Assignment 03.
 - **Model:** Codex (GPT-6).
 - **Key prompts:**
-  - ?Create the project-specific `review-task` skill for BetweenTicks, following Home Assignment 03 and the supplied course materials.?
-  - ?Mandatory failed or unverified criteria must prevent a PASS verdict.?
-  - ?Keep pull request creation separate.?
+  - “Create the project-specific `review-task` skill for BetweenTicks, following Home Assignment 03 and the supplied course materials.”
+  - “Mandatory failed or unverified criteria must prevent a PASS verdict.”
+  - “Keep pull request creation separate.”
 - **What the AI produced:** Created `.agents/skills/review-task/SKILL.md` after reading the project rules, plan template, implementation skill, Home Assignment 03 and the relevant instructions from Lessons 6 and 7. Confirmed a clean working tree on `ha03/setup-plan-feature` before editing. The skill passed a dependency-free structural check. The bundled validator could not run because PyYAML was unavailable. The new skill was not invoked.
 - **Accepted:** I approved the review-task skill without revisions.
 - **Changed (and why):** No revisions were requested or made after the skill was delivered.
 - **Rejected (and why):** None. No contributions were rejected during this session.
-- **How I verified it:**
+- **How I verified it:** I reviewed the complete review skill, checked its compliance with the assignment requirements, and confirmed that it covers independent review, acceptance criteria, Git diffs, regression testing and project constraints. I confirmed skill discovery in Codex. Actual task review execution has not yet been tested.
 - **Time spent:** 20 minutes.
+
+## 2026-12-14 · Session 22 · Dev Log Skill
+
+- **Goal:** Create the BetweenTicks `devlog` skill using the Lesson 7 procedure and Home Assignment 03 logging requirements.
+- **Model:** Codex (GPT-6).
+- **Key prompts:**
+  - “Create `.agents/skills/devlog/SKILL.md` for BetweenTicks, following Lesson 7 and Home Assignment 03.”
+  - “Continue on `ha03/setup-plan-feature`. Confirm the working tree is clean before editing.”
+  - “Record the owner's verification using only checks and observations explicitly confirmed by the owner.”
+  - “Append Session 22 to Docs/DevLog.md, documenting the creation of this skill. Complete all fields supported by actual session information. Use 20 minutes as the estimate and distinguish proposed acceptance from confirmed acceptance.”
+- **What the AI produced:** Read the project instructions, Dev Log template and Sessions 20–21, Lesson 7 and Home Assignment 03. Confirmed a clean working tree on `ha03/setup-plan-feature` before editing. Created `.agents/skills/devlog/SKILL.md` and drafted this entry. The bundled skill validator could not start because PyYAML was unavailable. A dependency-free check verified the skill structure, the append-only log update, and the Session 22 fields.
+- **Accepted:** I approved the devlog skill without revisions.
+- **Changed (and why):** Added a project skill to make session logging repeatable. It reuses the Dev Log template, derives new session numbers from the log, and updates matching entries in place to avoid duplicates. It also records why skills, hooks, and workflow instructions change and reserves owner verification for explicitly confirmed observations.
+- **Rejected (and why):** None.
+- **How I verified it:** I reviewed the complete skill and checked that it preserves the existing Dev Log template, records actual session information, handles session numbering, prevents duplicate entries and prohibits fabricated verification. I confirmed skill discovery in Codex. Full skill execution has not yet been tested.
+- **Time spent:** 20 minutes (estimate).
