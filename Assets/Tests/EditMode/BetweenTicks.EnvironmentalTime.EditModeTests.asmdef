@@ -1,0 +1,12 @@
+﻿{
+    "name": "BetweenTicks.EnvironmentalTime.EditModeTests",
+    "references": [
+        "BetweenTicks.EnvironmentalTime"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "optionalUnityReferences": [
+        "TestAssemblies"
+    ]
+}
