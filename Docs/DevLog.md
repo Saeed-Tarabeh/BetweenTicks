@@ -742,3 +742,20 @@ Subsequent verification is recorded in [Session 4](#2026-11-30--session-4--horiz
 - **Rejected (and why):** No rejections recorded.
 - **How I verified it:** I approved the workflow and requested three corrections. The AI checked the revised wording, verified that the rest of the project instructions and earlier log entries were preserved, and ran Git status and the diff check. I have not reported separate hands-on checks or a live run of the workflow.
 - **Time spent:** 20 minutes (estimate).
+
+## 2026-12-14 · Session 27 · GitHub setup readiness
+
+- **Goal:** Audit the HA03 setup branch for a pull request to `main`, prepare the Lesson 8 authentication instructions, and add a BetweenTicks pull request template.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - “Perform a read-only GitHub workflow readiness audit for BetweenTicks.”
+  - “I approve including the environmental-time refactor and regression tests alongside the workflow infrastructure in the setup pull request.”
+  - “Adapt the course-provided pull request template to BetweenTicks and place it in `.github/pull_request_template.md`.”
+  - “Use $devlog to append Session 27 directly to Docs/DevLog.md.”
+  - “I approve the pull request template without revisions and accept preserving the Unity-generated metadata files.”
+- **What the AI produced:** Read the root instructions, Home Assignment 03, and the Lesson 8 setup handout, class prompts, and PR template from the parallel kit. No standalone Lesson 8 slide deck was found. The read-only audit found a clean `ha03/setup-plan-feature` at `5671181`, eight commits ahead of and zero behind `main`. Local `main`, cached `origin/main`, and live GitHub `main` matched at `e23f003`. The HTTPS fetch and push remote was `Saeed-Tarabeh/BetweenTicks`. GitHub showed no remote setup branch or matching PRs and reported an active PR rule for `main`. GitHub CLI 2.62.0 was authenticated as `Saeed-Tarabeh` with broader scopes than the Lesson 8 setup calls for. The branch inventory and pattern scan found no temporary probes or obvious credential material. The AI added and inspected the PR template and checked both documentation changes for whitespace errors. The existing branch comparison reported 15 trailing spaces across five Unity metadata files, each on an empty `userData`, `assetBundleName`, or `assetBundleVariant` field.
+- **Accepted:** I approved including the environmental-time refactor and its regression tests alongside the workflow infrastructure in the setup PR. I approved the adapted pull request template without revisions and accepted preserving the Unity-generated metadata files.
+- **Changed (and why):** The new `.github/pull_request_template.md` keeps the course headings and ties them to BetweenTicks specs, plans, Unity verification, independent review, and the Dev Log. The five Unity metadata files were preserved because the warnings concern spaces after empty fields. Document the warnings in the setup PR.
+- **Rejected (and why):** I recorded no explicit rejections.
+- **How I verified it:** I confirmed the PR scope, approved the template without revisions, and accepted preserving the metadata in chat. My hands-on verification is pending. The AI checked the Git refs, GitHub PR list and active branch rule, template contents, and diff. Session 25 records 12 passing Edit Mode tests. Unity and the tests were last run in Session 25. I still need to set up GitHub CLI authentication scoped to BetweenTicks and verify it from my terminal. Checking the rendered PR template and final GitHub diff remains pending until PR creation.
+- **Time spent:** 20 minutes (estimate).
