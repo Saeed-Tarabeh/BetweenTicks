@@ -1341,3 +1341,48 @@ Subsequent verification is recorded in [Session 4](#2026-11-30--session-4--horiz
 - **Rejected (and why):** I have not recorded any rejected contributions.
 - **How I verified it:** I successfully completed the requested manual gameplay checks. The AI independently checked the saved wiring, effective build order, compilation, existing tests and Console. Windows startup and process exit on Quit remain for final game verification.
 - **Time spent:** 20 minutes (estimate).
+
+## 2026-12-15 · Session 62 · Pause Menu planning
+
+- **Goal:** Plan the minimal HA03 Pause Menu and its interaction with environmental time.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - "Ensure pausing freezes gameplay completely without interfering with the environmental time mechanic. Reuse existing UI and restart functionality wherever possible."
+  - "Use your recommended design decisions and a single implementation task."
+  - "Present the specification and plan for approval. Do not implement yet."
+  - "I approve the specification and implementation plan as written."
+- **What the AI produced:** Drafted the Feature 22 spec and single-task plan. Static inspection confirmed the startup scene in the build list, the four room restart components, the existing UI actions and the fixed-step gameplay loop.
+- **Accepted:** I delegated the design recommendations. I approved both documents as written on 2026-12-15.
+- **Changed (and why):** The AI proposed reusing uGUI styling and the room load dispatcher, and suspending fixed ticks during pause to preserve environmental ramp and carry state.
+- **Rejected (and why):** I have not recorded any rejected contributions.
+- **How I verified it:** I have not reported personal verification. The AI checked the saved wiring and documentation. Unity compilation, tests and Play Mode verification are pending implementation.
+- **Time spent:** 20 minutes (estimate).
+
+## 2026-12-16 · Session 63 · Pause Menu implementation
+
+- **Goal:** Implement and verify Feature 22 Task 1 on `ha03/pause-menu-task-1`.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - "Ensure normal time scale is restored when restarting a room or returning to the Main Menu, and prevent gameplay input while paused."
+  - "Compile, run existing tests and verify the pause-specific acceptance criteria. Reuse existing evidence for unchanged functionality."
+  - "Do not commit, push or merge."
+- **What the AI produced:** Added the shared pause overlay and Escape action in all four rooms, gated gameplay input and reused the room load dispatcher. Unity compilation reported zero errors and all 40 existing Edit Mode tests passed. Play Mode confirmed controls, 4:3 and 16:9 layout, airborne and passenger freeze, retained grace and ramp, frozen-blade death, completion replay, and scale 1 after Restart Room, Main Menu and stopping Play Mode. The final probe reported zero errors and one deliberate load-failure warning.
+- **Accepted:** I approved the specification and plan in Session 62. Implementation acceptance is pending my review.
+- **Changed (and why):** The AI made pause room-local, captured and restored the incoming time scale, and saved explicit project UI action references after the initial prefab save dropped them. It retried the Editor and probe checks after focus and fixture timing issues.
+- **Rejected (and why):** I have not recorded any rejected contributions.
+- **How I verified it:** I have not reported personal verification. The AI checked saved wiring, compiled, ran the existing tests and exercised pause-specific behavior in Play Mode. It reused prior evidence for the unchanged room handoffs. My manual checks and independent review are pending.
+- **Time spent:** 20 minutes (estimate).
+
+## 2026-12-16 · Session 64 · Pause Menu Task 1 review
+
+- **Goal:** Review Feature 22 Task 1 against the approved Pause Menu specification and plan.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - "Check acceptance criteria, scope, compilation, existing tests and Console. Reuse valid evidence from Session 63."
+  - "I successfully completed the requested manual gameplay checks and accept the implementation if the review passes."
+- **What the AI produced:** Reviewed the full diff and saved wiring on `ha03/pause-menu-task-1`, with main, HEAD and merge base at `2c30240`. Unity compilation was up to date with zero errors. All 40 Edit Mode tests passed with zero failures or skips. The Console showed zero errors and 13 expected test warnings. Reused Session 63 pause checks and prior route evidence. All three criteria passed. **Verdict PASS.**
+- **Accepted:** I accept Pause Menu Task 1 following the PASS verdict.
+- **Changed (and why):** Added this entry to record the review, my gameplay verification and acceptance.
+- **Rejected (and why):** I have not recorded any rejected contributions.
+- **How I verified it:** I successfully completed the requested manual gameplay checks. The AI independently reviewed the diff and wiring, reran compilation and tests, and checked the Console. It reused the Session 63 Play Mode evidence for pause behavior.
+- **Time spent:** 20 minutes (estimate).

@@ -9,6 +9,8 @@ public sealed class ManualRoomRestartInput : MonoBehaviour
 {
     [SerializeField] private InputActionReference restartAction;
 
+    [SerializeField] private PauseMenuController pauseMenu;
+
     private readonly List<ButtonControl> heldOnEnable = new();
     private RoomRestart roomRestart;
     private InputAction sourceAction;
@@ -75,7 +77,8 @@ public sealed class ManualRoomRestartInput : MonoBehaviour
 
     private void OnRestartPressed(InputAction.CallbackContext context)
     {
-        if (roomRestart != null && context.control is ButtonControl button &&
+        if (roomRestart != null && (pauseMenu == null || !pauseMenu.BlocksGameplayInput) &&
+            context.control is ButtonControl button &&
             !heldOnEnable.Contains(button))
             roomRestart.RequestRestart();
     }

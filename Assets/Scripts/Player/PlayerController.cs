@@ -15,6 +15,8 @@ public sealed class PlayerController : MonoBehaviour
     [SerializeField, Min(0f)] private float movementSpeed = 5f;
     [SerializeField, Min(0f)] private float jumpSpeed = 6.5f;
 
+    [SerializeField] private PauseMenuController pauseMenu;
+
     private Rigidbody2D body;
     private Collider2D playerCollider;
     private InputAction keyboardMove;
@@ -86,9 +88,11 @@ public sealed class PlayerController : MonoBehaviour
         keyboardJump.Dispose();
     }
 
+    internal void DiscardQueuedJump() => jumpRequested = false;
+
     private void OnJumpPressed(InputAction.CallbackContext context)
     {
-        if (IsGrounded)
+        if (IsGrounded && (pauseMenu == null || !pauseMenu.BlocksGameplayInput))
             jumpRequested = true;
     }
 
