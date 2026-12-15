@@ -1,12 +1,22 @@
 using System;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.SceneManagement;
 
 [DisallowMultipleComponent]
 [DefaultExecutionOrder(-150)]
 public sealed class RoomCompletion : MonoBehaviour
 {
+    private enum ExitMode
+    {
+        PrototypePanel,
+        Progression
+    }
+
     [SerializeField] private EnvironmentalDeath playerDeath;
+    [SerializeField] private ExitMode exitMode;
+    [SerializeField] private RoomRestart roomRestart;
+    [SerializeField] private string destinationScenePath;
     [SerializeField] private GameObject completionPanel;
 
     private BoxCollider2D exitTrigger;
@@ -14,6 +24,10 @@ public sealed class RoomCompletion : MonoBehaviour
 
     public bool IsCompleted { get; private set; }
     public event Action Completed;
+
+    internal bool HasCompletedPlayer(EnvironmentalDeath player) =>
+        IsCompleted && player != null && playerDeath == player &&
+        player.gameObject.scene == gameObject.scene;
 
     private void OnEnable()
     {
@@ -44,7 +58,8 @@ public sealed class RoomCompletion : MonoBehaviour
             return;
         }
 
-        if (!CanShowPanel(out Image panelImage))
+        Image panelImage = null;
+        if (exitMode == ExitMode.PrototypePanel && !CanShowPanel(out panelImage))
         {
             WarnOnce("RoomCompletion requires a visible same-room panel on an active screen-space overlay Canvas.");
             return;
@@ -64,12 +79,32 @@ public sealed class RoomCompletion : MonoBehaviour
             return;
         }
 
-        completionPanel.SetActive(true);
-        if (!completionPanel.activeInHierarchy || panelImage.canvasRenderer.GetInheritedAlpha() <= 0)
+        if (exitMode == ExitMode.Progression)
         {
-            completionPanel.SetActive(false);
-            WarnOnce("RoomCompletion could not activate the completion panel.");
-            return;
+            if (roomRestart == null || roomRestart.gameObject.scene != gameObject.scene ||
+                !roomRestart.isActiveAndEnabled)
+            {
+                WarnOnce("RoomCompletion requires an active same-room RoomRestart for progression.");
+                return;
+            }
+
+            if (!roomRestart.TryRequestAdvance(destinationScenePath))
+            {
+                if (!HasEnabledDestination())
+                    WarnOnce("RoomCompletion requires an enabled destination scene path different from the current room.");
+
+                return;
+            }
+        }
+        else
+        {
+            completionPanel.SetActive(true);
+            if (!completionPanel.activeInHierarchy || panelImage.canvasRenderer.GetInheritedAlpha() <= 0)
+            {
+                completionPanel.SetActive(false);
+                WarnOnce("RoomCompletion could not activate the completion panel.");
+                return;
+            }
         }
 
         IsCompleted = true;
@@ -78,6 +113,22 @@ public sealed class RoomCompletion : MonoBehaviour
         body.angularVelocity = 0f;
         body.simulated = false;
         Completed?.Invoke();
+    }
+
+    // The dispatcher owns acceptance. Diagnose a rejected target without warning on a queued restart.
+    private bool HasEnabledDestination()
+    {
+        if (string.IsNullOrEmpty(destinationScenePath) || destinationScenePath == gameObject.scene.path)
+            return false;
+
+#if UNITY_EDITOR
+        if (!Array.Exists(UnityEditor.EditorBuildSettings.scenes,
+                scene => scene.enabled && scene.path == destinationScenePath))
+            return false;
+#endif
+
+        int index = SceneUtility.GetBuildIndexByScenePath(destinationScenePath);
+        return index >= 0 && SceneUtility.GetScenePathByBuildIndex(index) == destinationScenePath;
     }
 
     private bool CanShowPanel(out Image image)
