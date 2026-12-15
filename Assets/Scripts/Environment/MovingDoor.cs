@@ -7,6 +7,7 @@ public sealed class MovingDoor : MonoBehaviour
 {
     [SerializeField] private EnvironmentalTimeController environmentalTimeController;
     [SerializeField] private Collider2D playerCollider;
+    [SerializeField] private RoomCompletion roomCompletion;
     [SerializeField, Min(0f)] private float liftDistance = 1.25f;
     [SerializeField, Min(0f)] private float speed = 1.5f;
     [SerializeField, Min(0f)] private float openHold = 0.50f;
@@ -44,10 +45,11 @@ public sealed class MovingDoor : MonoBehaviour
     private void StepMotion(float timestep, float multiplier)
     {
         Rigidbody2D playerBody = playerCollider != null ? playerCollider.attachedRigidbody : null;
-        // Death disables player physics before the room reloads.
-        bool playerDied = playerBody != null && !playerBody.simulated &&
-            playerBody.TryGetComponent(out EnvironmentalDeath death) && death.IsDead;
-        if (!HasValidConfiguration(playerBody, playerDied))
+        // Death and completion suspend player physics before the room changes.
+        bool playerStopped = playerBody != null && !playerBody.simulated &&
+            playerBody.TryGetComponent(out EnvironmentalDeath death) &&
+            (death.IsDead || (roomCompletion != null && roomCompletion.HasCompletedPlayer(death)));
+        if (!HasValidConfiguration(playerBody, playerStopped))
         {
             StopMotion();
             if (!warnedAboutConfiguration)
@@ -60,7 +62,7 @@ public sealed class MovingDoor : MonoBehaviour
 
         warnedAboutConfiguration = false;
 
-        if (playerDied)
+        if (playerStopped)
         {
             StopMotion();
             return;
@@ -120,7 +122,7 @@ public sealed class MovingDoor : MonoBehaviour
         }
     }
 
-    private bool HasValidConfiguration(Rigidbody2D playerBody, bool playerDied)
+    private bool HasValidConfiguration(Rigidbody2D playerBody, bool playerStopped)
     {
         if (!capturedOpenPose)
             CaptureOpenPose();
@@ -138,7 +140,7 @@ public sealed class MovingDoor : MonoBehaviour
             playerBody != null && playerBody != body &&
             playerBody.bodyType == RigidbodyType2D.Dynamic && environmentalTimeController.ControlsPlayerBody(playerBody) &&
             HasUsableBounds(panel.bounds) &&
-            (playerDied || (playerBody.simulated && HasUsableBounds(playerCollider.bounds)));
+            (playerStopped || (playerBody.simulated && HasUsableBounds(playerCollider.bounds)));
     }
 
     private bool PlayerMayMeetPanel(Rigidbody2D playerBody, float displacement, float timestep)
