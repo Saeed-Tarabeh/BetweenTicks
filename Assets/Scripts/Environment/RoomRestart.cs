@@ -12,12 +12,15 @@ public sealed class RoomRestart : MonoBehaviour
     {
         None,
         Restart,
-        Advance
+        Advance,
+        MainMenu
     }
 
     private LoadRequest pendingRequest;
     private string destinationPath;
     private bool loading;
+
+    public bool IsTransitionPending => loading || pendingRequest != LoadRequest.None;
 
     private void OnEnable()
     {
@@ -66,30 +69,40 @@ public sealed class RoomRestart : MonoBehaviour
         return true;
     }
 
+    public void RequestMainMenu()
+    {
+        if (!isActiveAndEnabled || IsTransitionPending)
+            return;
+
+        pendingRequest = LoadRequest.MainMenu;
+        destinationPath = "Assets/Scenes/MainMenu.unity";
+    }
+
     private void Update()
     {
         if (pendingRequest == LoadRequest.None)
             return;
 
-        bool restarting = pendingRequest == LoadRequest.Restart;
+        LoadRequest request = pendingRequest;
+        bool restarting = request == LoadRequest.Restart;
         string scenePath = restarting ? gameObject.scene.path : destinationPath;
         pendingRequest = LoadRequest.None;
         destinationPath = null;
         loading = true;
         if (string.IsNullOrEmpty(scenePath))
         {
-            ReportLoadFailure(restarting, "the room has no saved scene path");
+            ReportLoadFailure(request, "the room has no saved scene path");
             return;
         }
 
         try
         {
             if (LoadRoom(scenePath, restarting) == null)
-                ReportLoadFailure(restarting, $"Unity could not start a load for '{scenePath}'");
+                ReportLoadFailure(request, $"Unity could not start a load for '{scenePath}'");
         }
         catch (Exception exception) when (exception is ArgumentException or InvalidOperationException or UnityException)
         {
-            ReportLoadFailure(restarting, $"could not load '{scenePath}': {exception.Message}");
+            ReportLoadFailure(request, $"could not load '{scenePath}': {exception.Message}");
         }
     }
 
@@ -129,10 +142,15 @@ public sealed class RoomRestart : MonoBehaviour
             : -1;
     }
 
-    private void ReportLoadFailure(bool restarting, string reason)
+    private void ReportLoadFailure(LoadRequest request, string reason)
     {
         loading = false;
-        string action = restarting ? "restart the room" : "advance to the next room";
+        string action = request switch
+        {
+            LoadRequest.Restart => "restart the room",
+            LoadRequest.MainMenu => "return to the main menu",
+            _ => "advance to the next room"
+        };
         Debug.LogWarning($"RoomRestart could not {action}: {reason}.", this);
     }
 }
