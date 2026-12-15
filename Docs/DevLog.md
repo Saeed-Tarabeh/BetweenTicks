@@ -1249,3 +1249,48 @@ Subsequent verification is recorded in [Session 4](#2026-11-30--session-4--horiz
 - **Rejected (and why):** I have not recorded any rejected contributions.
 - **How I verified it:** I successfully completed the four-room Editor gameplay check and R replay. The AI reviewed the scene wiring and build order, checked compilation and the Console, and ran the existing Edit Mode suite. Windows verification remains deferred until final game verification.
 - **Time spent:** 20 minutes (estimate).
+
+## 2026-12-15 · Session 56 · Connecting Corridors planning
+
+- **Goal:** Plan the three HA03 corridor links using the existing geometry and room progression.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - "Keep the design minimal. Reuse existing geometry and room progression without adding new mechanics or unnecessary scenes."
+  - "Use your recommended design decisions and a single implementation task."
+  - "Present the specification and plan for approval. Do not implement yet."
+  - "I approve the specification and implementation plan as written."
+- **What the AI produced:** Drafted the Feature 20 specification and one-task plan. Checked the HLD, Backlog, approved room and progression specs, runtime components, saved spawn and exit positions, and build settings. Confirmed the three existing links and four enabled gameplay scenes through static inspection.
+- **Accepted:** I delegated the design recommendations. I approved the specification and implementation plan as written on 2026-12-15.
+- **Changed (and why):** The AI proposed reusing the existing approaches and adding a muted, visual-only arrival marker in each destination to make the connections readable.
+- **Rejected (and why):** I have not recorded any rejected contributions.
+- **How I verified it:** I have not reported personal verification. The AI checked the proposal against the saved wiring and existing progression behavior. Unity compilation, tests and Play Mode checks are pending implementation. Windows verification is deferred until final game verification.
+- **Time spent:** 20 minutes (estimate).
+
+## 2026-12-15 · Session 57 · Connecting Corridors implementation
+
+- **Goal:** Implement and verify Feature 20 Task 1 on `ha03/connecting-corridors-task-1`.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - "Create ha03/connecting-corridors-task-1 from main and use $implement-task to implement the approved task."
+  - "Compile, run existing tests and check the acceptance criteria. Avoid unnecessary verification of unchanged mechanics."
+  - "Do not commit, push or merge."
+- **What the AI produced:** Recorded approval, branched from main and added one visual-only arrival marker per destination through Unity. Compilation was up to date with zero errors. All 40 Edit Mode tests passed with 13 expected validation warnings. Fixed-camera renders confirmed marker contrast at 4:3 and 16:9. A Play Mode probe walked through each marker, verified three Single handoffs, local R and blade resets, and final completion and replay with zero Console errors or warnings.
+- **Accepted:** I approved both planning documents as written. Implementation acceptance is pending review.
+- **Changed (and why):** Added muted doorway sprites to The Crossing, The Trap and The Last Tick so existing approaches read as connected corridors. The AI corrected the temporary probe's command syntax and callback type before the successful run.
+- **Rejected (and why):** I have not recorded any rejected contributions.
+- **How I verified it:** I have not reported personal verification for this task. The AI checked the saved scenes, build list, tests and corridor behavior. It staged the player near the exits for the handoff probe and used Sessions 54–55 as evidence for unchanged puzzle traversal and carry. My four-room smoke check and independent review are pending. Windows verification remains deferred.
+- **Time spent:** 20 minutes (estimate).
+
+## 2026-12-15 · Session 58 · Connecting Corridors Task 1 review
+
+- **Goal:** Review Feature 20 Task 1 against the approved plan and specification.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - "Check acceptance criteria, scope, compilation, existing tests and Console. Reuse valid evidence from Session 57."
+  - "I successfully completed the requested manual gameplay checks."
+- **What the AI produced:** Reviewed the full diff against `main` at `d741fec`. The three scenes each add one visual-only arrival marker. Unity compilation was up to date with zero errors or warnings. All 40 Edit Mode tests passed with zero failures or skips. The Console showed zero errors and 13 expected test warnings. Reused Session 57's framing, Single handoff, reset and replay evidence. All three criteria passed. **Verdict PASS.**
+- **Accepted:** I approved both planning documents in Session 56 and confirmed the manual gameplay checks in Session 58. I accept the Connecting Corridors implementation and the PASS verdict.
+- **Changed (and why):** Added this entry to record the review and my gameplay verification.
+- **Rejected (and why):** I have not recorded any rejected contributions.
+- **How I verified it:** I successfully completed the requested manual gameplay checks. The AI checked the saved scene diff, effective build order, compilation, tests and Console. Windows verification remains deferred until final game verification.
+- **Time spent:** 20 minutes (estimate).
