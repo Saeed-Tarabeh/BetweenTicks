@@ -1121,3 +1121,35 @@ Subsequent verification is recorded in [Session 4](#2026-11-30--session-4--horiz
 - **Rejected (and why):** I have not recorded any rejected contributions for this session.
 - **How I verified it:** I successfully completed all requested physical gameplay checks. I verified the cues and framing at both aspect ratios, crossed on both sides of the timing cues, skipped an alignment and recovered, and landed the early dismount. I exercised the jump misses and held-R behavior, then finished and replayed both rooms. The AI independently inspected the scene and camera renders, compiled, passed all 40 Edit Mode tests, and checked timing, shortcut prevention and lifecycle behavior in Play Mode with virtual keyboard input. All required Task 1 verification is complete.
 - **Time spent:** 20 minutes (estimate).
+
+
+## 2026-12-15 · Session 48 · The Crossing production route
+
+- **Goal:** Activate The Crossing after The Awakening for HA03 and verify Task 2 on `ha03/the-crossing-task-2`.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - "Follow the approved plan. Compile, run existing tests and verify the required acceptance criteria."
+  - "Keep verification proportionate to Home Assignment 03."
+  - "Do not commit, push or merge."
+- **What the AI produced:** Switched the saved Awakening exit to Progression and enabled The Crossing as build scene 2. Unity compiled and passed all 40 existing Edit Mode tests with 13 expected validation warnings. An Editor probe at the saved exit confirmed one Single load, fresh arrival, source restart priority before and after queueing, and suppression after dispatch. After arrival, a fall, fresh R and panel replay each reloaded The Crossing once. Holding and releasing R added no reload. The gameplay Console showed zero errors or warnings. A Windows build succeeded with zero warnings and errors and launched through Input System initialization.
+- **Accepted:** I approved the plan in Session 45. This implementation is pending my review.
+- **Changed (and why):** Configured the local dispatcher and exact destination, removed the unused prototype Canvas, and enabled the production route. The AI used temporary Editor checkpoints to isolate the load behavior and restored unrelated Unity settings changes generated during verification.
+- **Rejected (and why):** I have not recorded any rejected contributions.
+- **How I verified it:** I have not reported personal verification. The AI checked saved wiring and build order, ran the suite, probed Editor arrival and replay, and launched the Windows build. I still need to traverse the saved route in Editor and Windows with normal controls.
+- **Time spent:** 20 minutes (estimate).
+
+
+## 2026-12-15 · Session 49 · The Crossing Task 2 review
+
+- **Goal:** Independently review the production route against the approved Task 2 plan and specification.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - "Check the acceptance criteria, scope, compilation, existing tests and Console."
+  - "Reuse valid evidence from Session 48 rather than repeating unnecessary experiments."
+  - "I successfully completed the required gameplay checks in Editor and Windows."
+- **What the AI produced:** Verified the branch base at `8900027`, merged prerequisites, saved exit wiring, two-scene build order and complete diff. Unity recompiled with zero Console errors or warnings. All 40 Edit Mode tests passed with zero failures or skips and 13 expected validation warnings. Session 48’s Editor probe covered arrival, restart priority, the one-load guard and local replay. Its Windows build succeeded and launched. The reviewed scene and build settings hashes matched at finalization. **Final verdict PASS.**
+- **Accepted:** I confirmed the required Editor and Windows gameplay checks and accepted Task 2.
+- **Changed (and why):** Updated this entry in place to record my verification, acceptance and the final verdict.
+- **Rejected (and why):** I have not recorded any rejected contributions.
+- **How I verified it:** I successfully completed the required gameplay checks in Editor and Windows. The AI inspected the diff, recompiled, ran the existing suite and checked the Console.
+- **Time spent:** 20 minutes (estimate).
