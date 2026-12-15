@@ -1,0 +1,56 @@
+﻿using System;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+[DisallowMultipleComponent]
+public sealed class MainMenuController : MonoBehaviour
+{
+    [SerializeField] private string destinationScenePath;
+
+    private bool loading;
+
+    public void StartGame()
+    {
+        if (loading)
+            return;
+
+        int buildIndex = string.IsNullOrEmpty(destinationScenePath)
+            ? -1
+            : SceneUtility.GetBuildIndexByScenePath(destinationScenePath);
+        if (buildIndex < 0 || destinationScenePath == gameObject.scene.path ||
+            SceneUtility.GetScenePathByBuildIndex(buildIndex) != destinationScenePath)
+        {
+            ReportLoadFailure("the destination must be the exact path of an enabled gameplay scene");
+            return;
+        }
+
+        loading = true;
+        try
+        {
+            if (SceneManager.LoadSceneAsync(buildIndex, LoadSceneMode.Single) == null)
+                ReportLoadFailure("Unity returned no load operation");
+        }
+        catch (Exception exception) when (exception is ArgumentException or InvalidOperationException or UnityException)
+        {
+            ReportLoadFailure(exception.Message);
+        }
+    }
+
+    public void Quit()
+    {
+        if (loading)
+            return;
+
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
+
+    private void ReportLoadFailure(string reason)
+    {
+        loading = false;
+        Debug.LogWarning($"MainMenuController could not start '{destinationScenePath}': {reason}.", this);
+    }
+}

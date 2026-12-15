@@ -1294,3 +1294,50 @@ Subsequent verification is recorded in [Session 4](#2026-11-30--session-4--horiz
 - **Rejected (and why):** I have not recorded any rejected contributions.
 - **How I verified it:** I successfully completed the requested manual gameplay checks. The AI checked the saved scene diff, effective build order, compilation, tests and Console. Windows verification remains deferred until final game verification.
 - **Time spent:** 20 minutes (estimate).
+
+
+## 2026-12-15 · Session 59 · Main Menu planning
+
+- **Goal:** Plan the minimal HA03 Main Menu and its entry into The Awakening.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - "Keep it minimal: game title, Start Game and Quit. Start Game should load The Awakening."
+  - "Use your recommended design decisions and a single implementation task."
+  - "Present the specification and plan for approval. Do not implement yet."
+  - "I approve the specification and implementation plan as written."
+- **What the AI produced:** Drafted the Feature 21 specification and one-task plan. It checked the HLD, Backlog, approved specs, existing UI and room scripts, UI input actions and saved build list. Static inspection confirmed the four enabled rooms and the three existing route links. It recorded my approval in the plan.
+- **Accepted:** I delegated design recommendations. I approved the specification and plan as written on 2026-12-15.
+- **Changed (and why):** The AI proposed a separate startup scene using the completion panel's uGUI layout conventions, the existing UI actions and an explicit load into The Awakening. Quit stops Editor Play Mode for the HA03 check.
+- **Rejected (and why):** I have not recorded any rejected contributions.
+- **How I verified it:** I have not reported personal verification. The AI checked the proposal against saved assets and documentation. Unity compilation, tests and Play Mode checks are pending implementation. Windows Quit verification is deferred to final game verification.
+- **Time spent:** 20 minutes (estimate).
+
+
+## 2026-12-15 · Session 60 · Main Menu implementation
+
+- **Goal:** Implement and verify Feature 21 Task 1 on `ha03/main-menu-task-1`.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - "Create ha03/main-menu-task-1 from main and use $implement-task to implement the approved task."
+  - "Compile, run existing tests and verify the acceptance criteria. Focus on menu functionality and entry into The Awakening. Reuse existing evidence for unchanged gameplay wherever possible."
+  - "Do not commit, push or merge."
+- **What the AI produced:** Added the saved menu scene, scene-local controller and startup build entry. Unity reported compilation up to date with no compile errors. All 40 Edit Mode tests passed, with 13 expected validation warnings. Play Mode confirmed readable 4:3 and 16:9 menus, default focus, arrow navigation, mouse and keyboard Start and Quit, a single load at the authored Awakening spawn despite repeated activation, movement, jumping and local R reload. An invalid path produced one warning and left the menu usable. The final Console showed zero errors and warnings. The AI retried capture and input probes using the supported screen capture and input event timing.
+- **Accepted:** I approved the specification and plan in Session 59. Implementation acceptance is pending my review.
+- **Changed (and why):** Added MainMenu first in the build list to provide the startup screen. The controller uses the exact Awakening path and guards repeated activation during loading. The AI reused Sessions 54–55 and 57–58 for the unchanged room handoffs and final replay.
+- **Rejected (and why):** I have not recorded any rejected contributions.
+- **How I verified it:** I have not reported personal verification. The AI compiled, ran the existing tests and checked the menu and Awakening entry in Editor Play Mode. My manual checks and independent review are pending. Windows startup and Quit remain for final game verification.
+- **Time spent:** 20 minutes (estimate).
+
+## 2026-12-15 · Session 61 · Main Menu Task 1 review
+
+- **Goal:** Review Feature 21 Task 1 against the approved specification and plan.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - "Check acceptance criteria, scope, compilation, existing tests and Console. Reuse valid evidence from Session 60."
+  - "I successfully completed the requested manual gameplay checks and accept the implementation if the review passes."
+- **What the AI produced:** Reviewed the full task diff and live build order on `ha03/main-menu-task-1`, with `main`, HEAD and merge base at `ab9bb5d`. Unity reported compilation up to date with zero compile errors. All 40 existing Edit Mode tests passed with zero failures or skips and 13 expected validation warnings. The sole Console error came from the CLI wrapper calling the unavailable `console_status` command. Reused Session 60's menu, load, invalid-path and Editor Quit checks and earlier evidence for the four-room route. **Verdict PASS.**
+- **Accepted:** I accept the Main Menu Task 1 implementation following the PASS verdict.
+- **Changed (and why):** Added this entry to record the independent review and my gameplay verification.
+- **Rejected (and why):** I have not recorded any rejected contributions.
+- **How I verified it:** I successfully completed the requested manual gameplay checks. The AI independently checked the saved wiring, effective build order, compilation, existing tests and Console. Windows startup and process exit on Quit remain for final game verification.
+- **Time spent:** 20 minutes (estimate).
