@@ -32,6 +32,8 @@
 - **Dependencies** — Task 1 reviewed and verified.
 - **Expected change scope** — `Assets/Scenes/MechanicsTest.unity`, authored through Unity. Add the panel, lintel and their visuals and wire room-local references. Temporary probes or Play Mode variations are discarded before handoff.
 
+- **Task 2 scope amendment** — Approved on 2026-12-15. Task 2 also permits changes to `Assets/Scripts/Environment/MovingDoor.cs` and its regression tests solely to correct the unexpected validation warning during normal player death. Preserve the safe hold, bounded warnings for invalid wiring, and existing movement, timing, collision and restart behavior.
+
 ### Acceptance criteria
 
 1. **Saved fixture.** Meet spec 1 **Fixture and ownership** and confirm the authored timing and actual clearance from specs 2 and 5.

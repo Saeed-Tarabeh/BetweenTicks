@@ -901,3 +901,71 @@ Subsequent verification is recorded in [Session 4](#2026-11-30--session-4--horiz
 - **Rejected (and why):** I recorded no new rejections.
 - **How I verified it:** I completed all requested physical gameplay checks successfully. I completed The Awakening, pressed R to replay, and confirmed that player movement was restored. The AI verified the amended scope and implementation against Session 33, reran all 26 Edit Mode tests, checked the Console, and reused the earlier physics evidence. No required Task 1 checks remain open.
 - **Time spent:** 20 minutes (estimate).
+
+
+## 2026-12-15 · Session 36 · Moving Doors Task 2 puzzle fixture
+
+- **Goal:** Author and verify the saved MechanicsTest door puzzle on `ha03/moving-doors-task-2` from main.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - "Use $implement-task to implement Task 2 of Docs/Plans/MovingDoors.md."
+  - "Reuse the verified MovingDoor component. Preserve existing mechanics, scene functionality and build settings."
+  - "Perform scene modifications through Unity Editor tooling, not direct YAML editing."
+  - "Compile, run the full Edit Mode suite and verify all Task 2 acceptance criteria. Report actual evidence and provide a simple checklist for my manual gameplay verification."
+- **What the AI produced:** Saved the panel and lintel through the Unity Editor. Reopened MechanicsTest and checked the geometry, collider and body settings, room wiring, visual dimensions and build list. Only The Awakening is enabled for the build. Unity completed a clean compilation with zero errors. The full post-compile Edit Mode suite exited 0 with 26 passed, zero failed or skipped and six expected validation warnings from that run. In Play Mode the first three eligible ticks held, tick 4 commanded 0.000140159842 units and maximum command-to-pose error was 0.0000000431 units. Full open provided 1.25 units of floor clearance and held for 25 fixed ticks. The virtual keyboard crossed in both directions after a missed cycle. The closed jump and partially open crossing were blocked. During 36 obstructed ticks the player and panel each moved zero units while the shuttle moved 1.08000755 units. Closing resumed after the player cleared the opening and idled. The player and shuttle moved 0.6000042 units together during the carry sample. R during an open hold, R after obstruction and blade contact each reloaded the authored closed pose. Blade death emitted one unexpected door validation warning before the successful reload. The AI completed The Awakening and replayed with R, which restored the player at spawn with control enabled.
+- **Accepted:** I had approved the plan and specification before implementation. Acceptance of the saved fixture is pending my review.
+- **Changed (and why):** The AI used contrasting colors for the panel and pocket and reused the room's existing square sprite and material. The scene diff adds the fixture to MechanicsTest. Temporary checks ran through the Editor with a virtual keyboard or Play Mode setup. Git reported one trailing space on the blank MonoBehaviour name serialized by Unity. The ProjectSettings status entry matched the HEAD blob and had no content diff.
+- **Rejected (and why):** I have not recorded any rejected contributions for this session.
+- **How I verified it:** I have not reported personal Play Mode checks. The AI checked the saved wiring and build list, compiled and ran the full suite, measured the saved fixture in Play Mode, exercised restart paths and replayed The Awakening. I still need to run the physical-input checklist and review the blade-death warning and the remaining extended obstruction checks.
+- **Time spent:** 20 minutes (estimate).
+
+
+## 2026-12-15 · Session 37 · Moving Doors Task 2 independent review
+
+- **Goal:** Independently review the saved MechanicsTest door fixture against Task 2 and investigate the blade-death warning.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - "Use $review-task to independently review Task 2 of Docs/Plans/MovingDoors.md."
+  - "Investigate the unexpected MovingDoor validation warning during blade death."
+  - "Reuse Task 1 verification evidence wherever applicable and repeat only the checks affected by saved scene integration."
+  - "Use $devlog to record Session 37 directly in Docs/DevLog.md."
+- **What the AI produced:** Reviewed the full scene addition against the approved plan. The branch, main, cached origin/main and merge base matched at `d381045`. The saved panel and static lintel matched the approved geometry, collision configuration and room wiring. The shuttle route was separate, and only The Awakening remained enabled for the build. The Unity recompile check reported up to date with no errors, and all 26 Edit Mode tests passed with no failures or skips and six expected test warnings. Play Mode verified 1.25 units of clearance, a 0.50-second open hold at full speed, and virtual-keyboard crossings in both directions after a missed opening. During the obstruction sample the panel and player held position while the shuttle moved 0.2000151 units. R during an open hold and after obstruction restored the door to Y = 0.75 and enabled player control. Two blade deaths each emitted one warning. The second diagnostic probe confirmed that the player was already dead and unsimulated, the multiplier and door velocity were zero, and the old scene was still loaded. Reload created a live player and reset the door. The AI reused prior evidence for unchanged Task 1 mechanics and the existing The Awakening route, plus the Task 2 handoff for the closed jump, partial clearance and passive carry checks. Criterion 1 passed. Criterion 2 failed the required clean-diagnostics check. The warning is a lifecycle diagnostic defect with no observed gameplay failure.
+- **Accepted:** The approved plan and specification were the review baseline. This review is pending my acceptance.
+- **Changed (and why):** Appended this review record. Git flagged one trailing space in the Unity-generated blank component name. The ProjectSettings status entry had no content diff and its raw hash matched HEAD. The AI exited Play Mode and restored The Awakening as the active scene.
+- **Rejected (and why):** I have not reported any new rejections.
+- **How I verified it:** I have not reported personal Task 2 checks. The AI inspected the diff and saved wiring, reran the full Edit Mode suite, and used temporary runtime probes and virtual input to verify cycling, crossings, obstruction and restart. I still need to try the puzzle with physical controls and confirm the Console stays clean after the diagnostic is addressed.
+- **Time spent:** 20 minutes (estimate).
+
+
+## 2026-12-15 · Session 38 · Moving Doors Task 2 death diagnostic correction
+
+- **Goal:** Record the Task 2 scope amendment and correct the MovingDoor warning observed during normal blade death in Session 37.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - "Record this amendment and its approval date in the implementation plan."
+  - "Use $write-feature-tests to reproduce the diagnostic issue before correcting it."
+  - "Genuinely invalid wiring still produces the existing bounded warning."
+  - "Verify the regression before and after the correction, run the full Edit Mode suite, and repeat blade death in the saved MechanicsTest scene."
+- **What the AI produced:** Recorded the 2026-12-15 approval in the Task 2 plan. Added an Edit Mode regression that invokes the existing death path before the door's fixed tick and checks for zero panel velocity, retained pose, a solid collider and no warning. Before the fix, the targeted test failed with the unexpected MovingDoor warning and Unity CLI exit 6. After the fix, compilation completed with zero errors and the targeted test passed with exit 0. The full Edit Mode suite passed 27 tests with zero failures or skips, exit 0, and six expected test warnings. In the saved MechanicsTest scene, the AI used a temporary Play Mode probe to place the player in the blade trigger while the door was closing and again while it was opening. Both deaths held the old panel, then reloaded a live player with control enabled and restored the closed panel at (-1, 0.75) with zero velocity. Neither run emitted a warning or error. The scene hash matched Session 37, including the Unity-generated whitespace.
+- **Accepted:** I approved changes to MovingDoor.cs and its regression tests solely for this warning. The correction is pending independent review.
+- **Changed (and why):** MovingDoor recognizes an unsimulated body whose EnvironmentalDeath component confirms death. It still checks the panel, references and collider ownership, and stops before commanding motion. Existing validation and warning behavior remain in the regression suite. The AI restored The Awakening as the active scene after testing.
+- **Rejected (and why):** I have not reported any rejections.
+- **How I verified it:** I have not reported new personal checks. The AI reproduced the warning before the fix, verified the corrected test and full suite, and repeated blade death during opening and closing in the saved scene. I still need to run the physical-input puzzle and The Awakening smoke checks during final review.
+- **Time spent:** 20 minutes (estimate).
+
+
+## 2026-12-15 · Session 39 · Moving Doors Task 2 final re-review
+
+- **Goal:** Independently re-review the amended Task 2 correction and incorporate my physical gameplay verification.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - "Use $review-task to independently re-review Moving Doors Task 2."
+  - "Independently verify compilation, all 27 Edit Mode tests and blade-death behavior in the saved MechanicsTest scene."
+  - "I have successfully completed all requested physical gameplay checks in MechanicsTest and The Awakening."
+  - "Report every acceptance criterion, scope compliance and the final review verdict."
+- **What the AI produced:** Reviewed Sessions 36–38 and the approved scope amendment. The task branch, local main, cached origin/main and merge base matched at `d381045`. The scene hash matched the reviewed fixture. The correction holds a confirmed dead player's door before further motion while retaining structural, ownership and tuning checks. The Edit Mode regression uses the real death method and checks the hold, solid collider and absence of the warning. Session 38 records the pre-fix failure. Unity completed a clean compile with no errors. The post-build Edit Mode run exited 0 with 27 passed, zero failed or skipped, and six expected validation warnings added by that run. The invalid-wiring cases still passed, including the wrong-collider warning and recovery after repair. In two fresh blade-death probes in saved MechanicsTest, the door held during closing and opening, then reloaded at (-1, 0.75) with zero velocity and restored player control. Neither probe produced a warning or error. Both Task 2 criteria passed using the new results, earlier timing and collision evidence, and my physical checks. Final verdict: PASS.
+- **Accepted:** I approved the narrow Task 2 amendment in Session 38. The final review record is pending my review.
+- **Changed (and why):** Appended this review record. The AI restored The Awakening as the active scene after Play Mode. The Unity-generated blank-name whitespace was preserved, and the ProjectSettings status entry had no content change.
+- **Rejected (and why):** I recorded no new rejections.
+- **How I verified it:** I successfully completed all requested physical gameplay checks in MechanicsTest and The Awakening, including the puzzle and restart checks and The Awakening completion and R replay. The AI independently checked the amended diff, reran compilation and all 27 Edit Mode cases, and reproduced blade death with a moving door in both directions. No mandatory Task 2 checks remain open.
+- **Time spent:** 20 minutes (estimate).
