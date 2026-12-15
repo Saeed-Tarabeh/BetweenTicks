@@ -11,6 +11,9 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/TheCrossing.unity
     guid: 1b888ddc35dbaa24aa78cf3e94c12146
+  - enabled: 1
+    path: Assets/Scenes/TheTrap.unity
+    guid: 1cb86104df1aa7642ae57b734cba3f88
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

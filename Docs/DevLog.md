@@ -1153,3 +1153,52 @@ Subsequent verification is recorded in [Session 4](#2026-11-30--session-4--horiz
 - **Rejected (and why):** I have not recorded any rejected contributions.
 - **How I verified it:** I successfully completed the required gameplay checks in Editor and Windows. The AI inspected the diff, recompiled, ran the existing suite and checked the Console.
 - **Time spent:** 20 minutes (estimate).
+
+
+## 2026-12-15 · Session 50 · The Trap planning
+
+- **Goal:** Design HA03 room 3 around hazard timing and plan the link from The Crossing.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - "Focus on hazard timing and environmental time control. Reuse existing components and include progression from The Crossing."
+  - "Use your recommended design decisions. Keep the specification and plan concise, with one implementation task if practical."
+  - "I approve the proposed specification and implementation plan with one amendment: defer Windows build verification until the final game is complete."
+- **What the AI produced:** Drafted the Feature 18 spec and a one-task plan. Checked the HLD, Backlog, existing blade and death behavior, The Crossing’s exit and the build list. Calculated nominal horizontal clearance, safe waiting distance and first opening times from the proposed dimensions and speeds.
+- **Accepted:** I delegated design recommendations. I approved both documents with Windows build verification deferred until the final game is complete.
+- **Changed (and why):** Proposed two blades with staggered openings and marked waiting spots to teach safe freezes. Combined room authoring and progression into one task with a standalone check before connecting the room. Updated both documents to defer Windows verification and recorded my approval.
+- **Rejected (and why):** I have not recorded any rejected contributions.
+- **How I verified it:** I have not reported personal verification. The AI checked the proposal against the existing mechanics and scene wiring. Editor gameplay checks are pending implementation. Windows verification is deferred.
+- **Time spent:** 20 minutes (estimate).
+
+
+## 2026-12-15 · Session 51 · The Trap implementation
+
+- **Goal:** Author The Trap and connect it to the production route on `ha03/the-trap-task-1`.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - "Create the branch ha03/the-trap-task-1 from main and use $implement-task to implement the approved task."
+  - "Compile, run existing tests and verify the acceptance criteria in Play Mode. Avoid unnecessary experiments and additional scope."
+  - "Do not commit, push or merge."
+- **What the AI produced:** Authored the Trap scene in Unity, linked The Crossing’s exit and enabled The Trap third. Framing included the corridor at 4:3 and 16:9. Keyboard Play Mode checks confirmed frozen-blade deaths on a run and jump, a recurring opening, blade hold through traversal, completion and local replay. The three-room keyboard smoke reached Trap completion, with one Single load at each doorway. The input driver was resumed on The Crossing’s exit bank after its timeout. Both compile checks passed. All 40 Edit Mode tests passed with 13 expected validation warnings. The gameplay Console had zero warnings or errors.
+- **Accepted:** I approved the design and deferred Windows verification in Session 50. Implementation acceptance is pending.
+- **Changed (and why):** Added The Trap scene and metadata, switched The Crossing to progression, removed its prototype Canvas and updated the build order. The room uses the existing hazard and lifecycle components.
+- **Rejected (and why):** I have not recorded any rejected contributions.
+- **How I verified it:** I have not reported personal verification. The AI compiled, ran the tests and completed the Editor keyboard checks. My Editor gameplay check and independent review are pending. Windows verification is deferred until the final game is complete.
+- **Time spent:** 20 minutes (estimate).
+
+
+## 2026-12-15 · Session 52 · The Trap Task 1 review
+
+- **Goal:** Review The Trap Task 1 against the approved Feature 18 plan and verify the HA03 checks.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - "Check acceptance criteria, scope, compilation, existing tests and Console. Reuse valid evidence from Session 51."
+  - "Keep verification proportionate to HA03. No Windows build or unnecessary experiments."
+  - "Only record owner verification that I explicitly confirm."
+  - "I successfully completed the required three-room Editor gameplay check and R replay."
+- **What the AI produced:** Reviewed the approved documents, full diff and saved wiring on `ha03/the-trap-task-1`. HEAD, main and merge base matched at `6c8ca90`, with The Crossing Task 2 merged. Unity reported compilation up to date with zero Console errors or warnings before tests. All 40 Edit Mode cases passed with zero failures or skips and 13 expected validation warnings. Session 51 supported blade timing, frozen-blade deaths, local completion and replay, and one Single load at each doorway. Its route driver resumed at The Crossing’s exit bank after a timeout. My Editor run completed the required route check. The AI matched all six task file hashes to the reviewed snapshot. All three criteria passed. **Final verdict PASS.**
+- **Accepted:** I approved the spec and plan in Session 50. I accept The Trap Task 1 and the final review verdict.
+- **Changed (and why):** Updated this entry in place to record my verification and acceptance and close the review.
+- **Rejected (and why):** I have not recorded any rejected contributions.
+- **How I verified it:** I successfully played the required three-room route in Unity Editor and confirmed R replay in The Trap. The AI checked the saved wiring and scope, compilation status, the Console and the existing Edit Mode suite. Windows verification remains deferred.
+- **Time spent:** 20 minutes (estimate).
