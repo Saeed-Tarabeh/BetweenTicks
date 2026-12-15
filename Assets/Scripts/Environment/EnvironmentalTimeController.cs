@@ -41,6 +41,9 @@ public sealed class EnvironmentalTimeController : MonoBehaviour
     private bool HasCurrentEvaluation => isActiveAndEnabled && PlayerIsAvailable &&
         player.DisableCount == evaluatedPlayerDisableCount && !settingsChanged && MatchesEvaluation();
 
+    internal bool ControlsPlayerBody(Rigidbody2D body) =>
+        player != null && body != null && player.gameObject == body.gameObject;
+
     private bool PlayerIsAvailable => player != null && player.isActiveAndEnabled;
 
     private void OnEnable()
