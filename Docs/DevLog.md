@@ -777,3 +777,127 @@ Subsequent verification is recorded in [Session 4](#2026-11-30--session-4--horiz
 - **Rejected (and why):** No contributions were rejected.
 - **How I verified it:** I have not reported personal execution of these checks. The AI verified GitHub access, the initial clean tree and branch refs, Unity connectivity and compilation, the current Console counts, and the 12 passing tests from the direct Unity run. It checked hook trust and enabled state and added the temporary comment. The AI compared the existing XML against the direct-run baseline and correlated the fresh 12-pass result with Unity's Editor log and the Codex turn-end timestamp. It removed the temporary comment, verified the test file byte for byte against HEAD, and checked Git status and whitespace.
 - **Time spent:** 20 minutes (estimate).
+
+## 2026-12-14 · Session 29 · Moving Doors planning
+
+- **Goal:** Agree on the Moving Doors design and prepare its specification and implementation plan for Home Assignment 03.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - "Use $plan-feature to design and plan the Moving Doors feature for BetweenTicks."
+  - "Consider how doors interact with environmental time, player movement, collision and room puzzles."
+  - "Ask me design questions one at a time. Do not make unapproved gameplay decisions."
+  - "Do not implement anything until I approve the specification and plan."
+  - "Yes. Moving doors should automatically cycle between open and closed states, controlled by the existing environmental time system."
+  - "Yes. The door should remain solid and pause before intersecting the player."
+  - "Preserve the door's current position and movement direction while obstructed."
+  - "Present the complete specification and implementation plan together for my final approval before coding."
+  - "I approve the Moving Doors specification and implementation plan as written."
+- **What the AI produced:** Reviewed the project instructions, HLD, backlog, relevant approved specs, runtime scripts and saved scene wiring. Confirmed that Moving Doors is a Must for HA03 and that The Awakening is the only enabled build scene. Resolved door activation and player obstruction with my input. Drafted Feature 15 in [MovingDoors.md](Specs/MovingDoors.md) and a two-task [implementation plan](Plans/MovingDoors.md). Checked fixture dimensions against the saved player and floor, checked task references against the specification, and checked the documentation diff for whitespace errors. Recorded approval in the plan and created the local Task 1 branch from main, carrying over the three documentation changes. The sandbox blocked the initial Git ref write. The approved retry succeeded.
+- **Accepted:** I approved automatic cycling between open and closed under the existing environmental time system, including gradual resumption. The player waits for sufficient clearance and moves to freeze the door while crossing. Pressure plates and switches are outside this feature. I approved keeping the door solid and holding its position and direction before it intersects the player. It resumes closing when clear and environmental time permits, with no crushing, death, forced displacement, clipping, automatic reopening or cycle reset. I delegated remaining recommendations within the HLD, backlog, architecture and course constraints. I approved both documents as written on 2026-12-14.
+- **Changed (and why):** Selected a vertical panel with a brief open hold measured in environmental time to make the crossing window readable. Chose immediate reversal at the closed endpoint to simplify the cycle. Planned a MechanicsTest fixture to demonstrate crossing and obstruction while preserving The Awakening.
+- **Rejected (and why):** I excluded lethal contact, forced pushing, and automatic reopening or resetting on obstruction to preserve predictable traversal. Pressure plates and switches are outside scope.
+- **How I verified it:** I confirmed the cycle and collision rules in chat. I have yet to report hands-on checks. The AI reviewed saved scene settings and runtime code, checked the planned geometry and task references, and ran documentation whitespace checks. I gave final approval in chat. The AI verified the active branch, its base and the three local documentation changes. Unity verification remains pending for implementation.
+- **Time spent:** 20 minutes (estimate).
+
+## 2026-12-14 · Session 30 · Moving Doors Task 1
+
+- **Goal:** Implement and verify the reusable Moving Doors panel on `ha03/moving-doors-task-1` against the approved Feature 15 specification.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - "Use $implement-task to implement Task 1 of Docs/Plans/MovingDoors.md on ha03/moving-doors-task-1."
+  - "Use $write-feature-tests where applicable to create regression tests based on the approved acceptance criteria."
+  - "Perform the required verification and report actual command outputs, acceptance criteria results and any remaining manual checks."
+  - "Do not implement Task 2, commit, push or merge."
+- **What the AI produced:** Added `MovingDoor` and 13 Edit Mode regression cases. The door uses the room's current fixed-step multiplier, confirms arrival from the completed physics pose, and checks the full swept area before commanding motion. The initial 12 cases failed because the component was absent. The final Unity compile succeeded and the full Edit Mode run reported 25 passed, 0 failed and 0 skipped, with five expected validation warnings. Temporary MechanicsTest sampling measured a maximum pose error of 4.284084 × 10⁻⁸ units, 25 dwell ticks at full speed, and zero pose or dwell change in six blocked-input and takeoff checks. At the first unsafe closing tick the command was zero with a 0.0150003843-unit gap. The subsequent 36 sampled blocked ticks showed zero motion and zero player displacement against a stationary-panel baseline while the shuttle continued. The AI also checked passive carry, lifecycle holds and a crossing in each direction. It discarded the temporary fixture and probe and replayed The Awakening through completion and R using the normal bindings with a virtual keyboard.
+- **Accepted:** I had approved the plan and specification in Session 29. Acceptance of the implementation and verification is pending my review.
+- **Changed (and why):** The AI used conservative swept bounds with contact clearance and predicted player motion to avoid pushing. It used the running Editor's Pipeline HTTP API because the documented CLI executable was missing. It reused the existing Edit Mode assembly and supplied completed poses in its isolated tests. The temporary Play Mode probe measured actual physics poses.
+- **Rejected (and why):** I have not recorded any implementation rejections for this session.
+- **How I verified it:** I have not reported personal Play Mode checks. The AI compiled and ran the tests, measured the temporary fixture, completed the existing route, and checked the Git diff. Live obstruction near both side edges and the upper pocket still needs a hands-on pass. I will also replay The Awakening with physical controls. The broader lintel and room recovery checks belong to the saved fixture in Task 2.
+- **Time spent:** 20 minutes (estimate).
+
+## 2026-12-14 · Session 31 · Moving Doors Task 1 independent review
+
+- **Goal:** Independently review the reusable moving door against the approved Task 1 criteria, rerun Unity verification, and investigate side-edge and pocket contacts with temporary fixtures.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - "Use $review-task to independently review Task 1 of Docs/Plans/MovingDoors.md on ha03/moving-doors-task-1."
+  - "Independently compile and run all Edit Mode tests."
+  - "Where possible, resolve outstanding verification using temporary runtime fixtures without modifying saved scenes or implementing Task 2."
+  - "Report each acceptance criterion, actual evidence and the final review verdict. Do not mark unverified mandatory criteria as passed."
+  - "Do not fix implementation issues, commit, push or merge."
+- **What the AI produced:** Independently reviewed the approved plan and specification, the implementation handoff, the untracked door and tests with their metadata, and the existing fixed-step pipeline. The branch, local main, cached origin/main and merge base all resolved to `20709e7`. Task changes were in the working tree. The sandbox could not launch the CLI or read the Pipeline descriptor. With approved execution, authenticated Pipeline reached the correct Unity 6000.3.28f1 Editor. A clean compilation completed with zero errors. Both the unfiltered Pipeline run and the final CLI run passed 25 Edit Mode cases, with zero failures and skips. The first run recorded five expected door validation warnings and zero current Console errors. Outside the sandbox, CLI status, help and list exited 0. The final CLI recompile exited 0 and reported a Console-read limitation. The direct Console query showed no compile failure and retained diagnostics from temporary probes.
+  - The AI sampled 249 fixed steps in an unsaved MechanicsTest fixture. The first three eligible ticks held, tick 4 commanded 0.000140159842 units, and two open holds consumed 50 full-speed ticks in total. Maximum command-to-pose error was 4.284084 × 10⁻⁸ units.
+  - In a temporary local 2D physics scene, high-speed closing held at the center and both side edges for 36 ticks each, with player positions matching stationary baselines. An opening sweep with clear endpoints held when the player started between them. Upper-lip approach on either side produced zero commanded motion and matched the stationary baseline, including about 0.007 units of transient penetration. Actual authored-player pocket coverage remains incomplete. Probe setup emitted errors and warnings when attaching unwired components. The AI discarded the temporary fixtures and exited Play Mode.
+  - The review verdict was **FAIL**. Under mismatched same-room wiring, the door commanded a 1.25-unit closing step across the actual player while checking a different player collider. The AI also drove The Awakening from spawn through shuttle carry to the visible completion panel with a virtual keyboard. Its R attempts did not establish replay. Full live interruption and carry sampling in the temporary door fixture remains incomplete.
+- **Accepted:** The approved specification and plan from Session 29 were the review baseline. Acceptance of this review is pending my review.
+- **Changed (and why):** Added this review record to the dev log. The AI used transient Play Mode objects and instrumentation to measure real physics and fixed-step behavior while preserving the saved scenes and implementation.
+- **Rejected (and why):** I have not recorded any rejections. The AI's review failed the invalid-wiring criterion because the door accepted a collider belonging to a different same-room player.
+- **How I verified it:** I have not reported personal checks. The AI inspected Git and the fixed-step code, confirmed the CLI worked outside the sandbox, requested a clean Unity compile, and ran the full Edit Mode suite twice with 25 passes each time. It measured door travel and contacts with temporary fixtures, reproduced the mismatched-wiring command, and observed The Awakening completion. I still need to verify physical R replay and repeat the live interruption, passive carry, and pocket checks with the authored player in a temporary fixture. The AI checked that the Git inventory contained no leftover fixture or scene changes.
+- **Time spent:** 20 minutes (estimate).
+
+
+## 2026-12-15 · Session 32 · Moving Doors Task 1 wiring correction
+
+- **Goal:** Correct the player-collider ownership defect from the independent Task 1 review and collect regression and runtime evidence.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - "Validate that the assigned player collider belongs to the player evaluated by the environmental time controller."
+  - "On mismatched wiring, prevent door movement and issue a bounded validation warning."
+  - "Resolve the remaining automated and runtime verification gaps identified in Session 31 wherever possible."
+- **What the AI produced:** Added a regression with two same-room players. The original door commanded a closing step of -1.25 units against an expected zero. After the correction, the test passed, including one warning across consecutive invalid ticks and resumed closing after repair. Unity compilation completed with zero compiler errors. The full suite passed 26 tests with zero failures or skips. In temporary MechanicsTest Play Mode, wrong wiring held the solid panel at Y = 0.75 with zero velocity while the multiplier was 1. Correct wiring restored upward velocity to 1.5 units/s. During the carry sample, the authored player remained grounded and moved 0.123263359 units with the shuttle while the door advanced 0.153263569 units. The AI exited Play Mode and restored The Awakening as the active scene.
+- **Accepted:** The Session 29 plan and specification remain the baseline. Acceptance of this correction is pending my review.
+- **Changed (and why):** Added a read-only ownership check on the environmental time controller so the door can reject a collider on a different player body. Reused the door's existing warning latch. The controller's timing and evaluation logic were preserved.
+- **Rejected (and why):** I have not recorded any rejected contributions during this correction.
+- **How I verified it:** I have not reported any personal checks. The AI reproduced the failure, ran the corrected regression and full suite, and sampled actual Unity motion before and after repairing wrong wiring. It also repeated passive carry with the authored player. Live interruption sampling in each phase, authored-player pocket contacts, and an owner-run completion and R replay remain pending.
+- **Time spent:** 20 minutes (estimate).
+
+## 2026-12-15 · Session 33 · Moving Doors Task 1 re-review
+
+- **Goal:** Independently re-review the Task 1 wiring correction and complete as much of the remaining Unity verification as possible.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - "Use $review-task to independently re-review Task 1 of Docs/Plans/MovingDoors.md."
+  - "Verify the collider identity correction, regression test quality, warning behavior and recovery after restoring valid wiring."
+  - "Complete the remaining runtime verification wherever possible, particularly phase-by-phase interruptions and authored-player upper-pocket contact."
+  - "Independently compile, run all 26 Edit Mode tests and inspect the Console. Distinguish historical errors from new errors."
+  - "Use $devlog to record Session 33 directly in Docs/DevLog.md. Complete every field, including How I verified it. Keep the estimate at 20 minutes."
+- **What the AI produced:** Reviewed the approved plan and specification, Sessions 30–32, and the working-tree snapshot of `ha03/moving-doors-task-1`. HEAD, local main, cached origin/main and the merge base all matched at `20709e7`. The same-room regression checks a wrong collider, two held ticks, a single warning, retained pose and resumed closing after repair. Session 32 records the red result. The AI independently ran `unity command test run --mode EditMode` with 26 passed, 0 failed and 0 skipped. Six expected validation warnings were emitted. Two retained errors came from a prior attempt to run tests during Play Mode. The review observed no new Console errors. The standard recompile reported up to date. A clean compilation requested through the Editor compilation API completed and reloaded the assemblies. The post-reload run again exited 0 with 26 passed, 0 failed and 0 skipped. The final Console showed zero current errors and 18 expected warnings accumulated across three runs after the scene reset.
+  - In unsaved MechanicsTest Play Mode probes, the authored player used ordinary horizontal input, wall-blocked input and accepted takeoff in each of the three door phases. All nine manually stepped physics cases held pose and dwell at multiplier zero. Idle resumed the retained phase through the ramp. The wrong collider held the panel at Y = 0.75 and emitted one warning per invalid interval. Valid wiring restored 1.5 units/s on the next tick.
+  - Authored-player pocket probes used a temporary elevated support to reach the lip. At the initial overlap, both sides held and matched stationary baselines. Fresh Play Mode runs at the left lip with a 0.015-unit initial gap measured zero player displacement in both runs. The moving panel retained separation. A reused-fixture run produced mismatched baselines and was excluded from the conclusion. The AI discarded all temporary objects and reopened The Awakening clean.
+  - **Verdict: FAIL.** The collider ownership correction works, but its shared-controller edit exceeds the approved Task 1 scope in the recorded plan. Criterion 1 passed with prior cycle evidence and the new phase checks. Criterion 2 passed for tested safety and recovery behavior. Criterion 3 remains unverified for physical completion and R replay.
+- **Accepted:** The Session 29 plan and specification remain my review baseline. Acceptance of this re-review is pending my review.
+- **Changed (and why):** Appended this review record. The AI used virtual keyboard input and manually ordered Unity physics steps to sample all three phases and compare authored-player pocket contact. Saved scenes and gameplay code were preserved.
+- **Rejected (and why):** I have not recorded any explicit rejections. The AI flagged the shared-controller edit against the approved scope.
+- **How I verified it:** I have not reported personal checks. The AI reviewed the Git diff, verified the wrong-collider warning and repair, ran all 26 tests, compared Console diagnostics and sampled the temporary scene. I still need to replay The Awakening through completion and R with physical controls. I can also repeat the interruption and pocket checks in normally running Play Mode to confirm the manual-step evidence with physical controls.
+- **Time spent:** 20 minutes (estimate).
+
+## 2026-12-15 · Session 34 · Moving Doors Task 1 scope amendment
+
+- **Goal:** Record my approval of the narrowly scoped player-body ownership check in the Moving Doors implementation plan.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - "I approve the narrowly scoped addition of ControlsPlayerBody to EnvironmentalTimeController.cs for validating the moving door's player collider."
+  - "The environmental time controller's existing timing and gameplay behavior must remain unchanged. No other shared-system modifications are authorized."
+  - "Preserve the original independent review records."
+- **What the AI produced:** Recorded the 2026-12-15 amendment in the Task 1 plan while retaining the original 2026-12-14 approval. The AI inspected the controller diff and confirmed that its only change was the read-only ownership helper. It checked the plan diff and verified that the existing dev log was preserved byte for byte before this entry.
+- **Accepted:** I approved adding `ControlsPlayerBody(Rigidbody2D)` to `EnvironmentalTimeController.cs` for moving-door collider validation. This is the sole shared-system change I authorized.
+- **Changed (and why):** Amended Task 1's scope so the door can verify that its obstruction collider belongs to the player evaluated by the room controller. The helper lets the door hold safely when the assigned collider belongs to a different player in the same room. Sessions 31 and 33 retain their original findings and verdicts.
+- **Rejected (and why):** I recorded no additional rejections. My approval is limited to the ownership query, with the controller's timing and gameplay behavior preserved.
+- **How I verified it:** I confirmed the scope in chat. I have not reported any new hands-on checks. The AI inspected the controller diff and verified the documentation edits. Session 33 records the clean compile, 26 passing Edit Mode tests and the observed hold and recovery with wrong and restored wiring. Physical completion and R replay in The Awakening remain pending.
+- **Time spent:** 20 minutes (estimate).
+
+## 2026-12-15 · Session 35 · Moving Doors Task 1 final review
+
+- **Goal:** Close the Task 1 review against the approved scope amendment and verify readiness for the owner to commit.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - "The scope amendment recorded in Session 34 is approved."
+  - "I have completed all requested physical gameplay checks successfully, including The Awakening completion, R replay and restored player movement."
+  - "Verify the amended scope and confirm that the implementation has not changed since the previous review. Incorporate my manual verification into the acceptance criteria."
+  - "Reuse the existing verification evidence where it remains valid. Do not unnecessarily repeat completed physics experiments."
+- **What the AI produced:** Verified that HEAD, local main, cached origin/main and the merge base matched at `20709e7`. Compared the full door, test and metadata text with the Session 33 review captures and confirmed the controller patch matched the prior reviewed blob. Its single addition is the approved read-only ownership query. The apparent ProjectSettings status entry matched the HEAD blob and had no content diff. Unity 6000.3.28f1 reported compilation up to date with no compiler errors. The fresh full Edit Mode run exited 0 with 26 passed, 0 failed and 0 skipped. The current Console showed zero errors and six expected validation warnings after the run. The AI reused the prior clean compile, cycle, interruption, carry and collision measurements. All three acceptance criteria passed, and Task 1 is ready for me to commit.
+- **Accepted:** I approved the Session 34 scope amendment for the read-only ownership query. The final review record is pending my review.
+- **Changed (and why):** Added the final review record to capture my physical verification and close the scope and replay findings. The prior review records were preserved.
+- **Rejected (and why):** I recorded no new rejections.
+- **How I verified it:** I completed all requested physical gameplay checks successfully. I completed The Awakening, pressed R to replay, and confirmed that player movement was restored. The AI verified the amended scope and implementation against Session 33, reran all 26 Edit Mode tests, checked the Console, and reused the earlier physics evidence. No required Task 1 checks remain open.
+- **Time spent:** 20 minutes (estimate).
