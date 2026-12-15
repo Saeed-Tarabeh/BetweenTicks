@@ -1058,3 +1058,66 @@ Subsequent verification is recorded in [Session 4](#2026-11-30--session-4--horiz
 - **Rejected (and why):** I have not recorded any rejected contributions for this session.
 - **How I verified it:** I completed both physical-control checks. In Unity, I played the saved Awakening through Prototype Complete and replayed with R. In the Windows executable, I traversed the fixture to the destination without an intermediate overlay, checked idle machinery resumption and player controls, and restarted the destination with R. The AI independently compiled, inspected the Console, ran all 40 Edit Mode tests, and verified the routing, arrival, restart races, invalid setups, recovery and door hold with runtime probes. All required checks are complete.
 - **Time spent:** 20 minutes (estimate).
+
+
+## 2026-12-15 · Session 45 · The Crossing planning
+
+- **Goal:** Design and plan The Crossing for HA03 as a two-shuttle timing puzzle, with Room Progression from The Awakening, local death and replay, and placeholder visuals.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - "Use $plan-feature to design and plan The Crossing for BetweenTicks."
+  - "Design a satisfying puzzle centered on moving platform timing and environmental time control."
+  - "Reuse existing verified gameplay components rather than introducing new systems."
+  - "Include integration with The Awakening through the completed Room Progression system."
+  - "Proceed with your recommended design decisions without individual questions unless there is a significant conflict, ambiguity or risk."
+  - "Use $devlog to record Session 45 directly in Docs/DevLog.md. Complete every field, including How I verified it. Keep the estimate at 20 minutes."
+  - "Do not implement, commit, push or merge."
+  - "I approve The Crossing specification and implementation plan as written."
+  - "Pay particular attention to transfer-jump reliability, comfortable timing windows and shortcut prevention during implementation."
+  - "Create the dedicated branch ha03/the-crossing-task-1 from main, preserving the approved planning documents."
+- **What the AI produced:** Drafted the Feature 17 specification and two-task implementation plan. Inspected the backlog, HLD, approved behavior, player and room scripts, saved Awakening wiring, shared inputs and effective build list. Confirmed Room Progression was merged on main and The Awakening was still the only enabled scene. Checked the layout arithmetic against the approved jump envelope. The nominal transfer requires 5.40–6.075 units and recurs about every 24 effective seconds. The static-A calculation leaves 0.4 units of separation from a shortcut and the static-B calculation leaves 1.2 units between transfer and exit reach bands. Checked both new documents for trailing whitespace and recorded my approval. Created `ha03/the-crossing-task-1` from `main` at `0a8a29a` and verified that both approved documents were preserved in the working tree.
+- **Accepted:** I approved the specification and implementation plan as written on 2026-12-15. I asked for particular attention to transfer-jump reliability, comfortable timing windows and shortcut prevention during implementation.
+- **Changed (and why):** Added the spec, plan and this log entry. The proposed layout uses two shuttle speeds to create a recurring transfer cue, a narrower first deck to preserve a shortcut margin, and a local provisional completion panel so the room is playable before The Trap. The plan makes standalone verification a prerequisite for activating the saved production link. The AI updated the plan approval field and finalized this session in place to record my approval and the branch setup.
+- **Rejected (and why):** I have not recorded any rejected contributions.
+- **How I verified it:** I have not reported any personal verification. The AI compared the documents with the approved mechanics and saved wiring, then calculated timing, jump reach and shortcut bounds. I approved both documents. The AI checked the recorded approval, branch base and documentation-only working tree. Unity compilation, measured Play Mode checks, physical-control runs and Windows verification are pending implementation.
+- **Time spent:** 20 minutes (estimate).
+
+
+## 2026-12-15 · Session 46 · The Crossing standalone room
+
+- **Goal:** Author The Crossing in Unity and verify Task 1 on `ha03/the-crossing-task-1`.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - "Follow the approved specification and preserve the planning documents."
+  - "Reuse existing verified gameplay components and create the room through Unity Editor tooling."
+  - "Verify multiple consecutive successful traversals using normal gameplay inputs. Measure actual jump distances and timing windows rather than relying solely on calculated estimates."
+  - "Compile, run the full Edit Mode suite and verify every Task 1 acceptance criterion."
+  - "Do not implement Task 2, commit, push or merge."
+- **What the AI produced:** Authored and saved `TheCrossing.unity` and its Unity metadata via the Unity Editor. Inspected saved geometry, references and 4:3 and 16:9 views. Unity compilation reported zero errors. All 40 Edit Mode tests passed with 13 expected validation warnings. Three consecutive crossings using Input System keyboard events completed with zero deaths. Boarding covered both sides of A's reversal and transfers covered both sides of the alignment. Measured takeoff-to-grounded distances were 4.10–5.40 units for boarding, 5.50–6.10 for transfer and 6.80 for dismount with right held through landing. Measured cue durations were 1.76 seconds for boarding, 0.60 for transfer and 1.36 for B's dismount position. The skipped alignment returned after 24.08 effective seconds. Settled carry drift stayed below 0.007 units per axis. Shortcut attempts found no bypass in the tested layouts. The AI verified one local reload on missed boarding, transfer and dismount, fresh and held R behavior, and replay from completion. The Awakening still reached Prototype Complete and replayed with R. The Play Mode Console showed zero warnings and errors.
+- **Accepted:** I had already approved the layout and plan in Session 45. The implementation is pending my review.
+- **Changed (and why):** Added the standalone scene, using the original room's player, time, restart and completion wiring as a starting point. Added two shuttles and visual timing cues for the approved route, with a local completion overlay for direct Editor play.
+- **Rejected (and why):** I have not recorded any rejected contributions.
+- **How I verified it:** I have not reported a personal Play Mode run. The AI verified the scene in the Editor with keyboard events and temporary instrumentation. The three clean routes ran from the authored spawn, with R replays between them. The shortcut checks also used temporary frozen snapshots to isolate the jump geometry. I still need to play the route on physical controls and review the change.
+- **Time spent:** 20 minutes (estimate).
+
+
+## 2026-12-15 · Session 47 · The Crossing Task 1 independent review
+
+- **Goal:** Independently review Task 1, Author and validate the standalone puzzle, against the approved Feature 17 spec and plan and the Session 46 handoff.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - "Use $review-task to independently review Task 1 of Docs/Plans/TheCrossing.md."
+  - "Pay particular attention to transfer-jump reliability, timing windows, missed-window recovery, shortcut prevention and camera readability."
+  - "Independently verify successful traversal, death, restart and completion behavior."
+  - "Compile, run all 40 Edit Mode tests and inspect the Console."
+  - "Use $devlog to record Session 47 directly in Docs/DevLog.md. Complete every field, including How I verified it. Keep the estimate at 20 minutes."
+  - "Do not record owner verification unless I explicitly confirm it."
+  - "I successfully completed all requested physical gameplay checks and am satisfied with the puzzle difficulty, timing and readability."
+  - "Use $review-task to finalize the Task 1 verdict based on my confirmed verification and the existing independent evidence."
+  - "Report the exact files to commit."
+- **What the AI produced:** Reviewed the December 15 approval and all task files on `ha03/the-crossing-task-1`. HEAD, local main, cached origin/main and the merge base were `0a8a29a7ebfd5c22a1af7fc7a4456756f33a846a`. The saved room matched the specified geometry, references and tuning. Direct camera renders at 4:3 and 16:9 showed both full patrols, all jumps, the spawn and doorway. Unity compiled and passed all 40 Edit Mode tests with zero failures or skips, zero Console errors and 13 expected validation warnings. Three consecutive clean Play Mode runs used virtual keyboard input. Boarding worked before and after A reversed, transfer landings covered both sides of alignment at 5.50–6.00 units, and all three early dismounts traveled 6.10 units. The measured boarding, transfer and dismount cue widths were 1.76, 0.60 and 1.36 effective seconds. The deliberately skipped cue returned after 24.08 effective seconds and the run completed. Both shuttles held on takeoff. Eligible ticks 1–3 held, tick 4 published 0.004672 and tick 28 published 1. Relative carry drift stayed within 0.0066 units per axis. Frozen-snapshot shortcut trials found no bypass or wall climb. Each missed jump caused one local death and reload at Y about −4.13. Completion fired once per clean run, showed the panel, stopped both shuttles and replayed once on R. Fresh R worked on both banks, both shuttles and in the air. While carried at full speed, rider and shuttle velocities matched at −1.50 and −0.75 units/s on A and B. Each fresh R loaded once, holding and releasing added zero loads, and the new player was live at the authored spawn with zero velocity and multiplier and a hidden panel. The saved Awakening route reached Prototype Complete with zero deaths and replayed once on R. Gameplay produced zero Console warnings or errors. Both Task 1 criteria passed independent checks. Scope passed. After I confirmed physical verification, the AI matched SHA-256 hashes for the saved scene, its metadata, the plan and the specification to the reviewed snapshot and confirmed that shared gameplay, The Awakening and production settings matched the base. The independent results still apply to this snapshot. Final verdict **PASS**.
+- **Accepted:** I approved the Feature 17 specification and plan in Session 45. I accept the Task 1 implementation and final PASS verdict. I am satisfied with the puzzle difficulty, timing and readability.
+- **Changed (and why):** Added this review entry and finalized it in place to record my physical verification, acceptance and the final verdict. The AI used disposable virtual-keyboard probes and camera captures. Frozen patrol snapshots isolated shortcut geometry, and the right-wall trial temporarily disabled doorway completion in memory to isolate the wall. Removed the temporary probes and captures. The scene, approved documents, shared gameplay systems, The Awakening and production settings retained their reviewed contents. The Awakening remains the only enabled build scene.
+- **Rejected (and why):** I have not recorded any rejected contributions for this session.
+- **How I verified it:** I successfully completed all requested physical gameplay checks. I verified the cues and framing at both aspect ratios, crossed on both sides of the timing cues, skipped an alignment and recovered, and landed the early dismount. I exercised the jump misses and held-R behavior, then finished and replayed both rooms. The AI independently inspected the scene and camera renders, compiled, passed all 40 Edit Mode tests, and checked timing, shortcut prevention and lifecycle behavior in Play Mode with virtual keyboard input. All required Task 1 verification is complete.
+- **Time spent:** 20 minutes (estimate).
