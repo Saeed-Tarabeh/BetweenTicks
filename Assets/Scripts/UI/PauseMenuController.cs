@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -17,6 +18,9 @@ public sealed class PauseMenuController : MonoBehaviour
     private bool paused;
     private float previousTimeScale;
     private int resumedFrame = -1;
+
+    internal bool IsPaused => paused;
+    internal event Action PauseChanged;
 
     internal bool BlocksGameplayInput => paused || resumedFrame == Time.frameCount;
 
@@ -51,6 +55,7 @@ public sealed class PauseMenuController : MonoBehaviour
         Time.timeScale = 0f;
         overlay.SetActive(true);
         eventSystem.SetSelectedGameObject(resumeButton.gameObject);
+        PauseChanged?.Invoke();
     }
 
     public void Resume()
@@ -82,5 +87,6 @@ public sealed class PauseMenuController : MonoBehaviour
         Time.timeScale = previousTimeScale;
         eventSystem.SetSelectedGameObject(null);
         overlay.SetActive(false);
+        PauseChanged?.Invoke();
     }
 }
