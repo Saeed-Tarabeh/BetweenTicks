@@ -1386,3 +1386,50 @@ Subsequent verification is recorded in [Session 4](#2026-11-30--session-4--horiz
 - **Rejected (and why):** I have not recorded any rejected contributions.
 - **How I verified it:** I successfully completed the requested manual gameplay checks. The AI independently reviewed the diff and wiring, reran compilation and tests, and checked the Console. It reused the Session 63 Play Mode evidence for pause behavior.
 - **Time spent:** 20 minutes (estimate).
+
+
+## 2026-12-16 · Session 65 · Final Ending planning
+
+- **Goal:** Plan the minimal HA03 Final Ending for The Last Tick in one implementation task.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - “Replace The Last Tick's temporary completion panel with a proper game ending. Reuse existing UI and scene-loading functionality wherever possible.”
+  - “Keep it minimal. No cinematics, animations, audio or additional visual polish beyond HA03 requirements.”
+  - “Use your recommended design decisions and a single implementation task.”
+  - “Present the specification and plan for approval. Do not implement yet.”
+  - "I approve the specification and implementation plan as written."
+- **What the AI produced:** Drafted the Feature 23 spec and single-task plan. It checked the HLD, Backlog, approved specs, scripts, input actions and saved scene wiring. Static inspection confirmed the existing completion panel, the room's shared UI input and the enabled MainMenu destination. It recorded my approval in the plan.
+- **Accepted:** I delegated design recommendations. I approved both documents as written on 2026-12-16.
+- **Changed (and why):** The AI proposed adapting the existing overlay to show victory and adding a Main Menu button through the room's load dispatcher. It kept R replay and Escape pause so the ending follows the existing controls.
+- **Rejected (and why):** I have not recorded any rejected contributions.
+- **How I verified it:** I have not reported personal verification. The AI checked the proposal against the saved project and reviewed the documentation diff. Unity compilation, tests and Play Mode checks are pending implementation.
+- **Time spent:** 20 minutes (estimate).
+
+## 2026-12-16 · Session 66 · Final Ending implementation
+
+- **Goal:** Implement Feature 23 Task 1 and verify the ending and pause interaction on `ha03/final-ending-task-1`.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - "Compile, run existing tests and verify the ending-specific acceptance criteria. Ensure the completion overlay and pause menu do not conflict with each other."
+  - "Reuse existing verification evidence for unchanged mechanics."
+  - "Do not commit, push or merge."
+- **What the AI produced:** Reused The Last Tick's completion panel, room EventSystem and load dispatcher. Unity compiled with zero errors and all 40 existing Edit Mode tests passed. Play Mode probes checked text fit at both target resolutions, completion hold, death priority, R replay, mouse and keyboard return, the three room handoffs, pause focus and input isolation, and recovery after a deliberately failed load. The final probe reported zero errors and one expected warning.
+- **Accepted:** I approved the specification and plan in Session 65. Implementation acceptance is pending my review.
+- **Changed (and why):** Added a scene-local ending controller and a pause state notification so the ending button yields input to pause and regains focus when pause closes. It also ignores submit in the frame pause closes to avoid an unintended load.
+- **Rejected (and why):** I have not recorded any rejected contributions.
+- **How I verified it:** I have not reported personal verification. The AI ran Unity compilation, Edit Mode tests and targeted Play Mode checks, using exit-placement fixtures for scene handoffs and earlier sessions for normal traversal. My manual checks and independent review are pending.
+- **Time spent:** 20 minutes (estimate).
+
+## 2026-12-16 · Session 67 · Final Ending Task 1 review
+
+- **Goal:** Review Feature 23 Task 1 against the approved Final Ending specification and plan.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - "Check acceptance criteria, scope, compilation, existing tests and Console. Reuse valid evidence from Session 66."
+  - "I successfully completed the requested manual gameplay checks and accept the implementation if the review passes."
+- **What the AI produced:** Reviewed the full diff and saved scene wiring on `ha03/final-ending-task-1`, with main, HEAD and merge base at `596fb6a`. Unity compilation was up to date with zero errors. All 40 Edit Mode tests passed with zero failures or skips. The Console showed zero errors and 13 expected test warnings. Session 66 evidence and my gameplay checks covered all three criteria. **Verdict PASS.**
+- **Accepted:** I accept Final Ending Task 1 following the PASS verdict.
+- **Changed (and why):** Added this entry to record the independent review and my gameplay verification.
+- **Rejected (and why):** I have not recorded any rejected contributions.
+- **How I verified it:** I successfully completed the requested manual gameplay checks. The AI reviewed the saved wiring and diff, reran compilation and tests, and reused Session 66 evidence for the layout, ending and pause behavior, and scene transitions.
+- **Time spent:** 20 minutes (estimate).
