@@ -969,3 +969,58 @@ Subsequent verification is recorded in [Session 4](#2026-11-30--session-4--horiz
 - **Rejected (and why):** I recorded no new rejections.
 - **How I verified it:** I successfully completed all requested physical gameplay checks in MechanicsTest and The Awakening, including the puzzle and restart checks and The Awakening completion and R replay. The AI independently checked the amended diff, reran compilation and all 27 Edit Mode cases, and reproduced blade death with a moving door in both directions. No mandatory Task 2 checks remain open.
 - **Time spent:** 20 minutes (estimate).
+
+
+## 2026-12-15 · Session 40 · Room Progression planning
+
+- **Goal:** Define the minimal HA03 room progression behavior and task plan for my approval before implementation.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - "Use $plan-feature to design and plan the Room Progression feature for BetweenTicks."
+  - "Proceed with your recommended design decisions without individual questions unless there is a significant conflict, ambiguity or risk."
+  - "Present the complete specification and implementation plan for my final approval before coding."
+  - "Use $devlog to record Session 40 directly in Docs/DevLog.md."
+  - "I approve the Room Progression specification and implementation plan as written."
+  - "Create the dedicated branch ha03/room-progression-task-1 from main, preserving the approved planning documents."
+- **What the AI produced:** Drafted Feature 16 and a two-task plan. The AI inspected project scope, related specs, the room lifecycle scripts, The Awakening's saved wiring, the R binding and the build scene list. It identified the existing panel requirement, shared restart load path and moving-door validation issue when completion suspends the player body. It checked the documentation changes for whitespace, recorded approval and created the local Task 1 branch from main with the planning documents in the working tree.
+- **Accepted:** I approved the specification and implementation plan as written on 2026-12-15.
+- **Changed (and why):** Added the Room Progression specification and plan. The proposal uses explicit scene paths and scene-owned initialization to reuse the existing reload behavior. The prototype exit remains playable until a destination is ready. Updated the plan approval field and finalized this session record to capture my approval and branch setup.
+- **Rejected (and why):** I have not recorded any rejected contributions for this session.
+- **How I verified it:** I have not reported personal verification for Session 40. The AI inspected the saved configuration and source and checked the resulting documentation changes. The AI also checked the approval field, branch base and scope of the working-tree changes. Unity compilation, Play Mode and Windows build checks are pending implementation.
+- **Time spent:** 20 minutes (estimate).
+
+
+## 2026-12-15 · Session 41 · Room Progression Task 1 shared room load queue
+
+- **Goal:** Implement and verify Task 1 of Feature 16 on `ha03/room-progression-task-1` while preserving the approved plan and specification and the existing room behaviors.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - "Use $implement-task to implement Task 1 of Docs/Plans/RoomProgression.md on ha03/room-progression-task-1."
+  - "Pay particular attention to competing scene-load requests, restart priority, asynchronous loading, duplicate dispatch prevention and recovery from failed loads."
+  - "Use $write-feature-tests where applicable to cover the approved acceptance criteria."
+  - "Perform the required compilation, automated tests and runtime verification. Report actual command outputs, acceptance criterion results and remaining owner checks."
+  - "Use $devlog to record Session 41 directly in Docs/DevLog.md. Complete every field, including How I verified it. Keep the estimate at 20 minutes."
+- **What the AI produced:** Added exact enabled-path validation and a shared queue in `RoomRestart`. A pre-dispatch restart replaces an advance and an in-flight load ignores new requests. Failed load starts release the guard for a fresh request. Added nine Edit Mode cases. The targeted run before implementation exited 6 with eight failures for the missing advance entry point and one pass for existing restart retry behavior. After implementation, Unity reported compilation completed with no errors. The targeted run exited 0 with nine passes. The full Edit Mode run exited 0 with 36 passed, zero failed or skipped, and ten expected test warnings. In Play Mode, duplicate advancement plus an in-flight restart produced one Single load from `Assets/Scenes/Task1DispatchSource.unity` to `Assets/Scenes/Task1DispatchDestination.unity`. In-flight advancement was also rejected. Both pre-dispatch restart orders produced one Single load back to the source. Empty, self, missing and excluded paths were rejected. Removing the destination from the temporary build list after queueing produced one expected warning and no load or automatic retry. A fresh virtual-keyboard R press while the source player was stopped by completion restored the source with one load. In the saved Awakening, the AI crossed by shuttle with virtual input, observed movement and jump freeze and passive carry, reached one Prototype Complete overlay, and replayed with R. Holding R across reload and releasing caused zero extra loads. A fresh press caused one. Walking into the pit raised one death event and reloaded once. The Awakening restored a live player at (−5, 0.5) with zero initial environmental time multiplier. R also reloaded excluded MechanicsTest at (−4, 0.5) with a live player and zero initial multiplier. Both Task 1 criteria passed the AI checks. The saved-room probe emitted no warnings or errors.
+- **Accepted:** I approved the specification and implementation plan in Session 40. Task 1 implementation and verification are pending independent review and my acceptance.
+- **Changed (and why):** Kept all production changes in `RoomRestart.cs` so the room owns arbitration and load recovery. Used the existing Edit Mode test assembly and a preview-scene dispatcher to test rejection, priority and retry. The AI invoked the dispatcher update directly for controlled same-frame races, then observed Unity's asynchronous Single load callbacks. Temporary copied scenes and build entries were removed and The Awakening was restored as the active scene. The first Unity CLI attempts encountered sandbox access and command syntax errors. The supported Pipeline commands worked through the approved execution path. Git reported a ProjectSettings status entry after Unity verification. Both project settings files matched their HEAD blobs byte for byte.
+- **Rejected (and why):** I have not recorded any rejected contributions for this session.
+- **How I verified it:** I have not reported personal verification for Session 41. The AI compiled, checked the Unity Console, ran the targeted and full Edit Mode suites, and ran the temporary dispatcher and saved-room Play Mode probes. I still need to review the diff and verify the saved rooms with physical controls. I will cross The Awakening from spawn to the overlay, replay with R, fall into the pit, hold R through a reload, then release and press again. I will also press R in excluded MechanicsTest and check that each fresh restart restores spawn once and leaves control available.
+- **Time spent:** 20 minutes (estimate).
+
+## 2026-12-15 · Session 42 · Room Progression Task 1 independent review
+
+- **Goal:** Independently verify the shared room load queue against the approved Room Progression plan and specification before I accept Task 1.
+- **Model:** Codex (GPT-6, exact variant [?]).
+- **Key prompts:**
+  - "Use $review-task to independently review Task 1 of Docs/Plans/RoomProgression.md on ha03/room-progression-task-1."
+  - "Pay particular attention to restart priority, duplicate dispatch prevention, asynchronous scene loading, failed-load recovery and guard release."
+  - "Independently compile, run all 36 Edit Mode tests and verify runtime behavior."
+  - "I have successfully completed all requested physical gameplay checks in The Awakening and MechanicsTest."
+  - "Use $devlog to record Session 42 directly in Docs/DevLog.md."
+  - "I accept the Task 1 implementation and independent PASS verdict."
+- **What the AI produced:** Reviewed the complete working-tree task diff and all nine new tests against the December 15 approval and Session 41. HEAD, local main, cached origin/main and the merge base all pointed to `00bf76a`. A clean Unity compilation completed, and the full Edit Mode run exited 0 with 36 passed, zero failed or skipped, and ten expected warnings. In Play Mode, both pre-dispatch orders loaded excluded MechanicsTest once. Duplicate advance and in-flight requests produced one asynchronous Single load from MechanicsTest to The Awakening. Empty, null, self, name-only, missing and excluded paths were refused. Changing the queued destination in memory to the excluded SampleScene produced one warning, no load and no automatic retry. Fresh virtual R reloaded MechanicsTest once. Holding and releasing R caused zero extra loads, and another fresh press reloaded once. The AI reused Session 41 evidence for the normal Awakening route and recovery from the completed pose. Both Task 1 acceptance criteria and scope compliance passed.
+- **Accepted:** I previously approved the specification and plan. I accept the Task 1 implementation and independent PASS verdict.
+- **Changed (and why):** The AI recorded the independent review and finalized this entry in place to capture my acceptance. It used the existing saved scenes and a temporary Play Mode probe to reproduce the load cases without editing scene assets or the build list. It removed the probe, restored The Awakening as the active scene, found no temporary fixture assets and verified that both settings files matched their base blobs byte for byte.
+- **Rejected (and why):** I recorded no rejected contributions in this session.
+- **How I verified it:** I successfully completed all requested physical gameplay checks in The Awakening and MechanicsTest. The AI independently compiled, ran all 36 Edit Mode cases and reproduced dispatch order, duplicate and in-flight handling, failed-start recovery and R rearming in Play Mode. The AI relied on Session 41 and my physical verification for the normal Awakening route, overlay, pit death and replay. No mandatory Task 1 checks remain open.
+- **Time spent:** 20 minutes (estimate).
