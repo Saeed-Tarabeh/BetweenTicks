@@ -8,7 +8,15 @@ public sealed class RoomRestart : MonoBehaviour
     [SerializeField] private EnvironmentalDeath playerDeath;
 
     private EnvironmentalDeath boundDeath;
-    private bool restartQueued;
+    private enum LoadRequest
+    {
+        None,
+        Restart,
+        Advance
+    }
+
+    private LoadRequest pendingRequest;
+    private string destinationPath;
     private bool loading;
 
     private void OnEnable()
@@ -31,46 +39,68 @@ public sealed class RoomRestart : MonoBehaviour
             boundDeath.Died -= RequestRestart;
 
         boundDeath = null;
-        restartQueued = false;
+        pendingRequest = LoadRequest.None;
+        destinationPath = null;
     }
 
     public void RequestRestart()
     {
-        if (isActiveAndEnabled && !restartQueued && !loading)
-            restartQueued = true;
+        if (!isActiveAndEnabled || loading)
+            return;
+
+        pendingRequest = LoadRequest.Restart;
+        destinationPath = null;
+    }
+
+    public bool TryRequestAdvance(string scenePath)
+    {
+        if (!isActiveAndEnabled || loading || pendingRequest != LoadRequest.None ||
+            string.IsNullOrEmpty(scenePath) || scenePath == gameObject.scene.path ||
+            GetEnabledBuildIndex(scenePath) < 0)
+        {
+            return false;
+        }
+
+        pendingRequest = LoadRequest.Advance;
+        destinationPath = scenePath;
+        return true;
     }
 
     private void Update()
     {
-        if (!restartQueued)
+        if (pendingRequest == LoadRequest.None)
             return;
 
-        restartQueued = false;
+        bool restarting = pendingRequest == LoadRequest.Restart;
+        string scenePath = restarting ? gameObject.scene.path : destinationPath;
+        pendingRequest = LoadRequest.None;
+        destinationPath = null;
         loading = true;
-        string scenePath = gameObject.scene.path;
         if (string.IsNullOrEmpty(scenePath))
         {
-            ReportLoadFailure("the room has no saved scene path");
+            ReportLoadFailure(restarting, "the room has no saved scene path");
             return;
         }
 
         try
         {
-            if (LoadRoom(scenePath) == null)
-                ReportLoadFailure($"Unity could not start a load for '{scenePath}'");
+            if (LoadRoom(scenePath, restarting) == null)
+                ReportLoadFailure(restarting, $"Unity could not start a load for '{scenePath}'");
         }
         catch (Exception exception) when (exception is ArgumentException or InvalidOperationException or UnityException)
         {
-            ReportLoadFailure($"could not load '{scenePath}': {exception.Message}");
+            ReportLoadFailure(restarting, $"could not load '{scenePath}': {exception.Message}");
         }
     }
 
-    private static AsyncOperation LoadRoom(string scenePath)
+    private static AsyncOperation LoadRoom(string scenePath, bool restarting)
     {
+        int buildIndex = GetEnabledBuildIndex(scenePath);
+        if (buildIndex >= 0)
+            return SceneManager.LoadSceneAsync(buildIndex, LoadSceneMode.Single);
+
 #if UNITY_EDITOR
-        bool includedInBuild = Array.Exists(UnityEditor.EditorBuildSettings.scenes,
-            scene => scene.enabled && scene.path == scenePath);
-        if (!includedInBuild)
+        if (restarting)
         {
             if (UnityEditor.AssetDatabase.LoadAssetAtPath<UnityEditor.SceneAsset>(scenePath) == null)
                 return null;
@@ -80,13 +110,29 @@ public sealed class RoomRestart : MonoBehaviour
         }
 #endif
 
-        int buildIndex = SceneUtility.GetBuildIndexByScenePath(scenePath);
-        return buildIndex >= 0 ? SceneManager.LoadSceneAsync(buildIndex, LoadSceneMode.Single) : null;
+        return null;
     }
 
-    private void ReportLoadFailure(string reason)
+    private static int GetEnabledBuildIndex(string scenePath)
+    {
+#if UNITY_EDITOR
+        if (!Array.Exists(UnityEditor.EditorBuildSettings.scenes,
+                scene => scene.enabled && scene.path == scenePath))
+        {
+            return -1;
+        }
+#endif
+
+        int buildIndex = SceneUtility.GetBuildIndexByScenePath(scenePath);
+        return buildIndex >= 0 && SceneUtility.GetScenePathByBuildIndex(buildIndex) == scenePath
+            ? buildIndex
+            : -1;
+    }
+
+    private void ReportLoadFailure(bool restarting, string reason)
     {
         loading = false;
-        Debug.LogWarning($"RoomRestart could not restart the room: {reason}.", this);
+        string action = restarting ? "restart the room" : "advance to the next room";
+        Debug.LogWarning($"RoomRestart could not {action}: {reason}.", this);
     }
 }
