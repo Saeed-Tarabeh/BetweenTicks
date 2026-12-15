@@ -44,7 +44,10 @@ public sealed class MovingDoor : MonoBehaviour
     private void StepMotion(float timestep, float multiplier)
     {
         Rigidbody2D playerBody = playerCollider != null ? playerCollider.attachedRigidbody : null;
-        if (!HasValidConfiguration(playerBody))
+        // Death disables player physics before the room reloads.
+        bool playerDied = playerBody != null && !playerBody.simulated &&
+            playerBody.TryGetComponent(out EnvironmentalDeath death) && death.IsDead;
+        if (!HasValidConfiguration(playerBody, playerDied))
         {
             StopMotion();
             if (!warnedAboutConfiguration)
@@ -56,6 +59,12 @@ public sealed class MovingDoor : MonoBehaviour
         }
 
         warnedAboutConfiguration = false;
+
+        if (playerDied)
+        {
+            StopMotion();
+            return;
+        }
 
         // Only the completed physics pose can confirm a requested arrival.
         float position = body.position.y;
@@ -111,7 +120,7 @@ public sealed class MovingDoor : MonoBehaviour
         }
     }
 
-    private bool HasValidConfiguration(Rigidbody2D playerBody)
+    private bool HasValidConfiguration(Rigidbody2D playerBody, bool playerDied)
     {
         if (!capturedOpenPose)
             CaptureOpenPose();
@@ -126,9 +135,10 @@ public sealed class MovingDoor : MonoBehaviour
             environmentalTimeController.gameObject.scene == gameObject.scene &&
             playerCollider != null && playerCollider.enabled && !playerCollider.isTrigger &&
             playerCollider.gameObject.activeInHierarchy && playerCollider.gameObject.scene == gameObject.scene &&
-            playerBody != null && playerBody != body && playerBody.simulated &&
+            playerBody != null && playerBody != body &&
             playerBody.bodyType == RigidbodyType2D.Dynamic && environmentalTimeController.ControlsPlayerBody(playerBody) &&
-            HasUsableBounds(panel.bounds) && HasUsableBounds(playerCollider.bounds);
+            HasUsableBounds(panel.bounds) &&
+            (playerDied || (playerBody.simulated && HasUsableBounds(playerCollider.bounds)));
     }
 
     private bool PlayerMayMeetPanel(Rigidbody2D playerBody, float displacement, float timestep)

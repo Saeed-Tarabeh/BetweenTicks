@@ -193,6 +193,26 @@ public sealed class MovingDoorTests
         Assert.That(panel.position.y, Is.EqualTo(0.81f).Within(Tolerance));
     }
 
+    [Test]
+    public void NormalPlayerDeathStopsPanelWithoutConfigurationWarning()
+    {
+        var death = player.gameObject.AddComponent(Type.GetType("EnvironmentalDeath, Assembly-CSharp"));
+        Assert.That(Tick(1f), Is.EqualTo(0.03f).Within(Tolerance));
+        Vector2 beforeDeath = panel.position;
+
+        // Run the real death path before the door's fixed tick, as in the saved room.
+        death.GetType().GetField("player", PrivateInstance).SetValue(death, player.GetComponent("PlayerController"));
+        death.GetType().GetField("body", PrivateInstance).SetValue(death, player);
+        death.GetType().GetMethod("Die", PrivateInstance).Invoke(death, null);
+        Assert.That(player.simulated, Is.False);
+
+        Invoke("FixedUpdate");
+        Assert.That(panel.linearVelocity, Is.EqualTo(Vector2.zero));
+        Assert.That(panel.position, Is.EqualTo(beforeDeath));
+        Assert.That(panelCollider.enabled && !panelCollider.isTrigger, Is.True);
+        LogAssert.NoUnexpectedReceived();
+    }
+
     [TestCase(0f)]
     [TestCase(-1f)]
     [TestCase(float.NaN)]
