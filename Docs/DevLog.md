@@ -1477,3 +1477,30 @@ Subsequent verification is recorded in [Session 4](#2026-11-30--session-4--horiz
   - Workflow implementation — GPT-6.3 Low, 24 seconds.
   - Independent review — GPT-6.3 Medium, 41 seconds.
   - DevLog drafting — GPT-6.3 Low, 30 seconds.
+
+## 2026-12-22 · Session 70 · HA04 art direction and asset production rules
+
+- **Goal:** Establish the art direction and asset production rules for Feature 24, Task 1 within a 12-hour production budget.
+- **Model:** GPT-6.3 Medium for production planning, detailed planning and independent review. GPT-6.3 Low for implementation, traceability correction and targeted recheck. GPT-6.3 with [Unknown] reasoning effort for acceptance confirmation. DevLog drafting model and effort [Unknown].
+- **Key prompts:**
+  - “Record this baseline in Docs/Specs/ArtDirection.md and explicitly reference its section in Docs/Plans/ArtDirection.md.”
+  - “Continue the independent Phase 1 review using $review-task.”
+  - “Use $devlog to finalize Feature 24, Task 1 — Establish the art direction and asset production rules.”
+- **What the AI produced:**
+  - Wrote the art direction specification and implementation plan, `Docs/ArtStyle.md` v1 with 60 inventory entries and five generation prompts, and the `Docs/AssetLog.md` provenance template. The generation budget allows five initial outputs and seven corrections, capped at twelve outputs.
+  - The independent Phase 1 review passed with no mandatory corrections. The targeted recheck confirmed all eight creative decisions, five adjustments, nine production constraints, the original approval date and the plan link. `git diff --check` and separate whitespace checks on both untracked documents passed. No assets were generated or gameplay tested.
+  - **Deferred production considerations.** Enforce strict task time limits and share procedural generation routines. Map existing gameplay markers explicitly and preserve distinct shuttle routes. Verify ChatGPT Images eligibility, allowance and publication rights before generation. Obtain owner approval of the generated anchor before room images. Select fonts and music and verify their licences. These items remain for production and do not affect Phase 1 acceptance.
+- **Accepted:** The owner approved all eight creative decisions and five production adjustments and accepted the Phase 1 documentation after the targeted recheck.
+- **Changed (and why):** Added asset production instructions to `CLAUDE.md` to standardize generation, source preservation, imports, provenance and credits. To resolve the low-severity traceability finding, recorded the approved baseline in `Docs/Specs/ArtDirection.md` and linked it from `Docs/Plans/ArtDirection.md`. The correction preserved the 2026-12-22 approval date, requirements and scope.
+- **Rejected (and why):** No explicit rejections recorded.
+- **How I verified it:** I personally participated in selecting and approving the eight creative decisions and five production adjustments. I reviewed the proposed asset production strategy and approved the documentation traceability correction. I examined the independent review and targeted recheck results, which confirmed that the documentation matches the approved direction.
+
+  I accept the Phase 1 documentation. No gameplay testing was performed because this task was documentation-only.
+- **Time spent:** Human work-session duration [Owner to complete]. AI execution before DevLog drafting totaled 11 min 19 s, including 9 min of owner-provided estimates.
+  - Production planning — GPT-6.3 Medium, 1 min 16 s.
+  - Detailed planning — GPT-6.3 Medium, estimated 3 min.
+  - Implementation — GPT-6.3 Low, estimated 3 min.
+  - Independent review — GPT-6.3 Medium, estimated 3 min.
+  - Traceability correction — GPT-6.3 Low, 39 s.
+  - Targeted recheck — GPT-6.3 Low, 17 s.
+  - Acceptance confirmation — GPT-6.3, reasoning unconfirmed, 7 s.
