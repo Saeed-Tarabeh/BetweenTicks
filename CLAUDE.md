@@ -19,7 +19,7 @@ BetweenTicks is a Windows 2D puzzle platformer set in an abandoned mechanical ci
 
 ## Workflow
 
-Follow this sequence for Home Assignment 03.
+Follow this sequence for project feature work, including HA04.
 
 1. Select one feature from `Docs/Backlog.md`.
 2. Use `$plan-feature` to write its specification and numbered implementation plan. Record routine technical decisions and their rationale. Ask the owner one question at a time about unresolved requirements or design trade-offs.
@@ -31,12 +31,12 @@ Follow this sequence for Home Assignment 03.
 8. Return failed reviews to `$implement-task` for correction and repeat independent review.
 9. Complete required owner verification. Provide Play Mode steps, expected results, and verification status tied to the acceptance criteria. Return verification failures for correction and re-review. Resolve blocked checks and obtain a review PASS before proceeding.
 10. Use `$devlog` to document the session.
-11. The owner reviews the diff and log and commits the work.
-12. After the owner commits the completed task, the agent opens one pull request for it as a separate step.
+11. Every commit requires explicit owner approval of the specific changes. After reviewing the diff and any Dev Log updates, the owner may commit personally or explicitly authorize the agent to execute that specific commit as a separate step if course requirements permit. Never infer commit approval from task or plan approval. Owner-only commit rules in individual skills apply within those skills.
+12. Once the task is committed, open one pull request for its dedicated branch as a separate step. Use `.github/pull_request_template.md` to prepare the full description from the actual diff and verification evidence before opening the PR.
 13. Only the owner reviews and manually merges the pull request.
 14. Begin the next task only after its dependencies are complete.
 
-Never skip required stages, make unauthorized design changes, combine tasks, commit as the agent, push directly to `main`, or merge pull requests as the agent or through automation.
+Never skip required stages, make unauthorized design changes, combine tasks, push directly to `main`, or merge pull requests as the agent or through automation.
 
 The Unity CLI is at `%LOCALAPPDATA%\Unity\bin\unity.exe` and connects through Unity Pipeline 1.0.1. Use approved execution if the sandbox blocks it. Check `unity status`, `unity --help`, and `unity list` before driving the Editor.
 
@@ -54,4 +54,4 @@ The Unity CLI is at `%LOCALAPPDATA%\Unity\bin\unity.exe` and connects through Un
 - Never directly edit Unity scene, prefab or serialized asset YAML as text. Use the Unity Editor or supported Unity CLI commands.
 - Never invent Unity CLI commands. Check the supported syntax before running them.
 - Never implement unspecified features or expand the approved scope.
-- Never commit or push changes. The project owner makes every commit.
+- Never commit outside the approval process in workflow step 11. Never push changes.
