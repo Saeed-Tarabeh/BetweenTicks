@@ -2,7 +2,7 @@
 
 ## Project
 
-BetweenTicks is a Windows 2D puzzle platformer set in an abandoned mechanical city. HA02 ships The Awakening and its provisional ending. Keep SampleScene and MechanicsTest out of the build.
+BetweenTicks is a Windows 2D puzzle platformer set in an abandoned mechanical city. HA04 covers the main menu, four connected rooms and final ending. Keep SampleScene and MechanicsTest out of the build.
 
 - Unity 6000.3.28f1, Universal 2D template 6.1.6, URP 17.3.0 with the 2D Renderer.
 - Input System Package only (1.20.1). Use the project's Input Actions asset.
@@ -55,3 +55,43 @@ The Unity CLI is at `%LOCALAPPDATA%\Unity\bin\unity.exe` and connects through Un
 - Never invent Unity CLI commands. Check the supported syntax before running them.
 - Never implement unspecified features or expand the approved scope.
 - Never commit outside the approval process in workflow step 11. Never push changes.
+
+## Assets
+- The style guide is `Docs/ArtStyle.md`. Anything you make as code (SVG, shaders, textures, sounds) uses only its
+  palette's hex codes and its sizes: sprites 128 x 128 to 512 x 512 px by category, 256 pixels per world unit.
+- You write every prompt for an image, sound or 3D tool, from `Docs/ArtStyle.md`: the subject, then the style block
+  and the tech block word for word, and which reference image to attach. Save it under Prompts in ArtStyle.md with
+  the style version before I use it. I paste it as it is.
+- When I tell you what's wrong with a result, change one thing in the saved prompt and add a line to Prompt notes
+  saying what fixed it. Don't write a whole new prompt.
+- Every asset in the asset list says how it's made: generate (only what needs detail), code or pack. Before I
+  generate anything, tell me how many generations the list needs.
+- `ArtSource/` holds the originals from image and sound tools. It is committed and sits outside `Assets`, so Unity
+  never imports it. Never edit, move or delete a file there.
+- I copy the files I keep from `ArtSource/` into the folders below, under their names from the asset list, and set
+  their import settings by hand in the Inspector, one folder at a time. When I ask, check the new files' import
+  settings against this table and tell me what differs. Don't change import settings yourself.
+
+  | Folder | Settings |
+  |---|---|
+  | `Assets/Art/Sprites/` | Sprite · 256 PPU · Bilinear · no compression |
+  | `Assets/Art/UI/` | Sprite · Bilinear · borders for 9-slice |
+  | `Assets/Audio/SFX/` | mono · Decompress On Load · PCM |
+  | `Assets/Audio/Music/` | Streaming · Vorbis |
+  | `Assets/Art/Backgrounds/` | Sprite · 256 PPU · Bilinear · no compression · retain source width |
+
+- Scene and prefab changes go through Unity CLI commands, then `scene save`. Never edit `.unity` or `.prefab` files
+  as text.
+- After you set up assets in a scene, show me a capture of the Game view.
+- Every new file in `Assets/Art`, `Assets/Audio` or `Assets/Models` gets a line in `Docs/AssetLog.md`. For a
+  generated asset, copy the prompt and its style version from ArtStyle.md. Don't guess the tool, the prompt or the
+  licence: write `[?]` and ask me.
+- Don't add assets from a site, pack or tool I haven't named, and don't tell me a licence lets me ship unless I've
+  shown you its terms.
+
+### HA04 production checks
+
+- See `Docs/ArtStyle.md` for per-category dimensions, UI, sound and generation limits. Before generation, the owner verifies ChatGPT Images free-plan eligibility, remaining allowance and publication terms, and disables training on prompts and uploads where available. Require owner acceptance of the Automaton before room images.
+- Keep same-named originals in separate attempt folders under `ArtSource/`. Apply adjustments only to copies. Use verified Unity CLI syntax for scene saves. These rules grant no commit or push permission.
+- Log each asset when added, including fonts, reused work and procedural outputs. Record tool and plan, exact versioned prompt or source, licence and credit, changes and date. Mirror all required wording in the log's credits section and the in-game credits built alongside UI.
+- Record significant AI contributions in each session's Dev Log entry. The owner writes “How I verified it” covering scenes, imports and play. Follow the existing review and approval workflow.
