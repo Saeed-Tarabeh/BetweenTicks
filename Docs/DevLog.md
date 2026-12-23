@@ -1504,3 +1504,29 @@ Subsequent verification is recorded in [Session 4](#2026-11-30--session-4--horiz
   - Traceability correction — GPT-6.3 Low, 39 s.
   - Targeted recheck — GPT-6.3 Low, 17 s.
   - Acceptance confirmation — GPT-6.3, reasoning unconfirmed, 7 s.
+
+## 2026-12-23 · Session 71 · HA04 Phase 2 artwork preparation
+
+- **Goal:** Complete Feature 24, Task 2 — Generated Artwork and Procedural Asset Preparation on `ha04/phase-2-automaton-anchor`.
+- **Model:** ChatGPT Images for generation. Codex GPT-6.3 with Low and Medium reasoning across implementation and independent review. Per-operation reasoning assignments [Unknown].
+- **Key prompts:**
+  - “Make one final targeted procedural correction addressing silhouette visibility only.”
+  - “Produce gameplay-ready background derivatives that preserve the approved artistic direction while improving character, platform and hazard readability.”
+  - “Perform a targeted, read-only recheck of the previous review findings.”
+- **What the AI produced:**
+  - On 2026-12-22, ChatGPT Images generated the Automaton and four backgrounds from the saved style v1 prompts. Five of twelve planned attempts were consumed, leaving seven reserved.
+  - Codex wrote two deterministic scripts for six derivatives. The Automaton gained stronger silhouette lighting and amber and frozen-blue eye variants. Approach B reduced local background contrast around decorative structures. Static compositions covered both time states and 4:3, 16:10, 16:9 and 21:9 framing.
+  - Codex documented provenance, qualified publication rights and proposed AI attribution for future credits. Checks passed for original SHA-256 preservation (5/5), byte-identical derivative reproduction (6/6), provenance (11/11), unchanged prompts (5/5) and `git diff --check`.
+  - Independent review returned CONDITIONAL PASS because the formal Phase 2 approval record was missing. The targeted recheck passed with zero mandatory findings. Session finalized on 2026-12-23.
+  - **Limitations.** Lecturer approval of Plus usage and training opt-out are owner-reported. Internal prompt processing, reference handling and remaining account allowance were not independently verified. Publication remains subject to applicable terms, law and third-party rights. Unity imports, scene integration, gameplay testing, procedural scenery, UI, credits and audio remain deferred. Music and font licensing remain pending.
+- **Accepted:** The owner accepted all five originals at their delivered resolutions, both Automaton variants and all four corrected backgrounds. The Automaton was 1254 × 1254 instead of the requested 1024 × 1024. The backgrounds were 1672 × 941 or 1671 × 941 instead of 2048 × 1152.
+- **Changed (and why):** Strengthened edge lighting for dark backgrounds and used localized contrast correction to separate scenery from gameplay objects. Corrected the Automaton resolution guidance. After review, added the owner-approved retrospective specification and numbered Task 2, preserving the earlier conversational decisions and recording when the formal documentation was created.
+- **Rejected (and why):** No artwork was discarded. Atomic background rebuild writes were deferred as a non-blocking recommendation because the originals are separate and the derivatives are reproducible.
+- **How I verified it:** I personally reviewed and selected the generated Automaton and all four environment backgrounds. I inspected the Automaton's gameplay previews, identified insufficient visibility against dark backgrounds, and approved the final silhouette correction after reviewing the revised results.
+
+  I accepted the backgrounds at their native resolutions, approved localized procedural contrast correction, and visually inspected and accepted all four corrected background derivatives.
+
+  I reviewed the technical validation reports, independent review findings and targeted recheck. I approved the retrospective Phase 2 specification and plan to resolve the workflow documentation issue.
+
+  I accept the completed Phase 2 assets. Actual Unity rendering and gameplay verification remain deferred to the integration phase.
+- **Time spent:** Active human work was 3 minutes (owner-reported). Aggregate Codex execution was approximately 15 minutes (owner-estimated). Individual execution durations were unreported.
