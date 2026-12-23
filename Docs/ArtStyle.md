@@ -22,7 +22,7 @@ The Forgotten Automaton has a compact rounded shell, simple limbs and one readab
 
 ## 3. Size and scale
 
-Use 256 PPU for world sprites, Bilinear filtering and initially no texture compression. Keep the 1024² original untouched. Start with a 256² gameplay copy (512² maximum), fitting visible bounds on a visual child to the existing 0.75 × 0.9 unit body without scaling physics. Structural tiles are 256², props 256–512 px and icons 128–256 px. Keep UI at 1280 × 720, width/height match 0.5.
+Use 256 PPU for world sprites, Bilinear filtering and initially no texture compression. The Automaton prompt requested 1024 × 1024 px. Preserve the owner-accepted 1254 × 1254 px original untouched. Start with a 256² gameplay copy (512² maximum), fitting visible bounds on a visual child to the existing 0.75 × 0.9 unit body without scaling physics. Structural tiles are 256², props 256–512 px and icons 128–256 px. Keep UI at 1280 × 720, width/height match 0.5.
 
 | Saved room | Orthographic size | Width at 16:9 (units) | Player px at 720p / 1080p |
 |---|---:|---:|---:|
@@ -82,7 +82,7 @@ Planned files only. Sizes in pixels unless otherwise stated. Pack filenames are 
 
 | # | Asset | File name | Size | Folder | How | Tool |
 |---|---|---|---|---|---|---|
-| 1 | Forgotten Automaton | Automaton.png | 1024² → 256² | Assets/Art/Sprites/ | Generate | ChatGPT Images |
+| 1 | Forgotten Automaton | Automaton.png | 1024² requested, 1254² accepted → 256² | Assets/Art/Sprites/ | Generate | ChatGPT Images |
 | 2 | The Awakening | Awakening.png | 2048 × 1152 | Assets/Art/Backgrounds/ | Generate | ChatGPT Images |
 | 3 | The Crossing | Crossing.png | 2048 × 1152 | Assets/Art/Backgrounds/ | Generate | ChatGPT Images |
 | 4 | The Trap | Trap.png | 2048 × 1152 | Assets/Art/Backgrounds/ | Generate | ChatGPT Images |
@@ -154,13 +154,13 @@ Target five accepted images. Count individual outputs, including rejected ones.
 | Shared reserve | 0 | 1 |
 | Total | 5 | 7 |
 
-Maximum planned spend is 12 outputs. **Pending owner verification before generation** — ChatGPT Images free-plan eligibility, remaining generation allowance against this budget and publication licence. Check terms and disable training where available. If limits intervene, stop and obtain owner approval for an eligible alternative before switching. Record the actual tool and plan.
+Maximum planned spend is 12 outputs. Five consumed, seven reserved. The owner reports lecturer approval for Plus usage and confirms training opt-out. See the [policy review and generation record](AssetLog.md#artwork-rights). Actual remaining account allowance is unknown. Before further generation, check eligibility, allowance, current terms and training settings. If limits intervene, stop and obtain owner approval for an eligible alternative before switching. Record the actual tool and plan.
 
 The owner pastes saved prompts unchanged. Preserve every original under `ArtSource/<attempt>/` with its inventory name. Compare each result beside the anchor and guide. The owner selects imports and sets Inspector values per [root instructions](../CLAUDE.md). Log each added asset immediately.
 
 ## Anchor acceptance criteria
 
-Generate the Automaton first. Require explicit owner approval of its exact appearance before generating backgrounds. Check the transparent 1024² source for clean edges, complete feet, no artifacts or ground shadow. Preview at 17, 26 and 46 px tall against light and dark surfaces. The silhouette and isolated glow must read in both time colours, mirror cleanly, support procedural movement and fit the existing footprint.
+Generate the Automaton first. Require explicit owner approval of its exact appearance before generating backgrounds. Check the accepted transparent 1254 × 1254 px source for clean edges, complete feet, no artifacts or ground shadow. Preview at 17, 26 and 46 px tall against light and dark surfaces. The silhouette and isolated glow must read in both time colours, mirror cleanly, support procedural movement and fit the existing footprint.
 
 ## Prompts
 
@@ -276,4 +276,30 @@ image without alternate versions or presentation mockups.
 
 ## Prompt notes
 
-No attempts yet. For each correction retain the prior prompt, change one subject detail, save the revised prompt before use and record tool, version, attempt, observed drift, single change and observed result. Count each output against the reserve.
+2026-12-22 · Automaton.png · ChatGPT Images Plus · style v1 · attempt 01. The source was 1254 × 1254. The owner accepted the appearance and the final procedural readability corrections. No prompt changes or additional generations. See the [acceptance and budget record](AssetLog.md#automaton-anchor-acceptance--2026-12-22).
+
+2026-12-22 · ChatGPT Images · style v1 · attempt 01 for each background. The owner accepted the native resolutions below despite the requested 2048 × 1152. Initial static previews identified the following issues. Five outputs used, seven reserved. See [background provenance](AssetLog.md#background-originals--2026-12-22).
+
+- **Awakening.png** · 1672 × 941. The rear bridge and bright lower floor suggest extra landing surfaces.
+- **Crossing.png** · 1672 × 941. The decorative lift competes with Shuttle B and its route at small scale.
+- **Trap.png** · 1671 × 941. The striped press looks hazardous beside Blade B.
+- **LastTick.png** · 1671 × 941. The bright core and spokes compete with the blade and shuttle approach.
+
+For each correction retain the prior prompt, change one subject detail, save the revised prompt before use and record tool, version, attempt, observed drift, single change and observed result. Count each output against the reserve.
+
+## Background production copies
+
+The owner personally inspected and accepted all four corrected derivatives at the native dimensions of the accepted originals. This visual acceptance covers the static artwork. Verification in Unity remains pending.
+
+The owner approved Approach B. [prepare.py](../ArtProduction/Backgrounds/prepare.py) blends local pixels toward existing palette colours through feathered elliptical masks. Overlapping masks share a weighted colour and use the strongest blend only. No cropping, stretching, resizing or blur. Each original retains its filename in `ArtProduction/Backgrounds/` as a separate derivative.
+
+| Copy | Adjustment | Local contrast reduction |
+|---|---|---|
+| Awakening.png | Soften rear bridge and decorative lower floor | 31.4% bridge, 41.8% floor |
+| Crossing.png | Dim the lift and spawn area, lift the haze behind Shuttle A | 55.3% lift |
+| Trap.png | Subdue the press, amber stripes and blade corridor | 52.3% stripe region |
+| LastTick.png | Reduce competition around the transfer, blade and door | 37.6% route, sampled core unchanged |
+
+Contrast is the standard deviation of RGB luma (0.2126 R + 0.7152 G + 0.0722 B) in matching native-size regions. Normalized left, top, right and bottom bounds are (0.30, 0.42, 0.72, 0.51) and (0.20, 0.86, 0.80, 0.93) for Awakening, (0.64, 0.41, 0.77, 0.67) for Crossing, (0.63, 0.45, 0.76, 0.51) for Trap and (0.43, 0.46, 0.80, 0.59) for LastTick.
+
+Static before/after compositions used both accepted time states at 1280 × 720. Centered cover filled 4:3, 16:10, 16:9 and 21:9. At 17 px in The Crossing, mean absolute luma separation from the underlying scene increased on Shuttle A from 20.7 to 27.1 flowing and 20.3 to 26.7 frozen. On Shuttle B it increased from 18.4 to 29.6 flowing and 18.0 to 29.1 frozen. Measurements include sprite pixels with alpha above 128. Check both routes, apparent landing surfaces, press and blade recognition in motion after owner acceptance and import.

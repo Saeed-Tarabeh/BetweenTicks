@@ -83,3 +83,33 @@ The production budget is 12 hours. Freeze features at hour 8, target completion 
 - When carried without input, grounded idle still allows the grace period and smooth ramp. Moving against a wall or becoming airborne freezes machinery immediately. Read the shared multiplier without affecting fixed-step order, player physics or lethal collisions.
 - Check the smallest player view in The Crossing. If details disappear, simplify the art while retaining geometry. If quota runs out, pause generation for an owner-approved eligible alternative and record any switch.
 - Before submission, play MainMenu through The Last Tick and back in the Editor. Check keyboard and pointer navigation, pause, death, restart, replay, credits, frozen hazards and carry. Expect no placeholders or Console errors. Compare captures at 4:3 and 16:9 with the anchor, spot-check imports, reconcile all assets and credits, and confirm a clean pushed repository.
+
+## Phase 2 — Generated Artwork and Procedural Asset Preparation
+
+**Retrospective record, 2026-12-22.** The owner approved recording this specification and [Task 2](../Plans/ArtDirection.md#task-2--generated-artwork-and-procedural-asset-preparation) after implementation and the initial independent review. The owner made the production decisions during the work. The formal Phase 2 specification and numbered plan did not exist before implementation. Phase 1 retains its original scope and approval.
+
+### Objective and scope
+
+Prepare the Forgotten Automaton and four room backgrounds for later integration. Preserve the generated originals and produce readable copies outside Unity using the approved style v1 palette. The owner accepted the delivered resolutions below, including the deviations from the saved requests.
+
+| Original | Requested px | Accepted px | Approved production treatment |
+|---|---|---|---|
+| Automaton.png | 1024 × 1024 | 1254 × 1254 | Two transparent 256 × 256 copies with strengthened edge lighting and an isolated amber or frozen-blue eye |
+| Awakening.png | 2048 × 1152 | 1672 × 941 | Soften the rear walkways and decorative floor |
+| Crossing.png | 2048 × 1152 | 1672 × 941 | Subdue the decorative lift and separate both shuttle routes from the scenery |
+| Trap.png | 2048 × 1152 | 1671 × 941 | Reduce press contrast and amber warning-stripe prominence |
+| LastTick.png | 2048 × 1152 | 1671 × 941 | Reduce contrast along the route while preserving the luminous core |
+
+The owner approved Approach B, localized contrast and brightness adjustments with feathered masks. This keeps the backgrounds at native resolution and protects focal details outside the route. The owner visually accepted both Automaton variants and all four corrected backgrounds.
+
+### Phase 2 acceptance criteria
+
+1. **Originals and budget.** Preserve all five ChatGPT Images originals byte-for-byte and all five saved v1 prompts unchanged. Five of the twelve planned outputs were consumed. Seven remain reserved for corrections. Actual account allowance is unknown.
+2. **Production copies.** Two scripts reproduce all six accepted PNGs byte-for-byte from their original sources. Preserve the Automaton silhouette across time states and the native background dimensions.
+3. **Static readability.** Compare both time states at 1280 × 720 with the saved layouts and cameras. Check the 17 px character on both Crossing shuttles, decorative versus interactive surfaces, hazards and focal lighting. Verify centered coverage at 4:3, 16:10, 16:9 and 21:9. Record owner visual acceptance separately from in-engine testing.
+4. **Provenance and rights.** Maintain eleven [asset records](../AssetLog.md) with source or versioned prompt, tool, date, dimensions, processing, hashes, licence basis and credit. Record lecturer approval of Plus usage and training opt-out as owner-reported. Publication remains subject to applicable terms, policies, law and third-party rights. Disclose AI generation, Codex assistance and human direction transparently.
+5. **Review closure.** Independent review must confirm the approved scope and leave no mandatory findings unresolved.
+
+### Phase 2 exclusions
+
+Unity imports, gameplay and camera changes, procedural gameplay scenery, UI, credits implementation, audio and actual gameplay testing belong to later work. Static previews establish composition only.
