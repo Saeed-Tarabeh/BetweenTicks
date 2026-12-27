@@ -16,6 +16,76 @@ Record each asset when added, including reused and code-made assets. Follow the 
 | [Trap.png](../ArtProduction/Backgrounds/Trap.png) | Python, NumPy and Pillow | [Trap original](../ArtSource/Trap_Attempt01/Trap.png) · [prepare.py](../ArtProduction/Backgrounds/prepare.py) | [Terms](#artwork-rights) · [AI disclosure](#credits-the-game-must-show) | 1671 × 941. Reduced amber press and stripe contrast. | 2026-12-22 |
 | [LastTick.png](../ArtProduction/Backgrounds/LastTick.png) | Python, NumPy and Pillow | [LastTick original](../ArtSource/LastTick_Attempt01/LastTick.png) · [prepare.py](../ArtProduction/Backgrounds/prepare.py) | [Terms](#artwork-rights) · [AI disclosure](#credits-the-game-must-show) | 1671 × 941. Subdued route and door approach, retained core. | 2026-12-22 |
 
+## Phase 3 Unity imports
+
+The owner manually imported byte-identical copies of the six processed ChatGPT Images assets documented above. Validation date below. All SHA-256 values matched the production records.
+
+All six use Sprite (2D and UI), Single, 256 PPU, Full Rect, Center pivot, sRGB, Bilinear, Clamp, no mipmaps, no NPOT scaling, no compression and no Standalone override. Automaton imports use Max Size 256, Input Texture Alpha and Alpha Is Transparency on. Backgrounds use Max Size 2048, Alpha Source None and Alpha Is Transparency off.
+
+| File | Made with | Prompt or source | Licence and credit | Import validation | Date |
+|---|---|---|---|---|---|
+| [Assets/Art/Sprites/Amber.png](../Assets/Art/Sprites/Amber.png) | Unity 6000.3.28f1 | [Derivative](../ArtProduction/Automaton/Amber.png) · [Automaton v1 prompt](ArtStyle.md#automatonpng--style-v1--attach-none) | [Terms](#artwork-rights) · [AI disclosure](#credits-the-game-must-show) | PASS · 256 × 256 Automaton | 2026-12-25 |
+| [Assets/Art/Sprites/Frozen.png](../Assets/Art/Sprites/Frozen.png) | Unity 6000.3.28f1 | [Derivative](../ArtProduction/Automaton/Frozen.png) · [Automaton v1 prompt](ArtStyle.md#automatonpng--style-v1--attach-none) | [Terms](#artwork-rights) · [AI disclosure](#credits-the-game-must-show) | PASS · 256 × 256 Automaton | 2026-12-25 |
+| [Assets/Art/Backgrounds/Awakening.png](../Assets/Art/Backgrounds/Awakening.png) | Unity 6000.3.28f1 | [Derivative](../ArtProduction/Backgrounds/Awakening.png) · [Awakening v1 prompt](ArtStyle.md#awakeningpng--style-v1--attach-automatonpng-style-only) | [Terms](#artwork-rights) · [AI disclosure](#credits-the-game-must-show) | PASS · 1672 × 941 background | 2026-12-25 |
+| [Assets/Art/Backgrounds/Crossing.png](../Assets/Art/Backgrounds/Crossing.png) | Unity 6000.3.28f1 | [Derivative](../ArtProduction/Backgrounds/Crossing.png) · [Crossing v1 prompt](ArtStyle.md#crossingpng--style-v1--attach-automatonpng-style-only) | [Terms](#artwork-rights) · [AI disclosure](#credits-the-game-must-show) | PASS · 1672 × 941 background | 2026-12-25 |
+| [Assets/Art/Backgrounds/Trap.png](../Assets/Art/Backgrounds/Trap.png) | Unity 6000.3.28f1 | [Derivative](../ArtProduction/Backgrounds/Trap.png) · [Trap v1 prompt](ArtStyle.md#trappng--style-v1--attach-automatonpng-style-only) | [Terms](#artwork-rights) · [AI disclosure](#credits-the-game-must-show) | PASS · 1671 × 941 background | 2026-12-25 |
+| [Assets/Art/Backgrounds/LastTick.png](../Assets/Art/Backgrounds/LastTick.png) | Unity 6000.3.28f1 | [Derivative](../ArtProduction/Backgrounds/LastTick.png) · [LastTick v1 prompt](ArtStyle.md#lasttickpng--style-v1--attach-automatonpng-style-only) | [Terms](#artwork-rights) · [AI disclosure](#credits-the-game-must-show) | PASS · 1671 × 941 background | 2026-12-25 |
+
+## Steps 4–6 procedural foreground and time feedback
+
+Owner-directed project artwork created in C# with OpenAI Codex assistance. No external pack, AI image generation or third-party artwork was used for these shapes. The project credit below discloses Codex assistance. Style v2 retains the v1 palette. Inventory names 6–27 identify runtime artwork, with no PNG export or import. All 22 logical outputs now have gameplay placements. The room table records the Step 6 bindings.
+
+[RoomScenery](../Assets/Scripts/Art/RoomScenery.cs) owns one cache per loaded room. All outputs use 256 PPU, RGBA32, Bilinear and Clamp. The cache key includes the variant index and, for shuttles and blades, the authored width and height in hundredths of a world unit. For structures take the remainder modulo four of 31 × room seed + 17 × binding slot + 3 × tile index + floor(tile index / 4). The Awakening uses seed 1. Each variant fixes the brace or grille, rivet spacing and seeded weathering. Mechanisms use 0 for amber and 1 for frozen blue, with identical ivory details. In all four rooms, TimeArtwork blends the cached cold layer over the warm base using one minus the room speed multiplier. The existing Automaton changes eyes at half speed.
+
+| Logical asset | Made with | Source | Licence and credit | Configuration and placement | Date |
+|---|---|---|---|---|---|
+| 6 · `Clockwork/Floor` | Unity C# · Codex | [256² generator](../Assets/Scripts/Art/ClockworkSprites.cs) | [Project credit](#credits-the-game-must-show) | The Trap · two end tiles · Structure · capped floor with alternating grille and brace inserts. | 2026-12-27 |
+| 7 · `Clockwork/Wall` | Unity C# · Codex | [256² generator](../Assets/Scripts/Art/ClockworkSprites.cs) | [Project credit](#credits-the-game-must-show) | All rooms · Structure · vertical flanges, five segments per side in Awakening and six elsewhere. | 2026-12-27 |
+| 8 · `Clockwork/Bank` | Unity C# · Codex | [256² generator](../Assets/Scripts/Art/ClockworkSprites.cs) | [Project credit](#credits-the-game-must-show) | Awakening, Crossing and Last Tick · Structure · rusted sill and continuous ivory lip, start and exit spans of 8 and 7 in Awakening and Crossing, 6 and 18 in Last Tick. | 2026-12-27 |
+| 9 · `Clockwork/Corridor` | Unity C# · Codex | [256² generator](../Assets/Scripts/Art/ClockworkSprites.cs) | [Project credit](#credits-the-game-must-show) | The Trap · 24 interior tiles · Structure · repeat the capped floor across the corridor. | 2026-12-27 |
+| 10 · `Clockwork/DoorPocket` | Unity C# · Codex | [256² generator](../Assets/Scripts/Art/ClockworkSprites.cs) | [Project credit](#credits-the-game-must-show) | Last Tick · four sections at order −10 · Structure · vertical panels with a recessed central slot. | 2026-12-27 |
+| 11 · `Clockwork/ShuttleTrack` | Unity C# · Codex | [256² generator](../Assets/Scripts/Art/ClockworkSprites.cs) | [Project credit](#credits-the-game-must-show) | Crossing and Last Tick · Draw · single rust dashes on the first track and paired dashes on the second, backed in ink. | 2026-12-27 |
+| 12 · `Clockwork/Pipe` | Unity C# · Codex | [256² generator](../Assets/Scripts/Art/ClockworkSprites.cs) | [Project credit](#credits-the-game-must-show) | Rooms with banks · Draw · collared pipe, reused at two widths beneath banks. | 2026-12-27 |
+| 13 · `Clockwork/Rivet` | Unity C# · Codex | [256² generator](../Assets/Scripts/Art/ClockworkSprites.cs) | [Project credit](#credits-the-game-must-show) | Rooms with banks · Bolt · concentric head and upper-left reflection. Reused on supports and in plate details. | 2026-12-27 |
+| 14 · `Clockwork/Lamp` | Unity C# · Codex | [256² generator](../Assets/Scripts/Art/ClockworkSprites.cs) | [Project credit](#credits-the-game-must-show) | All rooms · Draw · caged amber light fitted to each wall. | 2026-12-27 |
+| 15 · `Clockwork/Shuttle` | Unity C# · Codex | [512² generator](../Assets/Scripts/Art/ClockworkSprites.cs) | [Project credit](#credits-the-game-must-show) | Rooms with banks · DrawBar · continuous ivory lip, repeating riveted inset panels, circular hub and warm or cold strips. See the span table below. | 2026-12-27 |
+| 16 · `Clockwork/MovingDoor` | Unity C# · Codex | [512² generator](../Assets/Scripts/Art/ClockworkSprites.cs) | [Project credit](#credits-the-game-must-show) | Last Tick · Door · two ivory bands and three warm or cold inlaid strips. | 2026-12-27 |
+| 17 · `Clockwork/Blade` | Unity C# · Codex | [512² generator](../Assets/Scripts/Art/ClockworkSprites.cs) | [Project credit](#credits-the-game-must-show) | Awakening, Trap and Last Tick · DrawBar · opposed ivory teeth inside the rotating bar, round hub and warm or cold spine. See the span table below. | 2026-12-27 |
+| 18 · `Clockwork/Gear` | Unity C# · Codex | [512² generator](../Assets/Scripts/Art/ClockworkSprites.cs) | [Project credit](#credits-the-game-must-show) | All rooms · Gear · 18 teeth, six spokes and twelve bolts. Static recessed wheels at three scales. | 2026-12-27 |
+| 19 · `Clockwork/Exit` | Unity C# · Codex | [128² generator](../Assets/Scripts/Art/ClockworkSprites.cs) | [Project credit](#credits-the-game-must-show) | All rooms · Arch · lit ivory and amber trim with rightward direction marker. | 2026-12-27 |
+| 20 · `Clockwork/Arrival` | Unity C# · Codex | [128² generator](../Assets/Scripts/Art/ClockworkSprites.cs) | [Project credit](#credits-the-game-must-show) | Crossing, Trap and Last Tick · Arch · muted matching gate with reversed direction marker. | 2026-12-27 |
+| 21 · `Clockwork/Takeoff` | Unity C# · Codex | [128² generator](../Assets/Scripts/Art/ClockworkSprites.cs) | [Project credit](#credits-the-game-must-show) | Rooms with banks · Draw · near dock endpoints, amber ticks and ivory centre. | 2026-12-27 |
+| 22 · `Clockwork/Dismount` | Unity C# · Codex | [128² generator](../Assets/Scripts/Art/ClockworkSprites.cs) | [Project credit](#credits-the-game-must-show) | Rooms with banks · Draw · far dock endpoints, rust ticks and ivory centre. | 2026-12-27 |
+| 23 · `Clockwork/WaitDoor` | Unity C# · Codex | [128² generator](../Assets/Scripts/Art/ClockworkSprites.cs) | [Project credit](#credits-the-game-must-show) | Last Tick · Draw · paired ivory timing bars. | 2026-12-27 |
+| 24 · `Clockwork/WaitBlade` | Unity C# · Codex | [128² generator](../Assets/Scripts/Art/ClockworkSprites.cs) | [Project credit](#credits-the-game-must-show) | Trap and Last Tick · Draw · three ivory timing bars. | 2026-12-27 |
+| 25 · `Clockwork/Glow` | Unity C# · Codex | [128² generator](../Assets/Scripts/Art/ClockworkSprites.cs) | [Project credit](#credits-the-game-must-show) | All rooms · Draw · radial amber alpha falloff behind the lamp highlights. | 2026-12-27 |
+| 26 · `Clockwork/Dust` | Unity C# · Codex | [128² generator](../Assets/Scripts/Art/ClockworkSprites.cs) · [motion](../Assets/Scripts/Art/TimeArtwork.cs) | [Project credit](#credits-the-game-must-show) | All rooms · 96 ivory motes share one radial alpha sprite. Room seeds 1–4 determine world positions. Drift scales with environmental speed. | 2026-12-27 |
+| 27 · `Clockwork/Pulse` | Unity C# · Codex | [128² generator](../Assets/Scripts/Art/ClockworkSprites.cs) · [motion](../Assets/Scripts/Art/TimeArtwork.cs) | [Project credit](#credits-the-game-must-show) | All rooms · one fixed blue ring, no seed. Expands and fades over 0.24 s at the player’s freeze-entry position. | 2026-12-27 |
+
+### Step 6 room placement · 2026-12-27
+
+The Awakening retains seed 1 and its accepted bindings. The remaining rooms reuse the same runtime cache, gameplay state, sprite settings and project credit. No additional imports or prompts. Binding numbers are zero-based and determine the structural seed. Wall assemblies supply lamps, glow and recessed gears. Bank assemblies add gears, paired pipes and rivets. Each room uses 96 dust instances and one pulse.
+
+| Room | Seed | Binding slot, existing renderer and logical output |
+|---|---|---|
+| The Crossing | 2 | 0 Start Bank → Bank · 1 Exit Bank → Bank · 2 Left Wall → Wall · 3 Right Wall → Wall · 4 Arrival Marker → Arrival · 5 Exit Marker → Exit · 6 Shuttle A → Shuttle · 7 Shuttle B → Shuttle · 8 A Track → ShuttleTrack · 9 B Track → ShuttleTrack · 10 A Left End → Takeoff · 11 A Right End → Dismount · 12 B Left End → Takeoff · 13 B Right End → Dismount · 14 Takeoff → Takeoff |
+| The Trap | 3 | 0 Corridor Floor → Corridor · 1 Left Wall → Wall · 2 Right Wall → Wall · 3 Arrival Marker → Arrival · 4 Exit Marker → Exit · 5 Blade A/Bar → Blade · 6 Blade B/Bar → Blade · 7 Wait for A → WaitBlade · 8 Wait for B → WaitBlade |
+| The Last Tick | 4 | 0 Start Bank → Bank · 1 Exit Bank → Bank · 2 Left Wall → Wall · 3 Right Wall → Wall · 4 Arrival Marker → Arrival · 5 Exit Marker → Exit · 6 Shuttle Sprite → Shuttle · 7 Blade/Bar → Blade · 8 Moving Door Sprite → MovingDoor · 9 Door Pocket → DoorPocket · 10 Shuttle Track → ShuttleTrack · 11 Takeoff Mark → Takeoff · 12 Boarding Zone → Takeoff · 13 Dismount Zone → Dismount · 14 Wait for Blade → WaitBlade · 15 Wait for Door → WaitDoor |
+
+Takeoff and Dismount variant 1 caps narrow markers below 0.5 units wide with an ivory upper edge on amber or lower edge on rust. Variant 0 retains the original wider dock ticks. ShuttleTrack alternates variants 0 and 1 in binding order. The Trap uses Floor at both ends of its continuous Corridor span. All mechanisms blend cached variants 0 and 1 while preserving the ivory details.
+
+### Step 6 proportion correction · 2026-12-27
+
+The owner accepted the proportion-aware revision to items 15 and 17 on 2026-12-27. Matching the authored spans prevents distortion of panels, rivets and blade teeth. Same C# generator, project credit, v2 palette, 512 × 512 backing texture and 256 PPU. No image sources or imports added. [RoomScenery](../Assets/Scripts/Art/RoomScenery.cs) reads the authored visual span independently of rotation. [ClockworkSprites](../Assets/Scripts/Art/ClockworkSprites.cs) draws into the largest integer sprite rectangle of that exact aspect. Both axes share the same drawing scale. The warm and cold versions use identical borders and silhouettes.
+
+| Asset and placement | World span | Sprite rectangle in pixels | Repetition |
+|---|---|---|---|
+| Shuttle · Awakening | 2.4 × 0.4 | 510 × 85 | 4 panels |
+| Shuttle · Crossing A and Last Tick | 2 × 0.25 | 512 × 64 | 6 panels |
+| Shuttle · Crossing B | 2.4 × 0.25 | 480 × 50 | 8 panels |
+| Blade · Awakening | 2.4 × 0.25 | 480 × 50 | 23 teeth per edge |
+| Blade · Trap A and B, Last Tick | 3.6 × 0.25 | 504 × 35 | 34 teeth per edge |
+
 ## Artwork rights
 
 Policy review dated 2026-12-22. The following basis applies to all five generated originals and their six processed copies.

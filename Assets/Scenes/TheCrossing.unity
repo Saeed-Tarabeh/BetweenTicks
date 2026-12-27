@@ -222,6 +222,7 @@ GameObject:
   - component: {fileID: 172844768}
   - component: {fileID: 172844767}
   - component: {fileID: 172844766}
+  - component: {fileID: 172844770}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: Untagged
@@ -316,7 +317,7 @@ Camera:
   far clip plane: 1000
   field of view: 60
   orthographic: 1
-  orthographic size: 19
+  orthographic size: 6.4
   m_Depth: 0
   m_CullingMask:
     serializedVersion: 2
@@ -347,6 +348,23 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &172844770
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 172844765}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a961574e4f1ee947917aeb81adf8f82, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HorizontalRoomCamera
+  target: {fileID: 1542970665}
+  leftEdge: -9
+  rightEdge: 40
+  forwardOffset: 3
+  responseSeconds: 0.12
 --- !u!1 &339784457
 GameObject:
   m_ObjectHideFlags: 0
@@ -1962,6 +1980,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1716655412}
+  - component: {fileID: 1716655413}
   m_Layer: 0
   m_Name: Room Geometry
   m_TagString: Untagged
@@ -1988,6 +2007,50 @@ Transform:
   - {fileID: 1818975920}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1716655413
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1716655411}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97d64d5bfca48f04d944954e51d5ea23, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomScenery
+  roomSeed: 2
+  bindings:
+  - surface: {fileID: 1739767051}
+    part: 2
+  - surface: {fileID: 442901919}
+    part: 2
+  - surface: {fileID: 1273216951}
+    part: 1
+  - surface: {fileID: 1818975922}
+    part: 1
+  - surface: {fileID: 2147183819}
+    part: 14
+  - surface: {fileID: 1409123998}
+    part: 13
+  - surface: {fileID: 1246580209}
+    part: 9
+  - surface: {fileID: 339784461}
+    part: 9
+  - surface: {fileID: 820151439}
+    part: 5
+  - surface: {fileID: 1224109187}
+    part: 5
+  - surface: {fileID: 643515019}
+    part: 15
+  - surface: {fileID: 1220737736}
+    part: 16
+  - surface: {fileID: 88243620}
+    part: 15
+  - surface: {fileID: 1887690371}
+    part: 16
+  - surface: {fileID: 1267430518}
+    part: 15
 --- !u!1 &1739767050
 GameObject:
   m_ObjectHideFlags: 0
@@ -2264,6 +2327,118 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &1840162222
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1840162225}
+  - component: {fileID: 1840162224}
+  - component: {fileID: 1840162223}
+  m_Layer: 0
+  m_Name: Room Artwork
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1840162223
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1840162222}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f95dcb1a7c27d6549a9164b49f883e08, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomArtwork
+  roomCamera: {fileID: 172844768}
+  overviewSize: 19
+  backdrop: {fileID: 1840162224}
+  player: {fileID: 1542970661}
+  environmentalTime: {fileID: 2086334131}
+  amber: {fileID: 21300000, guid: 89c908f963c51f74ebaee4554320fefd, type: 3}
+  frozen: {fileID: 21300000, guid: c39bec6243187f440a7e944da60870b9, type: 3}
+  scenery: {fileID: 1716655413}
+--- !u!212 &1840162224
+SpriteRenderer:
+  serializedVersion: 2
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1840162222}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: -30
+  m_MaskInteraction: 0
+  m_Sprite: {fileID: 21300000, guid: 853775d3974408247bc1d62666f3f2b0, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 6.53125, y: 3.6757812}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_SpriteSortPoint: 0
+--- !u!4 &1840162225
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1840162222}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 15.5, y: 0.75, z: 0}
+  m_LocalScale: {x: 10.343434, y: 10.343434, z: 10.343434}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1887690369
 GameObject:
   m_ObjectHideFlags: 0
@@ -2623,3 +2798,4 @@ SceneRoots:
   - {fileID: 2104474483}
   - {fileID: 2147183820}
   - {fileID: 1912560540}
+  - {fileID: 1840162225}
