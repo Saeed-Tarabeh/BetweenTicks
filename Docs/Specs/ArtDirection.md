@@ -113,3 +113,132 @@ The owner approved Approach B, localized contrast and brightness adjustments wit
 ### Phase 2 exclusions
 
 Unity imports, gameplay and camera changes, procedural gameplay scenery, UI, credits implementation, audio and actual gameplay testing belong to later work. Static previews establish composition only.
+
+## Phase 3 — Environment and Procedural Assets
+
+**Owner approval — Approved on 2026-12-23** for the consolidated Phase 3 specification and Feature 24 [Task 3](../Plans/ArtDirection.md#task-3--environment-and-procedural-assets), including all eight mandatory acceptance criteria and both design decisions with their safeguards. Target 120 active minutes. If verification exceeds 30 minutes, report the overrun and use HA04 contingency time to complete every mandatory check.
+
+Replace visible world placeholders in the four playable rooms with the six accepted copies and reusable v1 machinery. Retain the handcrafted puzzles and every existing gameplay cue. Phase 3 supersedes prototype colours only for world presentation.
+
+### Crossing camera prototype
+
+**Approved on 2026-12-25** by the owner for a 15-minute Approach B prototype in The Crossing only. The fixed overview puts the 0.9-unit character at 2.37% of screen height. Filtering did not resolve the scale problem, and a closer fixed view loses spawn and destination. Test one horizontal player-follow camera at size 6.4 (7.03%), fixed Y 0.75 and Z −10, with modest rightward lead and viewport edges bounded by the room. Follow actual player position during freeze and carry. Pause holds the view and reload starts at spawn. Keep the background centred on the original overview in world space.
+
+This exception applies only to the fixed framing rules below and the camera comparison in criteria 2 and 5 for this prototype. Preserve all eight criteria, both prior decisions and safeguards, all gameplay and other cameras. No hybrid states. Retention and wider adoption await owner review.
+
+**Prototype accepted on 2026-12-25.** The owner personally played The Crossing and accepted the character size, camera movement, shuttle visibility, jumps, background stability and gradual room discovery. Retain that configuration. This acceptance covers The Crossing alone.
+
+### Camera adoption amendment
+
+**Owner acceptance · 2026-12-25.** The owner personally tested and accepted the adopted cameras in all four gameplay rooms. Camera development is frozen. Preserve these settings during foreground integration.
+
+**Foreground acceptance · 2026-12-27.** The owner personally reviewed and accepted The Awakening’s Step 4 procedural environment assets as the visual reference for Task 3.
+
+**Time feedback acceptance · 2026-12-27.** The owner personally reviewed and accepted the Step 5 time-state feedback in The Awakening for reuse in the remaining rooms.
+
+**Step 6 owner acceptance · 2026-12-27.** The owner personally reviewed and accepted the corrected shuttles and rotating blade bars and the complete visual treatment in all four gameplay rooms. Fitting one square design to unequal spans had distorted the details. The accepted generator uses proportional sprite rectangles and repeats panels and teeth to keep hubs circular, preserve ivory markings and match the existing collision envelopes. Gameplay, camera and puzzle settings remain unchanged.
+
+**Approved on 2026-12-25** by the owner for all three configurations, verification and 30 minutes of HA04 contingency · [Task 3 amendment](../Plans/ArtDirection.md#camera-adoption-amendment). Extend the accepted follow behaviour to the three rooms below. The original overview sizes preserve the background compositions. The gameplay view uses size 6.4 throughout for a consistent 0.9 / 12.8 = 7.03% character height (about 51 px at 720p and 76 px at 1080p).
+
+| Existing camera | Viewport edges X in world units | Fixed Y | Background centre XY / RoomArtwork.overviewSize |
+|---|---|---:|---|
+| The Awakening · Inspection Camera | −9.5 to 27.5 | 0.75 | (9, 0.75) / 14 |
+| The Trap · Main Camera | −7 to 21 | 2 | (7, 2) / 10.5 |
+| The Last Tick · Main Camera | −7 to 37 | 1 | (15, 1) / 17 |
+
+Reuse one HorizontalRoomCamera per existing camera targeting the local Player transform. Keep Z −10, zero rotation and 0.12 s response. Use the accepted +3-unit rightward lead in The Trap and The Last Tick. Use +3.6 in The Awakening so a centred rider at the early X 13.5 dismount sees the full exit through X 25.3 even at 4:3 (estimated right edge 25.45 allowing 0.18 units of carry lag). The lead favours the next landing without flipping when the player backs up. The limits lie 0.5 units outside each outer wall. Clamp the centre by the viewport half-width (6.4 × aspect). At 21:9 The Trap's 29.87-unit view exceeds its 28-unit span, so the existing midpoint fallback holds X = 7. Keep Room Artwork independent of the camera and refit only for aspect changes.
+
+This amendment replaces only fixed framing and simultaneous whole-room visibility requirements in the earlier room specifications and Phase 3 criteria 2, 3 and 5. The room table below remains the authored overview baseline. Preserve all eight criteria, applying visibility to the relevant approach, decision and traversal. No change to gameplay, artwork, import settings, time control, fixed-step order, physics, colliders or puzzle timing. No hybrid mode, extra camera, packages or transitions.
+
+- **The Awakening.** At 4:3 spawn the horizontal span is approximately −9.5 to 7.57. Keep the full elevated blade sweep (X 4.79–7.21, top Y 6.21) and near dock visible. The distant shuttle and exit may begin offscreen. Waiting must reveal the approaching deck before its boarding window. Show the far dock, landing bank and exit by dismount.
+- **The Trap.** Show the first blade from spawn. At X −0.25 and 7.75 show the respective full sweep around X 2 and 10, its floor clearance and safe onward route. Reveal the next wait mark before it is needed and the exit beyond the second blade.
+- **The Last Tick.** From takeoff show the incoming shuttle and boarding zone. Reveal dismount and the landing bank before jumping. Show the full blade at X 23 from the X 20.75 mark. From X 28 show the moving door at X 29, pocket up to Y 5, clearance and final doorway at X 34.
+
+Snap to the bounded spawn view on load. Follow actual X during airborne freeze and passive carry independently of environmental speed. Hold during pause and resume without a jump. Never follow a fall vertically. Death and R restore the authored room and a fresh camera target.
+
+### Room coverage
+
+| Room and background | Fixed camera XY / size | Required foreground and cues |
+|---|---|---|
+| The Awakening · Awakening | Inspection Camera (9, 0.75) / 14 | Banks, shuttle, near/far dock marks, high Blade Visual |
+| The Crossing · Crossing | Main Camera (15.5, 0.75) / 19 | Banks, unequal A/B decks, two tracks, four endpoints and takeoff |
+| The Trap · Trap | Main Camera (7, 2) / 10.5 | Continuous corridor floor, both rotating Bars and their two wait marks |
+| The Last Tick · LastTick | Main Camera (15, 1) / 17 | Banks, track, takeoff, boarding and dismount, Shuttle Sprite, Bar, Moving Door Sprite, pocket and both wait marks |
+
+Include both walls and the exit in every room and muted arrivals in rooms 2–4. Preserve all marker positions, spans and trigger roles. Fit the rotating **bar** through its centre, including the lethal hub, to the 2.4 × 0.25 unit Awakening rectangle or 3.6 × 0.25 elsewhere. Keep tooth detail inside that footprint and leave the open sweep clear. Match the final door's 0.5 × 1.5 body throughout travel. Never scale a gameplay transform.
+
+### Character and framing
+
+The existing Player uses a tinted sprite on a scaled root with no Animator. Replace its visible rectangle with a centred visual child, using the same foot registration for Amber and Frozen. Compensate for parent scale (0.75, 0.9). Fit the 139 × 240 visible pixels uniformly to 0.9 units tall (about 0.52 wide) inside the unchanged box. Mirror only the art on effective input and retain facing at idle. Use a small foot-anchored landing squash once per airborne-to-grounded transition, excluding initial placement.
+
+Centre each native background on the fixed camera XY. For orthographic size S, aspect A and image W × H pixels, set uniform world scale to `max(2*S*A*256/W, 2*S*256/H)` at 256 PPU. Refit the artwork on aspect changes. Allow symmetric side or vertical crop, never stretching, bars, camera changes or gameplay reflow.
+
+### Decision 1 — Cached runtime C# sprites
+
+The owner approved Approach A on 2026-12-23. Generating few assets and multiplying them with code reduces production overhead, supports dynamic variations and lets repeated objects share artwork. The owner accepts that finished dressing appears during gameplay only. The standard edit-time Scene view retains the authoring layout.
+
+Generate each required sprite and texture configuration once per room load. Cache by logical asset and pixel-changing configuration, including the deterministic structural variant. Identical configurations share references. Apply time colours through renderer tint. Never generate sprites or textures per frame. On teardown clear the cache and destroy only its owned sprites and textures, leaving imported assets intact. Preserve every gameplay component, physics setting and collider dimension.
+
+### Shared presentation
+
+Use [ArtStyle v1](../ArtStyle.md) items 6–27 at 256 PPU. Reuse C# rectangles, lines, circles and cutouts for 256² structural tiles, 512² mechanisms and 128² cues/effects. Repeat or clip steel sections to the authored span, preserving deck lips and end caps. A fixed room seed (1–4 in route order), stable object slot and tile index select interior rivet spacing and rust patches. Keep the rim constant. Never consume gameplay randomness.
+
+Use existing Default sorting, Sprite-Lit-Default and each room's intensity-1 Global Light 2D. Suggested orders run from background (−30), dim recessed pipes, static round gears, lamps and dust (−20), tracks, arrivals and pocket (−10), terrain (0), route marks and bright exit arch (5), moving hardware (10), to player (20). Keep tint behind cues. Use charcoal and aged metal for scenery. Avoid apparent footholds in gaps. Keep exit bright and arrival muted regardless of time.
+
+### Decision 2 — Persistent silhouettes with state accents
+
+The owner approved Approach A on 2026-12-23 for consistent gameplay readability and restrained cinematic feedback aligned with ArtStyle v1. Keep blade teeth, platform edges and door bands ivory (#E6DFCA) through both states and the entire ramp. Only affected mechanical accents transition between amber (#E8B86D) and frozen blue (#80B8C9). Keep decorative gears and pipes subdued and free of interactive edge markings. Frozen blades remain visibly lethal and closed doors visibly solid. Preserve every collision and timing rule.
+
+Read the room's `EnvironmentalTimeController.SpeedMultiplier` and `State` after simulation in LateUpdate. There is no freeze event. Derive the pulse from a positive-to-zero transition during live play. Keep all gameplay scripts and the fixed order (death → completion → control/grounding → time → machinery → passengers) untouched.
+
+| Situation | Visible result |
+|---|---|
+| Spawn, reload or grace | Blue at zero, dust stationary, no startup pulse. Reset visual history on reload. |
+| Input even against a wall, jump or fall | Frozen eye, blue mechanism accents and faint cool wash by the next rendered frame. One brief pulse on entry. No repeats while held. Player physics and lethal contact continue. |
+| Grounded idle including passive carry | After 0.06 s grace, fade blue accents to amber and advance dust with the existing 0.50 s smooth ramp. Switch to Amber at the midpoint. Interrupted ramp returns immediately to blue. |
+| Pause, death or completion | Hold animation during pause. Suppress spurious pulses and landings on disable, death or completion. Leave overlays and restart paths alone. |
+
+### Phase 3 acceptance criteria
+
+1. **Import integrity.** Six byte-identical copies with the [Inspector settings](../Plans/ArtDirection.md#owner-import-checklist-after-approval), all eleven prior hashes intact.
+2. **Fit and readability.** All 16 room/aspect combinations covered at 4:3, 16:10, 16:9 and 21:9. No exposed borders or clipped route cues. Both states readable on both Crossing decks at 1280 × 720 (roughly 17 px tall). Feet register within one screen pixel of the grounded box base.
+3. **World coverage.** Every listed cue visible, zero visible prototype rectangles in play. Four shuttles, four blade bars and one moving door align to their collision envelopes within one screen pixel at 720p. No decorative colliders or competing hazard shapes.
+4. **Variation and response.** At least two distinct tile interiors repeat identically after R. Amber #E8B86D at full speed, blue #80B8C9 at zero, visible intermediate highlights, one entry pulse, suspended dust and one squash per landing. No repeated texture creation per frame.
+5. **Playable route.** All four puzzles, carry, frozen danger, pause/resume, automatic and manual reload, progression and final replay still work. No altered gameplay, camera or build settings, failed existing tests or unexpected Console messages.
+6. **Traceability.** Every import and reused source is traceable. Each logical procedural asset has its own AssetLog row identifying its C# generator, configuration and applicable seed rule. Independent review PASS and owner play evidence are required for closure.
+7. **Runtime delivery.** Verify all four dressed rooms in Unity Play Mode and the final Windows standalone build. Matching configurations share one generated instance per room lifetime. No per-frame generation, accumulating generated resources after reload, missing visuals or differences in seeded layouts between runs.
+8. **State readability.** During actual gameplay, verify both flowing and frozen views in every room (eight observations). All applicable ivory cues remain distinct from decoration and legible through the transition. Frozen hazards still read as lethal and the closed door as solid.
+
+**Excluded** — Additional AI artwork, edits to ArtSource or ArtProduction, procedural level design, packages, custom shaders, gameplay changes, UI/HUD, credits implementation, music and SFX.
+
+### Phase 3 verification record · 2026-12-27
+
+Step 7 evidence, pending independent review. The owner accepted all four rooms including the proportional refinement. All eleven recorded hashes, six copies and live import settings matched. Items 6–27 are traced in AssetLog. All four scenes matched the refinement baseline. Sixteen native Game view spawn captures passed background coverage, with a minimum margin of 4.1 world units. The 6.4 camera amendment supersedes the historical 17 px estimate. At 720p the nominal body height is 50.625 px.
+
+Step 6 input-driven traversals reached the ending at 720p and 1080p before the final proportion correction. Final-art probes verified alignment, palette masks, cache reuse and cleanup. Step 7 confirmed frozen Trap lethality by temporarily dropping the player from (2, 5) onto Blade A in Play Mode. Death fired at zero angular velocity and the room reloaded. This was a controlled contact test. The full final-art input traversal and replay remain unverified. A temporary camera lookup probe raised repeated exceptions in eval.cs. Corrected coverage checks completed. Compilation passed, 40/40 Edit Mode tests passed, with 13 expected validation warnings and no current Console errors.
+
+Windows release build_f99fb7e691ee succeeded with no build errors or warnings. Builds/Phase3Final/BetweenTicks.exe launched and Start Game entered The Awakening. Automated keyboard taps did not establish movement, freeze or restart. Standalone progression, ending, replay and repeated-load resource stability remain open. Player.log reported Direct3D diagnostics. Review the post-build URP, volume and project settings diffs separately. Twelve inherited blank m_Name fields still fail git diff --check. No direct YAML edits. Local evidence is in Logs/Phase3Final, Logs/Dressed, Logs/Feedback and Logs/Proportions. These ignored files are local to the verification workspace.
+
+Checkpoint status by criterion number is 1 PASS, 2 PARTIAL, 3 PASS, 4 PASS using combined evidence, 5 PARTIAL, 6 PARTIAL, 7 PARTIAL and 8 PARTIAL. No independent approval or task closure is recorded.
+
+### Phase 3 verification update · 2026-12-27
+
+This record supersedes the checkpoint above without changing the approved criteria. The owner personally accepted all four cameras, procedural art, time feedback and corrected platform and blade proportions. The owner also passed all 18 Windows checklist items, including transfers, frozen danger, door obstruction and clearance, pause, restart, completion, menu return and repeated play without observed rendering or performance problems.
+
+The earlier implementation-session review completed a post-refinement Input System traversal through all four rooms, ending, menu return and replay. Its findings and runtime measurements provide technical evidence. Independent approval remains subject to a fresh-session review. All 40 Edit Mode tests passed. Across three settled Awakening restarts the reviewer measured 155 renderers, 22 generated sprites and 22 textures at 17,056,080 bytes, with shared references, repeatable layout and zero generated sprites or textures after Play Mode.
+
+H1 resolved. The Bloom override, shader prefilters, runtime settings references and preload/batching changes matched the review. Only those four settings files were restored and verified byte-for-byte against a15f069. Compilation and 40/40 tests passed again with 13 expected negative-test warnings and a clean final live Console. Twelve empty scene m_Name fields still trigger git diff --check. No YAML edits or safeguard changes. Future dimension validation remains deferred.
+
+The [correction evidence](../Plans/ArtDirection.md#correction-evidence) includes final flowing and frozen observations in every room, both Crossing decks at 720p and matched Editor and Windows spawn tiles. Standalone shutdown still reports a 65,536-byte D3D12 resource of unknown origin. Editor cleanup and owner observations cannot establish complete GPU cleanup.
+
+#### Independent fresh-session review · 2026-12-27
+
+**CONDITIONAL PASS.** Seven of eight criteria passed (1–5, 7 and 8). Criterion 6 remains conditional solely on accurate documentation of the earlier review. Final independent approval awaits reviewer confirmation of this correction.
+
+The independent reviewer confirmed successful compilation, 40/40 passing Edit Mode tests and resolution of all unauthorized settings changes. The reviewer reproduced the exact RGB match between the Editor and Windows standalone captures in all three static regions.
+
+On the initial Crossing load and each of three reloads, the reviewer measured 25 generated sprites, 25 generated textures and 18,238,008 bytes of generated texture memory. Zero generated sprites and textures remained after Play Mode teardown.
+
+The reviewer classified the standalone graphics diagnostics as non-blocking. Ownership of the 65,536-byte D3D12 resource remains unresolved.
+
+The reviewer found that the 72 expected Unity-generated whitespace findings do not block integration. The 12 scene findings are joined by 12 in folder metadata and 48 in texture metadata when untracked files are included.

@@ -1,6 +1,8 @@
 # Art style: Between Ticks
 
-Style version: v1 (2026-12-22)
+Style version: v2 (2026-12-25)
+
+The owner approved bounded horizontal camera movement for all four rooms. Only gameplay framing changes in v2. The original anchor, generation blocks, prompts and generated artwork retain v1 (2026-12-22).
 
 Raise the version when palette, lines, view or mood change. Refresh the image project instructions and anchor reference, and retain each asset's actual version in [AssetLog](AssetLog.md).
 
@@ -24,7 +26,9 @@ The Forgotten Automaton has a compact rounded shell, simple limbs and one readab
 
 Use 256 PPU for world sprites, Bilinear filtering and initially no texture compression. The Automaton prompt requested 1024 × 1024 px. Preserve the owner-accepted 1254 × 1254 px original untouched. Start with a 256² gameplay copy (512² maximum), fitting visible bounds on a visual child to the existing 0.75 × 0.9 unit body without scaling physics. Structural tiles are 256², props 256–512 px and icons 128–256 px. Keep UI at 1280 × 720, width/height match 0.5.
 
-| Saved room | Orthographic size | Width at 16:9 (units) | Player px at 720p / 1080p |
+Gameplay uses orthographic size 6.4, a fixed vertical axis and 0.12 s horizontal response. The Automaton occupies 7.03% of the height (51 / 76 px at 720p / 1080p). Use the [approved room limits and lead](Specs/ArtDirection.md#camera-adoption-amendment). Keep backgrounds anchored to the original world centres. The table records v1 overview framing for background fitting and historical comparisons only.
+
+| Original room | Overview size | Width at 16:9 (units) | Player px at 720p / 1080p |
 |---|---:|---:|---:|
 | The Awakening | 14 | 49.78 | 23 / 35 |
 | The Crossing | 19 | 67.56 | 17 / 26 |
@@ -35,7 +39,7 @@ Visible height equals twice camera size. Multiply by aspect for width. Player he
 
 ## 4. View and light
 
-Fixed orthographic side view inside the Time Engine, an abandoned monumental clockwork machine. Soft upper-left light, selective amber lamps and low-contrast atmospheric depth. Reuse structures across rooms. Distinguish maintenance chamber, transportation shaft, processing chamber and central engine through composition and lighting.
+Horizontally tracking orthographic side view with gradual room discovery inside the Time Engine, an abandoned monumental clockwork machine. Soft upper-left light, selective amber lamps and low-contrast atmospheric depth. Reuse structures across rooms. Distinguish maintenance chamber, transportation shaft, processing chamber and central engine through composition and lighting.
 
 ## 5. Mood
 
@@ -43,7 +47,7 @@ Nostalgic, mysterious, melancholic. Use one looping melancholic piano track with
 
 ## 6. Never
 
-No literal ice, snow, excessive bloom, disruptive shake, cartoon outlines, baked lettering, false playable ledges or background hazards that compete with gameplay. Preserve geometry and camera framing.
+No literal ice, snow, excessive bloom, disruptive shake, cartoon outlines, baked lettering, false playable ledges or background hazards that compete with gameplay. Preserve geometry and the approved camera bounds.
 
 ## Presentation and simple variations
 
@@ -77,6 +81,8 @@ image without alternate versions or presentation mockups.
 ```
 
 ## Asset list: whole game
+
+For items 6 through 27, treat the planned filenames as logical IDs. Task 3 creates and caches sprites at runtime. See [AssetLog](AssetLog.md) for generator settings and placement.
 
 Planned files only. Sizes in pixels unless otherwise stated. Pack filenames are destination names pending owner selection and terms. Reuse the same sprite for repeated instances. Runtime layout, tint, motion and seeded variants require no separate image files.
 

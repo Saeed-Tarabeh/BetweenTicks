@@ -48,3 +48,141 @@ The numbers and names below correspond to the [Phase 2 acceptance criteria](../S
 The initial review returned CONDITIONAL PASS because Phase 2 lacked a formal specification and numbered task. This record and the corrected Automaton size guidance await targeted independent recheck. The original review evidence remains applicable to unchanged files.
 
 **Deferred recommendation.** Atomic background rebuild writes remain optional. An interrupted explicit `--write` run could leave incomplete copies. The originals are separate, verification is read-only and all four derivatives are reproducible. Revisit atomic replacement if rebuilds become routine.
+
+## Task 3 — Environment and Procedural Assets
+
+- **Milestone** — HA04 · Generative Assets · Phase 3
+- **Specification** — [Feature 24, Phase 3](../Specs/ArtDirection.md#phase-3--environment-and-procedural-assets)
+- **Original approval** — Approved on 2026-12-23 by the owner for the consolidated Phase 3 specification and Task 3 plan, including all eight mandatory acceptance criteria and both design decisions with their safeguards.
+- **Approval** — Approved on 2026-12-25 for the amended specification and Task 3 plan
+- **Outcome** — One playable four-room visual pass on one dedicated branch and PR. Preserve Tasks 1–2 and their approvals.
+- **Dependencies** — PR #17 merged at `a15f069`, targeted recheck PASS per Dev Log, six accepted derivatives and owner availability for Inspector and play checks. Unity 6000.3.28f1, Pipeline 1.0.1 and URP 17.3.0 with Renderer2D. Renew owner approval if either approved section changes.
+
+### Owner import checklist after approval
+
+1. In the Project window create missing folders. Copy from `ArtProduction/Automaton/` into `Assets/Art/Sprites/` as `Amber.png` and `Frozen.png`. Keep both names to distinguish the two approved variants of inventory item 1. Do not import the original or processing scripts.
+2. Multi-select the two textures. In Inspector choose Texture Type **Sprite (2D and UI)**, Sprite Mode **Single**, Pixels Per Unit **256**, Mesh Type **Full Rect**, Pivot **Center**, sRGB on, Alpha Source **Input Texture Alpha**, Alpha Is Transparency on, Generate Mip Maps off, Wrap **Clamp**, Filter **Bilinear**. In Default set Max Size **256**, Compression **None**, no Standalone override. Click **Apply** and confirm 256 × 256 with transparent margins.
+3. Separately copy `Awakening.png`, `Crossing.png`, `Trap.png` and `LastTick.png` from `ArtProduction/Backgrounds/` into `Assets/Art/Backgrounds/`. Select all four, repeat the settings with Alpha Source **None**, Alpha Is Transparency off and Max Size **2048**. Keep NPOT scaling **None** if exposed. Apply. Confirm 1672 × 941 for the first two and 1671 × 941 for the others.
+4. Owner corrects any discrepancies. Agent compares imported files against the accepted hashes and inspects settings read-only on request. Record actual results and show the owner Game view captures after integration.
+
+### Decision 1 — Cached runtime C# sprites
+
+Owner approved Approach A on 2026-12-23. Six imports plus shared runtime sprites reduce production overhead, enable efficient reuse and dynamic variation, and follow HA04’s “generate few, multiply with code” principle. The owner accepts gameplay-only dressing with no standard edit-time Scene view preview.
+
+At step 4, generate once per required configuration during room setup. Use deterministic room, slot and tile seeds to select variants. Share identical results, avoid all per-frame sprite and texture generation, and destroy owned sprites and textures on room teardown. Preserve imported references, gameplay components, physics and collider dimensions. Treat items 6–27 as logical IDs in ArtStyle and AssetLog. Log each logical output as it is added, including generator path, configuration, size and seed rule.
+
+### Decision 2 — Persistent silhouettes with state accents
+
+Owner approved Approach A on 2026-12-23 for consistent gameplay readability, restrained cinematic feedback and alignment with ArtStyle v1. In steps 4–5 keep ivory (#E6DFCA) blade teeth, platform edges and door bands separate from the amber (#E8B86D) to frozen blue (#80B8C9) accent tint. Keep decorative machinery subdued without interactive markings. Preserve gameplay behaviour, including frozen blade lethality and door solidity.
+
+### Crossing camera prototype before Step 4
+
+**Approved on 2026-12-25** by the owner for The Crossing only. The 2.37% overview character remained too small after filtering trials. Closer fixed framing cuts off the route. Timebox Approach B to 15 minutes on the current branch. Preserve both earlier decisions and all eight criteria. For criteria 2 and 5 compare this camera with the prototype specification and all other scene settings with baseline.
+
+1. Check course coverage and character imports. Add a reusable bounded horizontal follower and retain the world-anchored overview background. Wire only The Crossing through Unity CLI.
+2. Check coverage at four aspects. At native 1080p and 720p test boarding, both rides, transfer, jumps, landing and destination. Capture spawn, A, B and exit approach. Check freeze, resumption, pause, death, R, compilation and Console.
+3. Stop at significant issues or the time limit and report gaps. Await owner gameplay review before retention or expansion. No hybrid transitions or Step 4.
+
+**Prototype acceptance · 2026-12-25.** The owner personally tested and accepted The Crossing's character size, camera movement, shuttle visibility, jumping, background stability and gradual discovery. Keep its saved configuration unchanged.
+
+### Camera adoption amendment
+
+**Owner acceptance · 2026-12-25.** The owner personally tested and accepted the adopted cameras in all four gameplay rooms. Camera development is frozen. Preserve these settings during foreground integration.
+
+**Foreground acceptance · 2026-12-27.** The owner personally reviewed and accepted The Awakening’s Step 4 procedural environment assets as the visual reference for Task 3.
+
+**Time feedback acceptance · 2026-12-27.** The owner personally reviewed and accepted the Step 5 time-state feedback in The Awakening for reuse in the remaining rooms.
+
+**Step 6 owner acceptance · 2026-12-27.** The owner personally reviewed and accepted the corrected shuttles and rotating blade bars and the complete visual treatment in all four gameplay rooms. Fitting one square design to unequal spans had distorted the details. The accepted generator uses proportional sprite rectangles and repeats panels and teeth to keep hubs circular, preserve ivory markings and match the existing collision envelopes. Gameplay, camera and puzzle settings remain unchanged.
+
+**Approved on 2026-12-25** by the owner for both [specification amendment](../Specs/ArtDirection.md#camera-adoption-amendment) and this plan. Same Feature 24 Task 3 branch and PR. After dated approval, use 30 minutes of HA04 contingency before Step 4, separate from the original 120-minute target. The remaining contingency balance is unverified. Preserve all eight checks and both earlier design decisions.
+
+1. **Baseline · 3 min.** Verify branch, approved documents, Unity connection, clean Editor state and existing task changes. Snapshot all four current scenes and Console counts. Check the existing follower, Player references and RoomArtwork overview field. Keep The Crossing as the accepted reference.
+2. **Wire · 6 min.** Through verified Unity CLI commands apply the spec table to the existing cameras and Room Artwork in Assets/Scenes/TheAwakening.unity, TheTrap.unity and TheLastTick.unity only. Save each with `unity command scene save`, reopen and inspect values. Expect no script, prefab, artwork, package or settings changes. Check compilation and Console after each room.
+3. **Traverse · 12 min.** Use normal gameplay inputs in Play Mode at native 1920 × 1080. Capture spawn, decision points and destinations. Record results against criteria 2–5 and 8 using the checks below. Repeat the most constrained boarding and hazard views at 1280 × 720.
+4. **Coverage and regression · 9 min.** Check all three rooms at 4:3, 16:10, 16:9 and 21:9 at both ends and during traversal. Recheck The Crossing as part of the existing 16-view matrix. Restore Game view settings. Run Edit Mode tests, compare scenes and Console, and report actual evidence for owner review. Retain the later full-route, standalone, provenance and independent review gates.
+
+| Check | Action and expected evidence |
+|---|---|
+| Awakening | Wait for the near dock, board, ride through reversal, dismount and enter the exit. Verify the blade and dock at spawn, deck visible before X 5.25 inbound, landing and exit visible before dismount. Miss a jump to verify pit reload. |
+| Trap | Observe both full blade sweeps from their wait marks. Freeze each near horizontal, pass and exit. Separately touch a frozen blade and confirm death and fresh spawn framing. Check midpoint behaviour at 21:9. |
+| Last Tick | Board at X 3–4.5, ride, jump at X 14–15, land and clear the blade. Verify a frozen closed door blocks passage, then wait for clearance, freeze it open, cross and reach completion. Check the ending and replay. |
+| All three | Walk, reverse, jump and land. Verify smooth X tracking at zero multiplier, unchanged Y/Z, idle grace and ramp, and passive carry in both shuttle rooms. Esc holds the camera and machinery, resume continues smoothly, R and death restore the spawn view without a sweep from the old centre. |
+| Coverage | At each aspect record camera bounds, background world centre and Game view evidence. Expect no exposed borders, background drift or clipped decision cues. Check 0.9-unit visible height within one screen pixel of 7.03%. Compare gameplay components, colliders, transforms and input to the pre-amendment snapshot. |
+| Diagnostics | Run `unity recompile` and check `unity command script recompile_status` plus Console. If the hook times out, record the timeout and verify directly before proceeding. Run `unity command test run --mode EditMode` against the 40-test baseline. Compare warnings to the prior test-only diagnostics. Require zero unexpected errors or warnings. Run `git diff --check`, distinguish existing Unity empty m_Name whitespace from new findings and report both. Never hand-edit YAML or change hooks, Git rules or test infrastructure. |
+
+**Schedule risk.** Repeated timing windows, aspect changes, Editor reloads and Pipeline timeouts may exceed 30 minutes. Report elapsed time, remaining checks and contingency needs at the limit. Leave incomplete checks open and stop for owner review instead of expanding scope.
+
+### Numbered implementation sequence · 120 active minutes
+
+These are checkpoints within Task 3. Keep the existing presentation usable until replacement references validate. Use the verified PowerShell C# workflow, recompile and inspect Console after each step. Use supported Unity CLI operations for scene changes and `unity command scene save` for the active room. Recheck available syntax before use. Never edit serialized files as text.
+
+1. **Plan and baseline · 15 min.** Planning and approval complete. At implementation, branch from synchronized main carrying both approved documents and no unrelated changes. Record starting camera, collider, transform, component and build settings. Protect unrelated dirty scenes.
+2. **Owner imports · 10 min.** Follow the checklist above. Include Unity metadata. Log additions immediately in `Docs/AssetLog.md` and reconcile actual names and production sizes in `Docs/ArtStyle.md` without changing saved prompts.
+3. **First room · 15 min.** Under `Assets/Scripts/Art/` separate room presentation, sprite construction and state feedback. In The Awakening bind camera, time, player, both variants, room background and existing renderer targets through local references. Verify aspect fit and parent compensation before reuse.
+4. **Reusable foreground · 25 min.** Build the shared shapes and seeded variants. Dress Awakening first. Reuse track sections for dock/end marks and takeoff/dismount motifs for boarding zones. Fit visuals to existing renderers and children. Hide replaced renderers only after successful binding. Report missing references and retain a playable fallback.
+5. **State feedback · 10 min.** Drive accents, eye, wash, pulse, dust and landing from existing observations. Reuse sprites, change tint and transforms only during play, and use scaled frame time for animation. Check freeze and passive carry in Awakening.
+6. **Remaining rooms · 15 min.** Apply the same setup in `Assets/Scenes/TheCrossing.unity`, `TheTrap.unity` and `TheLastTick.unity` using the spec matrix. Bind duplicate Bar names by parent. Check each save and reopen. No PauseMenu prefab, MainMenu, gameplay script or project settings edits.
+7. **Verification and review · 30 min.** Run the checks below, including a Windows standalone run. Share captures, reconcile provenance and record results for independent review and owner verification. Follow the separate Dev Log workflow. Owner writes “How I verified it”.
+
+### Task 3 verification
+
+| Phase 3 criterion | Unity procedure and expected evidence |
+|---|---|
+| 1 · Import integrity | Compare SHA-256 with the eleven records and six source copies. Inspect both folders after Apply, including native dimensions, alpha and platform overrides. Record all six results. |
+| 2 · Fit and readability | In Play Mode change Game view to 960 × 720, 1152 × 720, 1280 × 720 and 1680 × 720 per room. Record 16 results, compare camera values to baseline and share Game view captures at 4:3 and 16:9 plus both states on A and B. Check the rear bridge, lift, press and core against live routes. Restore the starting view. |
+| 3 · World coverage | Compare saved hierarchies and Physics 2D collider outlines in Play Mode at both deck limits, horizontal and vertical blades and open/closed door. Check the full cue matrix against Game view with gizmos off. Compare gameplay fields and transforms to baseline. |
+| 4 · Variation and response | Compare two adjacent sections before/after R. Watch controller Inspector while walking into a wall, jumping, landing, waiting, riding and interrupting acceleration. Pause during motion. Check the spec table, pulse count and unchanged dust positions while frozen. Inspect texture counts across repeated holds and reloads for growth. |
+| 5 · Playable route | Recompile and run all existing Edit Mode suites in Test Runner (resumption, door, completion, restart). Record counts and Console. Start from MainMenu, ride Awakening, transfer A→B, wait and pass both Trap bars, then ride, pass blade and door and finish Last Tick. Test Esc/resume, R, pit restart, deliberate contact with a frozen blade, blocked door, ending replay and return to menu. Expect unchanged resets and progression. |
+| 6 · Traceability | Reconcile imports and items 6–27 with one row per asset, tool/plan, exact v1 prompt link and original→derivative chain or C# source and seed recipe, changes, date, licence and credit. Preserve qualified rights and AI attribution. Flag unknowns with `[?]` for owner resolution. Check status, diff and `git diff --check`. Attach actual evidence to review. |
+| 7 · Runtime delivery | In Play Mode inspect shared references and Profiler allocations after setup. Expect no generator calls during steady play or state changes. Compare generated sprite and texture counts after three settled reloads of the same room. Expect no growth. Launch the final Windows standalone from MainMenu, visit all four rooms, freeze/resume and restart. Compare captures at the same resolution and tile locations with Play Mode. Record build ID, captures and Player log findings. Repeat on the final deliverable if the tested build is replaced. |
+| 8 · State readability | In each room wait for full speed, move to freeze, then stop and watch the ramp. Record paired live Game view captures and owner observations for Awakening’s deck and blade, both Crossing decks, both Trap blades and Last Tick’s deck, blade and door. Expect eight readable views, constant ivory markings and changing accents. Confirm frozen blade contact kills in Trap and a frozen closed door blocks passage in Last Tick. |
+
+**Risks and contingency.** Thin marks at 720p, cropped focal points, stretched inherited scales, repeated binding work and Windows build time are the main risks. Simplify decorative density first. Keep the 120-minute target. If verification exceeds 30 minutes, report the overrun and use HA04 contingency time to complete all mandatory checks. Never waive a failed or missing check. Static previews establish composition only.
+
+### Phase 3 verification record · 2026-12-27
+
+Step 7 evidence, pending independent review. The owner accepted all four rooms including the proportional refinement. All eleven recorded hashes, six copies and live import settings matched. Items 6–27 are traced in AssetLog. All four scenes matched the refinement baseline. Sixteen native Game view spawn captures passed background coverage, with a minimum margin of 4.1 world units. The 6.4 camera amendment supersedes the historical 17 px estimate. At 720p the nominal body height is 50.625 px.
+
+Step 6 input-driven traversals reached the ending at 720p and 1080p before the final proportion correction. Final-art probes verified alignment, palette masks, cache reuse and cleanup. Step 7 confirmed frozen Trap lethality by temporarily dropping the player from (2, 5) onto Blade A in Play Mode. Death fired at zero angular velocity and the room reloaded. This was a controlled contact test. The full final-art input traversal and replay remain unverified. A temporary camera lookup probe raised repeated exceptions in eval.cs. Corrected coverage checks completed. Compilation passed, 40/40 Edit Mode tests passed, with 13 expected validation warnings and no current Console errors.
+
+Windows release build_f99fb7e691ee succeeded with no build errors or warnings. Builds/Phase3Final/BetweenTicks.exe launched and Start Game entered The Awakening. Automated keyboard taps did not establish movement, freeze or restart. Standalone progression, ending, replay and repeated-load resource stability remain open. Player.log reported Direct3D diagnostics. Review the post-build URP, volume and project settings diffs separately. Twelve inherited blank m_Name fields still fail git diff --check. No direct YAML edits. Local evidence is in Logs/Phase3Final, Logs/Dressed, Logs/Feedback and Logs/Proportions. These ignored files are local to the verification workspace.
+
+Checkpoint status by criterion number is 1 PASS, 2 PARTIAL, 3 PASS, 4 PASS using combined evidence, 5 PARTIAL, 6 PARTIAL, 7 PARTIAL and 8 PARTIAL. No independent approval or task closure is recorded.
+
+### Phase 3 verification update · 2026-12-27
+
+This record supersedes the checkpoint above without changing the approved criteria. The owner personally accepted all four cameras, procedural art, time feedback and corrected platform and blade proportions. The owner also passed all 18 Windows checklist items, including transfers, frozen danger, door obstruction and clearance, pause, restart, completion, menu return and repeated play without observed rendering or performance problems.
+
+The earlier implementation-session review completed a post-refinement Input System traversal through all four rooms, ending, menu return and replay. Its findings and runtime measurements provide technical evidence. Independent approval remains subject to a fresh-session review. All 40 Edit Mode tests passed. Across three settled Awakening restarts the reviewer measured 155 renderers, 22 generated sprites and 22 textures at 17,056,080 bytes, with shared references, repeatable layout and zero generated sprites or textures after Play Mode.
+
+H1 resolved. The Bloom override, shader prefilters, runtime settings references and preload/batching changes matched the review. Only those four settings files were restored and verified byte-for-byte against a15f069. Compilation and 40/40 tests passed again with 13 expected negative-test warnings and a clean final live Console. Twelve empty scene m_Name fields still trigger git diff --check. No YAML edits or safeguard changes. Future dimension validation remains deferred.
+
+#### Correction evidence
+
+Local ignored gallery and traces are in `Logs/ScopeCheck/index.html` and `The*-720-trace.txt`. Native 1280 × 720 Play Mode captures used temporary Input System key simulation. The Awakening was loaded separately for the focused ride. A first Trap attempt restarted after the first blade. The retry completed. The Crossing deck A repeat is in TheCrossing-720-Repeattrace.txt. Existing coverage and controlled frozen Trap contact remain in `Logs/Phase3Final/Coverage.html` and `Impact.txt`.
+
+| Room | Flowing / frozen frame suffixes | Observation |
+|---|---|---|
+| Awakening | Carry / Hold, Resume | Ivory edge and overhead teeth persist. Blue accents return to amber on passive carry. |
+| Crossing | RepeatCarryA / RepeatHoldA, CarryB / HoldB | Both grounded rides show deck edges and route marks at 720p. The first HoldA trace sampled the eye early. Repeattrace confirms Amber, Frozen and Amber again while grounded at speeds 1, 0 and 1. |
+| Trap | FlowA / FrozenA, FlowB / FrozenB | Both bars retain ivory teeth over the route while their hubs change colour. |
+| Last Tick | Carry / Hold, BladeFlow / BladeFrozen, Open / Blocked | The lowered frozen door stops the player at x 28.36. The raised band leaves a visible gap and Clear records x 29.06. |
+
+The owner-tested release `build_f99fb7e691ee` was relaunched without rebuilding. `Standalone.png` and `TheAwakening-720-Spawn.png` match exactly in RGB at three starting-bank and support rectangles (left, top, width, height) of (90,409,410,45), (110,510,50,180) and (25,230,45,155). Moving machinery differs in phase.
+
+Crossing freeze and resumption retained 25 sprites and 25 textures. Measured bytes rose from 18,289,108 to 18,289,828 and stayed there on repetition. `Profiler.txt` and `ProfilerRepeat.txt` contain aggregate Editor allocation samples, which cannot isolate generator allocations. Zero generated sprites and textures remained after exit. See `EditMode.tsv` for regression results.
+
+`Comparison.log`, the original build log and owner Player.log show a D3D12 info queue query failure and CPU timestamp fallback. ComputeBuffer disposal also appears in the older Player-prev.log. The 65,536-byte shutdown warning reproduced even on the short launch. No exact baseline player was established for comparison. Its cause and standalone GPU cleanup remain unverified.
+
+#### Independent fresh-session review · 2026-12-27
+
+**CONDITIONAL PASS.** Seven of eight criteria passed (1–5, 7 and 8). Criterion 6 remains conditional solely on accurate documentation of the earlier review. Final independent approval awaits reviewer confirmation of this correction.
+
+The independent reviewer confirmed successful compilation, 40/40 passing Edit Mode tests and resolution of all unauthorized settings changes. The reviewer reproduced the exact RGB match between the Editor and Windows standalone captures in all three static regions.
+
+On the initial Crossing load and each of three reloads, the reviewer measured 25 generated sprites, 25 generated textures and 18,238,008 bytes of generated texture memory. Zero generated sprites and textures remained after Play Mode teardown.
+
+The reviewer classified the standalone graphics diagnostics as non-blocking. Ownership of the 65,536-byte D3D12 resource remains unresolved.
+
+The reviewer found that the 72 expected Unity-generated whitespace findings do not block integration. The 12 scene findings are joined by 12 in folder metadata and 48 in texture metadata when untracked files are included.
