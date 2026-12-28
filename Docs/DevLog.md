@@ -1565,3 +1565,39 @@ I reviewed the AI's implementation reports, requested corrections where necessar
   - Final documentation correction — 27s.
   - Targeted independent recheck — 35s.
   - DevLog append — 56 seconds (owner-reported).
+
+## 2026-12-28 · Session 73 · HA04 Phase 4 UI, HUD and Credits
+
+- **Goal:** Complete Feature 24, Task 4 on `ha04/phase-4-ui-hud-credits` from `9adee6497dc735b72190ff3856c191d12b39b5e0`, preserving gameplay and ArtStyle v2.
+- **Model:** GPT-6.3 Medium and Low across planning, implementation, verification and documentation closure. Reasoning effort by individual prompt [Unknown]. The independent reviewer used GPT-6.3 Medium in Plan mode in a fresh session.
+- **Key prompts:**
+  - “All owner approvals remain valid. Do not repeat creative decision rounds.”
+  - “Replace the rectangular backing with a subtle circular translucent backing contained within the clock face silhouette.”
+  - “Preserve natural gameplay traversal; distinguish it from controlled runtime probes.”
+- **What the AI produced:**
+  - Implemented Main Menu, Credits, pause, completion and the environmental clock in uGUI. Reconciled 12 inventory entries (IDs 28–39) in [AssetLog](AssetLog.md). Ten deterministic graphics and two font families use three physical TTFs (Cinzel Regular, Source Sans 3 Regular and Semibold). Reused LastTick artwork with zero additional image generations.
+  - All 40 existing Edit Mode tests passed with 13 expected negative-test warnings. No new Phase 4 automated tests were committed. Targeted runtime probes covered UI behaviour. A separate virtual-keyboard Editor run traversed all four rooms through normal gameplay, including frozen-blade death, recovery, completion and replay. All 16 room/aspect HUD combinations were verified after correction.
+  - Windows build `build_199bd3bb8212` succeeded in 46.8 seconds with zero build errors or warnings. Total build size was 123,224,236 bytes. Both packaged SIL OFL 1.1 notices matched the acquired copies byte for byte. The executable `Builds/Phase4Final/BetweenTicks.exe` had SHA-256 `FBD073CA59C4918EDBC6704F5393CF59021173AF11714C00DB4212C50117492B`.
+  - The independent reviewer reproduced 40/40 passes twice, verified all three original TTF byte sequences inside the Windows build and measured a maximum angular discrepancy of about 0.00003052° with zero colour mismatches over 200 HUD ticks. Generated UI counts stayed stable across repeated cycles and restarts. Zero owned generated UI resources remained after Editor teardown. Final verdict **PASS, 8/8 criteria**.
+  - Documentation closure reconciled final acceptance and corrected nine corrupted punctuation characters in AssetLog. All 176 production hashes stayed unchanged across closure and all 31 Phase 4 production files matched the retained Step 6 manifest. No separate independent-review hash manifest was retained.
+  - **Limitations.** Existing D3D12 diagnostics included the unresolved 65,536-byte shutdown warning. Absolute standalone GPU cleanup remains unverified. A temporary input probe raised a cleanup exception outside production code. Transient HTTP 400 compilation requests succeeded on retry. Whitespace findings covered 36 tracked Unity serialization lines, 30 untracked metadata lines and two preserved licence lines. Redundant initialization styling is optional future maintenance. Audio implementation and attribution remain deferred to Phase 5.
+- **Accepted:** The owner approved typography, the left-aligned cinematic Main Menu and the environmental clock on December 27, then approved the consolidated plan and specification on December 28. All owner verification gates passed, including 10/10 Windows standalone checks.
+- **Changed (and why):** Moved the translucent backing into the cached clock face to preserve contrast without adding a texture.
+- **Rejected (and why):** The rectangular backing left visible dark corners outside the dial.
+- **How I verified it:** I personally acquired the three fonts, reviewed their licence notices and configured their Unity import settings. I visually approved all ten procedural UI assets, typography, Main Menu, Credits, pause menu, completion screen and environmental clock HUD.
+
+I identified the unwanted rectangular backing around the clock and verified the corrected circular presentation.
+
+I tested physical keyboard and mouse interaction, menu navigation, gameplay input suppression, environmental clock behaviour, pause and resume, restart and completion.
+
+I completed the full Phase 4 Windows standalone playthrough across all four rooms and confirmed all ten standalone verification checks passed, with no noticeable rendering, gameplay or performance regressions. I also reviewed the independent PASS report covering all eight acceptance criteria.
+- **Time spent:** The owner reported 26 minutes of active human work. Measured AI execution was 57m 29s (3,449 seconds) against the 60-minute allocation. Combined recorded effort was 1h 23m 29s. Neither figure measures wall-clock elapsed time. The cutoff excludes this DevLog prompt and subsequent Git operations.
+  - Planning, baseline and fonts — 9m 53s.
+  - Shared procedural UI and typography — 3m 26s.
+  - Main Menu and Credits — 8m 01s.
+  - Pause and completion — 6m 53s.
+  - Environmental HUD — 5m 11s.
+  - Targeted HUD correction — 3m 47s.
+  - Runtime and standalone verification — 12m 18s.
+  - Genuine independent review (GPT-6.3 Medium, Plan mode) — 7m 06s.
+  - Documentation closure — 54s.

@@ -836,6 +836,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: PauseMenu
       objectReference: {fileID: 0}
+    - target: {fileID: 5968812894935185658, guid: 26b6ff586e3b0c7468efabc931a805e5, type: 3}
+      propertyPath: completion
+      value: 
+      objectReference: {fileID: 1409124000}
+    - target: {fileID: 5968812894935185658, guid: 26b6ff586e3b0c7468efabc931a805e5, type: 3}
+      propertyPath: environment
+      value: 
+      objectReference: {fileID: 2086334131}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

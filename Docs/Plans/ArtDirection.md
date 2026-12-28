@@ -186,3 +186,64 @@ On the initial Crossing load and each of three reloads, the reviewer measured 25
 The reviewer classified the standalone graphics diagnostics as non-blocking. Ownership of the 65,536-byte D3D12 resource remains unresolved.
 
 The reviewer found that the 72 expected Unity-generated whitespace findings do not block integration. The 12 scene findings are joined by 12 in folder metadata and 48 in texture metadata when untracked files are included.
+
+## Task 4 — UI, HUD and Credits
+
+- **Specification** — [Feature 24, Phase 4](../Specs/ArtDirection.md#phase-4--ui-hud-and-credits)
+- **Milestone** — HA04 · Generative Assets · Phase 4
+- **Approval** — Approved on 2026-12-28 by the owner for both documents, eight criteria, inventory, font sources, distribution safeguards, scope and 60 active minutes. Typography, left-aligned Main Menu and environmental clock decisions retain approval on 2026-12-27.
+- **Outcome** — One playable task, branch and PR. Preserve all earlier approvals, verification history and Phase 3 assets. Each step leaves the existing playable route available.
+- **Dependencies** — PR #18 merged at 9adee6497dc735b72190ff3856c191d12b39b5e0 including 7405999, Session 72 independent PASS and owner verification, Unity 6000.3.28f1, Pipeline 1.0.1 and existing uGUI/Input System. Owner acquisition, Inspector checks and validation gate Step 2.
+
+### Expected scope
+
+- Append Docs/Specs/ArtDirection.md and Docs/Plans/ArtDirection.md. Leave ArtStyle v2 unchanged in Step 1. During production reconcile inventory mappings in Docs/ArtStyle.md without changing style version, update Docs/AssetLog.md as assets arrive and close with Docs/DevLog.md after verification.
+- Under Assets/Scripts/UI/ expect ClockworkUISprites.cs for generation and ownership, ClockworkUIStyle.cs for shared presentation, CreditsController.cs for modal interaction and EnvironmentalClockHUD.cs for time display. Reuse MainMenuController.cs, PauseMenuController.cs and FinalEndingController.cs with minimal integration edits only if necessary.
+- Assets/Scenes/MainMenu.unity, Assets/Scripts/UI/PauseMenu.prefab and Assets/Scenes/TheLastTick.unity own presentation. Only necessary scene-local HUD references may touch TheAwakening.unity, TheCrossing.unity and TheTrap.unity under Assets/Scenes/. Use verified Unity commands and Editor saves, never serialized text edits. Show Game view captures after setup.
+- Include the three TTFs and two notices below with Unity-generated metadata for new assets and folders. Reuse Assets/Art/Backgrounds/LastTick.png unchanged. The ten procedural definitions require no exported PNGs.
+- Target applicable deterministic tests under Assets/Tests/EditMode/ using the existing assembly structure. Use reproducible runtime probes where assembly changes would be disproportionate. Remove temporary fixtures before review and exclude them from builds. No changes outside the specification boundaries.
+
+### Pinned font inputs and owner import checklist
+
+| Source | Exact destination |
+|---|---|
+| [Cinzel Regular](https://raw.githubusercontent.com/NDISCOVER/Cinzel/dd598495b0fb2ad84270d5cc75d642d2f1e8eabf/fonts/ttf/Cinzel-Regular.ttf) | Assets/Art/UI/Fonts/Cinzel-Regular.ttf |
+| [Source Sans 3 Regular](https://raw.githubusercontent.com/adobe-fonts/source-sans/3.052R/TTF/SourceSans3-Regular.ttf) | Assets/Art/UI/Fonts/SourceSans3-Regular.ttf |
+| [Source Sans 3 Semibold](https://raw.githubusercontent.com/adobe-fonts/source-sans/3.052R/TTF/SourceSans3-Semibold.ttf) | Assets/Art/UI/Fonts/SourceSans3-Semibold.ttf |
+| [Cinzel OFL.txt](https://raw.githubusercontent.com/NDISCOVER/Cinzel/dd598495b0fb2ad84270d5cc75d642d2f1e8eabf/OFL.txt) | Assets/StreamingAssets/Licenses/Cinzel-OFL.txt |
+| [Adobe LICENSE.md](https://raw.githubusercontent.com/adobe-fonts/source-sans/3.052R/LICENSE.md) | Assets/StreamingAssets/Licenses/SourceSans3-OFL.txt |
+
+1. Owner reviews both SIL OFL 1.1 texts before acquisition. Copy unmodified static faces and complete notices verbatim to the listed paths. Preserve Cinzel Project Authors (2020), Natanael Gama (2012) and reserved name Cinzel Decorative, plus Adobe (2010–2022), trademark and reserved name Source. Keep both full notices in the repository and accessible in the Windows distribution in addition to in-game attribution.
+2. Owner selects the TTFs in Unity's Inspector, uses Dynamic character rendering with Include Font Data enabled for existing uGUI Text, applies settings and checks each face. No generated TMP assets or synthetic weights.
+3. Codex independently checks source identity, hashes, physical faces, settings and complete notices before integration. Record inventory ID, actual source or generator, revision, tool and plan, date, changes, licence, credit and status for every procedural output, each physical font and LastTick reuse. Preserve v1 artwork prompt history. Verify packaged notices and embedded fonts in Step 6.
+
+### Numbered implementation sequence
+
+Use the verified PowerShell editing workflow for C#, recompile and inspect the Console after every meaningful change. Record observed results separately from the expected checks below.
+
+1. **Planning, baseline and font preparation · 7 min · AC1, AC5, AC8.** From a clean checkout fetch, fast-forward main only, verify Phase 3 ancestry and create ha04/phase-4-ui-hud-credits at synchronized main. Stop on unexpected divergence or unrelated changes. Append both approved sections. Check Unity connectivity, compilation, Console and scoped diff. Stop at the manual acquisition gate until all five files and imports pass the checklist above. Expect an unchanged playable baseline and verified fonts before Step 2.
+2. **Shared procedural UI and typography · 9 min · after 1 · AC1, AC2, AC8.** Build the ten definitions and shared typography in the UI scripts. Inspect sizes, Bilinear filtering, nine-slice borders, physical weights and glyphs. Confirm shared references, bounded caching and teardown. Log each output. Expect reusable styling with gameplay intact.
+3. **Main Menu and Credits · 9 min · after 2 · AC2, AC3, AC5, AC6.** Integrate LastTick, gradient, title, column, focus accent and modal Credits in MainMenu. Compare disclosure and attribution. Cycle Credits and Back with pointer and keyboard, verify initial and restored focus, rapid activation protection, Start Game and Quit. Expect one load and no underlying interaction.
+4. **Pause and completion · 7 min · after 2–3 · AC2, AC3, AC6, AC7.** Style the shared prefab and Last Tick panel. Pause in each room and check Escape, Resume, Restart Room and Main Menu. Complete, pause over the ending, return focus and replay with R. Expect valid completion detection, held machinery and no queued input leakage.
+5. **Environmental HUD · 6 min · after 2 and 4 · AC2, AC4, AC6, AC7.** Bind the active UI root to local time, pause and completion state. Record angle, colour, multiplier and state during wall input, movement, jumping, grace, acceleration, interrupted acceleration, passive carry, pause, completion and reload. Compare angular change with elapsed simulation time scaled by published speed. Expect zero held advance, smooth resumption and no raycast interception.
+6. **Runtime, regression and Windows verification · 10 min · after 1–5 · AC1–AC8.** Execute the matrix below. Deliver actual logs, captures, measurements, Windows results and a scoped implementation snapshot.
+7. **Genuine independent review · 9 min · after 6 · AC1–AC8.** Use $review-task in a fresh independent session against the exact baseline and snapshot. Independently inspect ancestry, diff, provenance, licences and owner evidence. Test compilation, regressions, navigation, HUD accuracy, aspect coverage, gameplay, resources and standalone evidence. Record each criterion and overall verdict. Same-session technical assessment is supporting evidence only.
+8. **Targeted corrections and closure · 3 min · after 7 · affected criteria.** Return findings to $implement-task. Recompile, repeat affected checks and obtain independent re-review of the corrected snapshot. Complete owner visual and Windows checks and reconcile provenance. Require all eight criteria and unconditional independent PASS. Renew explicit approval of both documents if approved requirements change.
+
+### Step 6 verification matrix
+
+| Criteria | Repeatable action and expected evidence |
+|---|---|
+| AC1, AC5 | Reconcile IDs 28–39, source hashes, three faces, two verbatim notices, LastTick reuse and in-game credit wording. Inspect accessible packaged licences and font rendering on Windows. |
+| AC2, AC3, AC6 | Capture MainMenu, Credits, HUD, pause and completion at 1024 × 768, 1280 × 800, 1280 × 720, 1920 × 1080 and 1680 × 720. Cover all 16 room/aspect HUD combinations. Compare representative Editor and Windows captures. Check legibility, focus, engine visibility, margins and all controls without clipping. |
+| AC3, AC4, AC7 | Run Editor and Windows through Credits, Back, Start Game, Awakening movement, jumping, freeze, carry, pause, resume and restart, Crossing transfers, Trap frozen hazard death and automatic restart, Last Tick blade, blocked door and clearance, completion, pause over ending, R replay, menu return, another run and Quit. Verify unchanged behaviour, held angles and fresh initialization. |
+| AC7, AC8 | Compile, inspect Console and run resumption, moving door, completion and restart suites. Expect 40 existing passes plus applicable new tests. Record actual counts, skips, failures and expected warnings. Build and launch only the five existing production scenes in order. Check clean exit, diff, untracked files and build-generated settings against baseline. |
+| AC8 | Measure settled Phase 4 sprites, textures and memory initially and across at least three reload/navigation cycles. Repeat Credits and pause cycles. Expect stable counts, no duplicate HUD or subscriptions and zero surviving owned generated resources after Editor teardown. Investigate new or increased diagnostics. Session 72's unattributed 65,536-byte D3D12 shutdown warning remains a limitation. Editor evidence cannot establish absolute standalone GPU cleanup. |
+
+### Time and owner workflow
+
+The 60 active minutes have cumulative targets of 7, 16, 25, 32, 38, 48, 57 and 60 minutes. Preserve the earlier measured AI planning execution of 2m 35s excluding subsequent prompts. Track later execution separately from actual evidence. Cut optional fades, decorative complexity, nonessential variations and unnecessary refactoring first. Prefer simple static panels where appropriate.
+
+**Owner clarifications approved on 2026-12-28.** Report timebox overruns, preserve mandatory verification and mark incomplete checks as incomplete. The owner personally commits and manually merges. Codex may push the owner-approved commit to the task branch and create the PR only when separately authorized for those actions.
+
+After independent PASS and owner verification, use $devlog to record significant AI contributions, decisions, corrections, measured time and limitations. The owner supplies “How I verified it” for imports, scenes and play. Present the complete diff and DevLog for explicit approval before the owner's commit. Prepare one PR using .github/pull_request_template.md from the actual diff, eight criteria, evidence, independent verdict, limitations and AI disclosure. Only the owner reviews and manually merges. No direct push to main, automatic merge or inferred authorization. Phase 5 remains separate.

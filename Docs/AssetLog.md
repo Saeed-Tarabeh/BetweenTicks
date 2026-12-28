@@ -144,10 +144,85 @@ The [static composition check](ArtStyle.md#background-production-copies) used th
 | Trap.png | `900f61e3da16ef0b8e2c69b0e49822d1fb56874b94995bf23d306d3bd6e4151e` |
 | LastTick.png | `8ee2e4a94c4679384345008101533f15ab0c4e8a8b88e72e441bc46e64c7a062` |
 
+## Phase 4 font acquisition and import
+
+Owner acquisition and Inspector setup on 2026-12-28. The owner reviewed both licences and confirmed all three visual previews. Each static TrueType file matched the pinned upstream bytes exactly. No modifications. All five files are covered by the corresponding SIL OFL 1.1 notices below.
+
+| ID | Local file and pinned source | Face or notice | Local SHA-256 |
+|---|---|---|---|
+| 38 | [Assets/Art/UI/Fonts/Cinzel-Regular.ttf](https://raw.githubusercontent.com/NDISCOVER/Cinzel/dd598495b0fb2ad84270d5cc75d642d2f1e8eabf/fonts/ttf/Cinzel-Regular.ttf) | Cinzel Regular 400 | `af0031129f27dc752e8629a80b793d27abea94027faa27cc660c3fc33f607a1f` |
+| 39 | [Assets/Art/UI/Fonts/SourceSans3-Regular.ttf](https://raw.githubusercontent.com/adobe-fonts/source-sans/3.052R/TTF/SourceSans3-Regular.ttf) | Source Sans 3 Regular 400 | `4644c81b86ec9caaa76b634889968ed3c4f4f52f054855933acc7c2b21e53b0f` |
+| 39 | [Assets/Art/UI/Fonts/SourceSans3-Semibold.ttf](https://raw.githubusercontent.com/adobe-fonts/source-sans/3.052R/TTF/SourceSans3-Semibold.ttf) | Source Sans 3 Semibold 600 | `a3f4f8dcf343a8f24dc61951de93f3ba1558b15cd250ba24af8a40e957081b7d` |
+| 38 | [Assets/StreamingAssets/Licenses/Cinzel-OFL.txt](https://raw.githubusercontent.com/NDISCOVER/Cinzel/dd598495b0fb2ad84270d5cc75d642d2f1e8eabf/OFL.txt) | Cinzel complete notice | `ac8e955a04198795427519b5edf23fda3712129fd4a0ba847ea9e4b0ff8a7088` |
+| 39 | [Assets/StreamingAssets/Licenses/SourceSans3-OFL.txt](https://raw.githubusercontent.com/adobe-fonts/source-sans/3.052R/LICENSE.md) | Adobe complete notice | `1c2411c417f2100cb577e2dd09fa6aa8d36d34b08820dbe0de5151bb1e29f41f` |
+
+Independent checks on 2026-12-28 used Python fontTools for family, subfamily, OS/2 weight, TrueType outlines and absence of variable axes. Unity 6000.3.28f1 resolved three distinct GUIDs to the expected Font assets. All reported Dynamic, Include Font Data enabled and OSDefault. Both physical character maps and Unity HasCharacter covered U+0020 through U+007E for each face. Recompile exited 0 with zero Console errors and warnings.
+
+Both UTF-8 notices match every upstream line including declarations. Local copies use CRLF without a final newline. Upstream Cinzel uses LF with a final newline (SHA-256 `a46624198eeb4c2e442c38b0ff3bd8f52caeefd76675c36f410e2fb69014a239`). Adobe uses CRLF with a final newline (SHA-256 `89ad2c4f66dd29127527493e729c31e731f111cf10faf5774c3db9275ed0c22c`). Only newline formatting differs. Verify both files under the Windows player's StreamingAssets/Licenses/ and embedded font rendering in Step 6.
+
+## Phase 4 shared procedural graphics
+
+Generated in Unity 6000.3.28f1 using project C# with OpenAI Codex assistance, ArtStyle v2. Each row is a project-owned runtime definition with the project AI credit below. No external artwork, prompts or exported sprite files. ClockworkUIStyle owns one cache per UI root. Dispose the style on teardown to release its generated sprites and textures. Imported fonts remain borrowed.
+
+| ID | Output | Generator | Format | Appearance | Owner | Date |
+|---|---|---|---|---|---|---|
+| 28 | MenuPanel | [ClockworkUISprites.Panel](../Assets/Scripts/UI/ClockworkUISprites.cs) | 256 x 256, 16 px nine-slice borders | Ink gradient | UI root | 2026-12-28 |
+| 29 | PausePanel | [ClockworkUISprites.Panel](../Assets/Scripts/UI/ClockworkUISprites.cs) | 256 x 256, 16 px nine-slice borders | Ivory rim and rust corners | UI root | 2026-12-28 |
+| 30 | EndingPanel | [ClockworkUISprites.Panel](../Assets/Scripts/UI/ClockworkUISprites.cs) | 256 x 256, 16 px nine-slice borders | Amber corner trim | UI root | 2026-12-28 |
+| 31 | CreditsPanel | [ClockworkUISprites.Panel](../Assets/Scripts/UI/ClockworkUISprites.cs) | 256 x 256, 16 px nine-slice borders | Inset rust rules | UI root | 2026-12-28 |
+| 32 | Button | [ClockworkUISprites.Panel](../Assets/Scripts/UI/ClockworkUISprites.cs) | 256 x 256, 16 px nine-slice borders | Translucent steel | UI root | 2026-12-28 |
+| 33 | Selection | [ClockworkUISprites.Panel](../Assets/Scripts/UI/ClockworkUISprites.cs) | 256 x 256, 16 px nine-slice borders | Amber spindle | UI root | 2026-12-28 |
+| 34 | ClockFace | [ClockworkUISprites.Icon](../Assets/Scripts/UI/ClockworkUISprites.cs) | 128 x 128 | Ivory ring and four marks | UI root | 2026-12-28 |
+| 35 | ClockHand | [ClockworkUISprites.Icon](../Assets/Scripts/UI/ClockworkUISprites.cs) | 128 x 128 | Amber hand and pivot | UI root | 2026-12-28 |
+| 36 | FlowIcon | [ClockworkUISprites.Icon](../Assets/Scripts/UI/ClockworkUISprites.cs) | 128 x 128 | Amber chevron | UI root | 2026-12-28 |
+| 37 | FreezeIcon | [ClockworkUISprites.Icon](../Assets/Scripts/UI/ClockworkUISprites.cs) | 128 x 128 | Frozen blue hold bars | UI root | 2026-12-28 |
+
+Editor preview checked Bilinear filtering, alpha, palette, dimensions, borders and reference reuse for each definition. After disposal zero of ten sprites and ten textures survived. All three imported fonts remained loaded. Production integration and standalone verification remain pending.
+
+## MainMenu and Credits reuse · 2026-12-28
+
+The owner accepted the ten Step 2 graphics and shared typography on 2026-12-28. MainMenu reuses the accepted [LastTick production sprite](../Assets/Art/Backgrounds/LastTick.png) directly, with uniform viewport coverage and a separate gradient. Its Phase 3 import, v1 generation record, derivative history and artwork terms above remain unchanged. No new image generation or texture edits.
+
+[CreditsController](../Assets/Scripts/UI/CreditsController.cs) owns the menu's shared style for the scene lifetime. It reuses IDs 28, 31–33 and 38–39 under ArtStyle v2. The same four generated sprites and textures serve the main column and Credits across repeated openings. The panel includes the disclosure, font attribution and notice locations below. Windows packaging verification remains pending Step 6.
+
+## Pause and completion reuse · 2026-12-28
+
+The owner accepted Step 3 on 2026-12-28 after all seven visual and physical interaction checks passed, including keyboard and mouse navigation, Credits and Back, Start Game and Quit.
+
+The shared [pause prefab](../Assets/Scripts/UI/PauseMenu.prefab) uses IDs 29, 32, 33 and 39 across all four rooms. [PauseMenuController](../Assets/Scripts/UI/PauseMenuController.cs) owns a scene-local style cache until teardown. [FinalEndingController](../Assets/Scripts/UI/FinalEndingController.cs) borrows that cache in The Last Tick for IDs 30, 32, 33 and 39. Both reuse ArtStyle v2 and the previously recorded Source Sans 3 faces. No new artwork, font files or generated definitions.
+
+## Environmental clock reuse · 2026-12-28
+
+The owner accepted Step 4 on 2026-12-28 after all eight owner checks passed, including physical Escape and input suppression, pause navigation, completion, replay and restored focus.
+
+[EnvironmentalClockHUD](../Assets/Scripts/UI/EnvironmentalClockHUD.cs) reuses IDs 34–37 in all four rooms under ArtStyle v2. The shared pause prefab hosts an independent, non-interactive HUD Canvas. The room UI cache owns the four sprite and texture pairs until teardown. ID 35 retains its shape and now stores alpha coverage for continuous frozen blue to amber tinting without additional sprite variants. The hand advances at 120 degrees per simulation second at full speed, scaled by the room's published multiplier. No exported assets or new generation prompts.
+
+## Step 5 acceptance and Phase 4 reconciliation · 2026-12-28
+
+The owner accepted Step 5 and the circular correction on 2026-12-28 after all eight verification checks passed. The sprite-less Dial Image previously filled a square. ID 34 now includes the translucent ink backing inside its ivory rim. The rectangular Image was removed through Unity. The correction reuses the same texture and does not change time logic.
+
+IDs 28–33 map to six sliced graphics and 34–37 to four clock graphics in ClockworkUISprites.cs. ID 38 maps to one Cinzel file and ID 39 to two Source Sans 3 files. The reused LastTick background and both notices retain their existing provenance. The Phase4Final Windows build contains both complete notices under BetweenTicks_Data/StreamingAssets/Licenses/ with byte-for-byte matches to the local files and hashes recorded above. Windows smoke verification showed the title, control and credits faces, the procedural menu and the circular clock. Full owner standalone verification and independent review remain separate.
+
+## Phase 4 final acceptance · 2026-12-28
+
+The owner confirmed all 10 Windows standalone checks passed on 2026-12-28. The independent reviewer returned **PASS** on all eight acceptance criteria (AC1–AC8), with no mandatory implementation corrections. The reviewer independently reproduced 40/40 passing Edit Mode tests and verified the runtime HUD measurements, generated resource lifecycle and embedded fonts.
+
+The Windows player reproduced the nonblocking Phase 3 D3D12 information queue, ComputeBuffer disposal and 65,536-byte shutdown diagnostics. Resource ownership for the shutdown warning remains unresolved. Editor teardown does not establish complete standalone GPU cleanup. Audio and its attribution remain deferred to Phase 5.
+
+Step 8 corrected four heading separators and five inventory range separators in this log only. The correction left asset definitions, licence text and production files unchanged.
+
 ## Credits the game must show
 
-Proposed wording for the UI phase, pending in-game implementation.
+Implemented in MainMenu Credits for Phase 4.
 
 > Automaton and environment artwork generated using OpenAI ChatGPT Images. AI-assisted asset processing and development using OpenAI Codex. Human-directed, reviewed and approved.
 
-Music and font selection, licence checks and any required credit wording remain pending.
+Cinzel and Source Sans 3 are licensed under the SIL Open Font License 1.1. See StreamingAssets/Licenses/Cinzel-OFL.txt and StreamingAssets/Licenses/SourceSans3-OFL.txt.
+
+> Copyright 2020 The Cinzel Project Authors (https://github.com/NDISCOVER/Cinzel)
+
+> Copyright © 2012 Natanael Gama (www.ndiscovered.com), with Reserved Font Name “Cinzel Decorative”
+
+> Copyright 2010-2022 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. All Rights Reserved. Source is a trademark of Adobe in the United States and/or other countries.
+
+Music selection and credit verification remain pending.
