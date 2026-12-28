@@ -125,8 +125,8 @@ Planned files only. Sizes in pixels unless otherwise stated. Pack filenames are 
 | 35 | Clock Hand | ClockHand.png | 128² | Assets/Art/UI/ | Code | C# |
 | 36 | Flow Icon | FlowIcon.png | 128² | Assets/Art/UI/ | Code | C# |
 | 37 | Freeze Icon | FreezeIcon.png | 128² | Assets/Art/UI/ | Code | C# |
-| 38 | TitleSerif | TitleSerif.ttf | Scalable | Assets/Art/UI/Fonts/ | Pack | Owner-selected font (pending) |
-| 39 | InterfaceSans | InterfaceSans.ttf | Scalable | Assets/Art/UI/Fonts/ | Pack | Owner-selected font (pending) |
+| 38 | TitleSerif | Cinzel-Regular.ttf | Scalable | Assets/Art/UI/Fonts/ | Pack | Cinzel Regular (400), title |
+| 39 | InterfaceSans | SourceSans3-Regular.ttf and SourceSans3-Semibold.ttf | Scalable | Assets/Art/UI/Fonts/ | Pack | Source Sans 3 Regular (400), interface and credits, Semibold (600), buttons and completion heading |
 | 40 | Gameplay piano loop | TimeEngine.ogg | 90–180 s target | Assets/Audio/Music/ | Pack | Owner-selected CC0 pack (pending) |
 | 41 | Footstep | Footstep.wav | 0.1–0.5 s | Assets/Audio/SFX/ | Code | C# |
 | 42 | Jump | Jump.wav | 0.1–0.5 s | Assets/Audio/SFX/ | Code | C# |

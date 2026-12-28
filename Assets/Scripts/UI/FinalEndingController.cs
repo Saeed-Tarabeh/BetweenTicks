@@ -1,4 +1,4 @@
-using UnityEngine;
+﻿using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
@@ -11,6 +11,21 @@ public sealed class FinalEndingController : MonoBehaviour
     [SerializeField] private EventSystem eventSystem;
     [SerializeField] private CanvasGroup panel;
     [SerializeField] private Button mainMenuButton;
+
+    [SerializeField] private Text heading;
+    [SerializeField] private Image selection;
+
+    private void Awake()
+    {
+        ClockworkUIStyle style = pauseMenu.Style;
+        style.Apply(panel.GetComponent<Image>(), ClockworkGraphic.EndingPanel);
+        style.Apply(mainMenuButton.image, ClockworkGraphic.Button);
+        style.Apply(selection, ClockworkGraphic.Selection);
+        foreach (Text text in panel.GetComponentsInChildren<Text>(true))
+            style.Apply(text, ClockworkUIStyle.TextRole.Body, text.fontSize);
+        style.Apply(heading, ClockworkUIStyle.TextRole.CompletionHeading, 48);
+        style.Apply(mainMenuButton.GetComponentInChildren<Text>(true), ClockworkUIStyle.TextRole.Button, 25);
+    }
 
     private void OnEnable()
     {
@@ -34,6 +49,7 @@ public sealed class FinalEndingController : MonoBehaviour
     private void RefreshControls()
     {
         bool available = completion.IsCompleted && !pauseMenu.IsPaused;
+        panel.alpha = pauseMenu.IsPaused ? 0f : 1f;
         panel.interactable = available;
         panel.blocksRaycasts = available;
 

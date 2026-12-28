@@ -8,10 +8,12 @@ public sealed class MainMenuController : MonoBehaviour
     [SerializeField] private string destinationScenePath;
 
     private bool loading;
+    [SerializeField] private CreditsController credits;
+    internal bool IsLoading => loading;
 
     public void StartGame()
     {
-        if (loading)
+        if (loading || credits.BlocksMenu)
             return;
 
         int buildIndex = string.IsNullOrEmpty(destinationScenePath)
@@ -38,7 +40,7 @@ public sealed class MainMenuController : MonoBehaviour
 
     public void Quit()
     {
-        if (loading)
+        if (loading || credits.BlocksMenu)
             return;
 
 #if UNITY_EDITOR

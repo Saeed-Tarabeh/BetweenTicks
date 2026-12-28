@@ -242,3 +242,86 @@ On the initial Crossing load and each of three reloads, the reviewer measured 25
 The reviewer classified the standalone graphics diagnostics as non-blocking. Ownership of the 65,536-byte D3D12 resource remains unresolved.
 
 The reviewer found that the 72 expected Unity-generated whitespace findings do not block integration. The 12 scene findings are joined by 12 in folder metadata and 48 in texture metadata when untracked files are included.
+
+## Phase 4 — UI, HUD and Credits
+
+- **Milestone** — HA04 · Generative Assets · Feature 24, Task 4
+- **Approval** — Approved on 2026-12-28 by the owner together with the [Task 4 plan](../Plans/ArtDirection.md#task-4--ui-hud-and-credits), all eight criteria, inventory, sources, distribution safeguards, file scope and 60-minute timebox.
+- **Creative approval** — Typography, Main Menu composition and environmental clock approved on 2026-12-27. The inherited ArtStyle v2 direction and accepted Phase 3 presentation remain in force.
+
+### Goal and visual language
+
+Replace placeholder UI with a cinematic interface that keeps the Time Engine visible, makes actions and environmental motion easy to read and credits the actual contributors. Preserve existing uGUI, Screen Space Overlay, Scale With Screen Size at 1280 × 720, width/height match 0.5, one EventSystem per scene and the project's InputSystemUIInputModule actions for pointing, clicking, navigating and submitting.
+
+Use ArtStyle v2 ink #151719 for gradients, steel #303536 for panels, aged metal #665043 and rust #A67549 sparingly, ivory #E6DFCA for readable text and highlights, amber #E8B86D for selection and flowing time, and blue #80B8C9 exclusively for environmental freeze. Use transparency and state interpolation. Keep ornament restrained so controls and machinery remain distinct.
+
+### Decision 1 — Typography
+
+Cinzel Regular gives the two-line uppercase title a monumental silhouette. Source Sans 3 Regular keeps interface copy and credits readable at gameplay resolutions. Source Sans 3 Semibold gives buttons and the completion heading hierarchy without elaborate ornament. Use the three unmodified static TTF faces directly with uGUI Text, without synthetic weights, conversion, subsetting or a new text package.
+
+### Decision 2 — Main Menu and Credits
+
+Replace the HA03 centered presentation in MainMenu with a left-aligned BETWEEN over TICKS and a vertical Start Game, Credits, Quit column. Use the accepted Assets/Art/Backgrounds/LastTick.png directly to connect the opening to the journey's destination. Cover the viewport uniformly and adjust framing to keep the illuminated engine clear. A restrained dark gradient supports the left column. A small amber clockwork accent identifies selection.
+
+Start Game has initial focus. Preserve Up/Down, submit, pointer activation and MainMenuController's validated asynchronous Single load of The Awakening, duplicate activation guard and recovery on failure. Block Credits during loading. Quit stops Editor play or exits the Windows player. Escape retains its existing menu behaviour.
+
+Open Credits within the same Canvas. Block underlying input, select Back and restore Credits focus on return. Match the shared typography and panels. Fit the current content without scrolling where possible and keep it extensible for later audio credits. Use verified authorship only. Copy this approved AssetLog disclosure verbatim.
+
+> Automaton and environment artwork generated using OpenAI ChatGPT Images. AI-assisted asset processing and development using OpenAI Codex. Human-directed, reviewed and approved.
+
+Name Cinzel and Source Sans 3, credit their verified authors, identify SIL Open Font License 1.1 and direct players to the accompanying full notices. Mirror wording in AssetLog. Do not credit future assets before acquisition.
+
+### Inherited overlays
+
+Keep room artwork visible behind dark translucent overlays for spatial context. Restyle the shared PauseMenu.prefab in all four rooms. Preserve Paused, Resume, Restart Room and Main Menu in order. PauseMenuController retains Escape toggling, Resume focus on every open, selection clearing, queued jump suppression, fresh jump and R requirements, transition guards and restoration of the captured time scale. Preserve sorting order 100 above completion.
+
+In The Last Tick retain Game Complete, You escaped the city., Main Menu and Press R to replay. RoomCompletion must find the initially hidden panel's enabled Image with positive alpha and dimensions under an active root overlay Canvas. Keep its existing one-shot completion, held player and machines. FinalEndingController retains Main Menu focus, CanvasGroup blocking during pause and focus restoration on resume. R replays the room. RoomRestart owns dispatch, failure recovery and restart precedence. Preserve all intermediate exits.
+
+### Decision 3 — Environmental clock
+
+The clock reports machinery activity without implying a limited resource. Anchor a 44–48 px square approximately 24 px from the upper-left edges at 1280 × 720. Use a thin ivory face, four fixed hour marks, slender hand, central pivot and compact flow/freeze details within one assembly. Disable raycast targeting on all decorative graphics. Own the HUD on the active room UI root outside the inactive pause overlay.
+
+| Authoritative condition | Visible result |
+|---|---|
+| Frozen or GracePeriod | Stationary blue at the retained angle, including wall input, jumping and falling |
+| Accelerating | Interpolate blue to amber and scale angular speed by the current SpeedMultiplier. An interruption holds the current angle immediately. |
+| FullSpeed | Continuous amber rotation at the presentation component's tunable full-speed rate |
+| Pause | Hold appearance and angle. Resume without catching up elapsed pause time. |
+| Completion | Hide, including during pause over completion |
+| Room load or restart | Initialize fresh from the local controller, with no stale angle, state or references |
+
+Read EnvironmentalTimeController.State and SpeedMultiplier. Accumulate only visual angle from simulation elapsed time times the full-speed rate and published multiplier, wrapping continuously. Resume from the held angle. Passive carry remains grounded idle. Do not duplicate grace or smoothstep calculations, add a gameplay timer, countdown, progress arc, depletion, cooldown or time-control input.
+
+### Inventory and safeguards
+
+| ID | Logical output | Production specification |
+|---|---|---|
+| 28 | MenuPanel | 256² nine-slice |
+| 29 | PausePanel | 256² nine-slice |
+| 30 | EndingPanel | 256² nine-slice |
+| 31 | CreditsPanel | 256² nine-slice |
+| 32 | Button | 256² nine-slice |
+| 33 | Selection | 256² nine-slice |
+| 34 | ClockFace | 128² |
+| 35 | ClockHand | 128² |
+| 36 | FlowIcon | 128² |
+| 37 | FreezeIcon | 128² |
+| 38 | TitleSerif | Cinzel-Regular.ttf |
+| 39 | InterfaceSans | SourceSans3-Regular.ttf and SourceSans3-Semibold.ttf |
+
+The ten PNG inventory names identify deterministic runtime C# graphics. Cache Bilinear textures and sprites within their owner lifetime, reuse them across controls and release them and subscriptions on teardown. Never regenerate per frame or per opening. Leave imported fonts, artwork and Phase 3 resources under their existing ownership. Record the mapping, three physical fonts, two notices and LastTick reuse per the plan.
+
+### Acceptance criteria
+
+1. **AC1 · Inventory and provenance.** Reconcile all 12 IDs, ten functional graphics, three verified static TTFs, two complete upstream notices and documented LastTick reuse. Zero undocumented assets or new image generations.
+2. **AC2 · Visual quality.** Owner accepts Game view and Windows captures of menu, credits, pause, completion and HUD with approved hierarchy, palette and typography. No placeholders, missing glyphs, stretched artwork or obscured engine.
+3. **AC3 · Navigation and interaction.** Activate every applicable control by keyboard and pointer. Verify initial and restored focus, Quit in both environments, one EventSystem per scene, no click-through, duplicate loads or leaked gameplay input.
+4. **AC4 · HUD accuracy.** Measure size and margins at reference resolution. Compare all four states to published values, including proportional restoration, zero angular movement during holds, retained angle, pause, completion and fresh reload. Verify zero input interception.
+5. **AC5 · Credits and licensing.** Compare disclosure verbatim with AssetLog and attribution with acquired fonts. Confirm both full notices are accessible in the Windows distribution and repeated Credits/Back cycles restore focus.
+6. **AC6 · Aspect ratios.** Check all five presentations at 4:3, 16:10, 16:9 and 21:9, including all 16 room/aspect HUD combinations. No clipping, stretching, unintended overlap, exposed borders or obscured essential cues.
+7. **AC7 · Gameplay preservation.** Complete the route in Editor and Windows with movement, jumps, environmental hold and resumption, passive carry, transfers, frozen hazards, door safety, death, restart, pause, progression, completion, replay and menu return intact. No unauthorized camera or gameplay changes.
+8. **AC8 · Technical verification.** Successful Unity compilation and Windows build, no new unexpected Console diagnostics, all 40 existing Edit Mode cases and applicable new tests passing, stable resources across repeated cycles, teardown evidence, scoped diff, owner checks and genuine independent PASS.
+
+### Boundaries
+
+Observe the existing fixed-step order of death, completion, player control and grounding, environmental time, platform and blade motion, then passenger transportation. Preserve independent player physics, active frozen hazard collision and retained machinery progress. No changes to accepted cameras, environment art, geometry, puzzles, gameplay, input bindings, build list, packages or renderer. No new gameplay systems, persistent UI manager, artwork generation, audio, general framework or edits to ArtSource or ArtProduction.

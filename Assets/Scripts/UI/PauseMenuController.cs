@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -13,6 +13,46 @@ public sealed class PauseMenuController : MonoBehaviour
     [SerializeField] private Button resumeButton;
     [SerializeField] private PlayerController player;
     [SerializeField] private RoomRestart roomRestart;
+
+    [SerializeField] private Image pausePanel;
+    [SerializeField] private Image selection;
+    [SerializeField] private Font cinzel;
+    [SerializeField] private Font regular;
+    [SerializeField] private Font semibold;
+
+    // The persistent room UI root owns one cache even while the overlay is hidden.
+    private ClockworkUIStyle style;
+    internal ClockworkUIStyle Style => style ??= new ClockworkUIStyle(cinzel, regular, semibold);
+
+    private void Awake()
+    {
+        Style.Apply(pausePanel, ClockworkGraphic.PausePanel);
+        Style.Apply(selection, ClockworkGraphic.Selection);
+        foreach (Text text in pausePanel.GetComponentsInChildren<Text>(true))
+            Style.Apply(text, ClockworkUIStyle.TextRole.Body, text.fontSize);
+        foreach (Button button in pausePanel.GetComponentsInChildren<Button>(true))
+        {
+            Style.Apply(button.image, ClockworkGraphic.Button);
+            Style.Apply(button.GetComponentInChildren<Text>(true), ClockworkUIStyle.TextRole.Button, 25);
+        }
+    }
+
+    private void LateUpdate()
+    {
+        if (!paused)
+            return;
+
+        GameObject current = eventSystem.currentSelectedGameObject;
+        if (!current || !current.transform.IsChildOf(pausePanel.transform))
+        {
+            current = resumeButton.gameObject;
+            eventSystem.SetSelectedGameObject(current);
+        }
+        if (selection.transform.parent != current.transform)
+            selection.rectTransform.SetParent(current.transform, false);
+    }
+
+    private void OnDestroy() => style?.Dispose();
 
     private InputAction pauseInput;
     private bool paused;
