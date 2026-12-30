@@ -333,3 +333,55 @@ Retain **60 active minutes** with cumulative targets of 7, 15, 25, 37, 45, 52, 5
 **At approval, no additional contingency was authorized.** The Step 8 update above records subsequent authorizations. Potential extra time is 5 minutes for conversion and procedural corrections, 8 for cross-scene playback, 5 for mixing and owner adjustments, 7 for runtime and Windows verification and 5 for review and corrections, totaling 30 minutes. Obtain separate approval before using additional time.
 
 The original risk list covered pending lecturer confirmation and the specification’s replacement procedure, converter permission and validation, cached Git status, immediate reload truncation, duplicate ownership, clipping, loop seams, subjective quality, prior D3D12 diagnostics and schedule pressure. Preserve technical and academic status separately.
+
+## Task 6 — Final Asset Reconciliation and Submission Verification
+
+- **Specification** — [Combined Phase 6 and Phase 7](../Specs/ArtDirection.md#phase-6-and-phase-7--final-asset-reconciliation-and-submission-verification)
+- **Milestone** — HA04 · Generative Assets
+- **Approval** — Approved on 2026-12-30 for both documents, including owner acceptance of the Phase 6 reconciliation. Approved on 2026-12-30 for the AC7 and P3 amendment to both documents. The owner chose independent preparation for the explanation required before submission.
+- **Branch** — `ha04/final-verification` for one PR.
+- **Dependencies** — Tasks 1–5 merged and accepted, Phase 6 audit complete.
+- **Outcome** — Verify the finished game and prepare submission while preserving the accepted playable production tree. Combining the audit closeout and final checks avoids a redundant audit and review cycle.
+- **Expected change scope** — Append Task 6 to both ArtDirection documents and later Session 75 to [DevLog](../DevLog.md). No production changes or gameplay fixtures. Use only temporary ignored comparison material.
+
+### Execution and evidence
+
+Estimates are planning references. Each step depends on the preceding one unless stated otherwise.
+
+1. **A — Establish the approved baseline (3–5 min).** After explicit owner approval, check status and remote main, fast-forward local main only, compare the specification commit and tree, and inspect intervening changes. Stop on invalidated evidence or unresolved decisions. Create the branch from verified main and record both approved additions and date. Finish AC1 with clean initial status, matching IDs, branch ancestry, merged PRs and scoped diff.
+2. **B — Prepare consolidated owner verification (3–5 min).** After A, confirm the connected Editor project, import and compile state, Console baseline and starting scene. Prepare the five-image comparison, Inspector paths, Credits reference and single checklist below. Owner receives the checklist. Finish when AC3–AC7 can be checked without generation or production changes.
+3. **C — Complete owner verification (20–30 min).** After B, the owner verifies gameplay and Credits in one integrated run and completes the artwork and Inspector checks. Verify access to the provenance sources below. Record observations separately from historical results. Finish when AC3–AC7 pass. Stop and report mandatory failures with reproduction evidence.
+4. **D — Reconcile final homework compliance (4–6 min).** After C, map the assignment and templates to the accepted audit, AssetLog and new owner results. Confirm unchanged production scope and classify remaining limitations and publication actions. Record the owner’s confirmed observations and deferred topics from the specification amendment. Keep P3 explanation readiness unverified until the owner confirms it. No educational assessment is required for technical closure. Finish AC2 and prepare AC8 handoff with checklist, actual diff, historical regression and build references.
+5. **E — Genuine independent review (5–10 min).** After D, owner initiates or authorizes a separate conversation using `$review-task`. Supply the approved baseline, documents, diff, checklist and owner evidence including observations held only in chat. Assess AC1–AC8 and available AC9 evidence, reusing applicable verification. Review technical Credits and source access under AC7 and verify that the separate pre-submission obligation remains explicit under P3. Owner reviews the verdict. Resolve only confirmed mandatory deficiencies through approved correction and independent re-review. FAIL or BLOCKED prevents progression. Finish AC8 on independent PASS.
+6. **F — Documentation and normal publication workflow (7–12 min).** After E passes, obtain owner-authored or explicitly confirmed personal verification. Use `$devlog` for Session 75 covering the audit, combined task rationale, planning, implementation, verification, review, corrections and limitations. Measured AI execution before Step A was 3m05s (audit 2m46s plus planning 19s). The owner reported a cumulative 6m50s before the AC7 amendment, including the earlier 3m05s. Add only subsequent measured work. Check the append and final diff with the owner for AC9. Obtain separate specific commit approval. Record commit and publication evidence, prepare one PR from `.github/pull_request_template.md` and leave review and manual merge to the owner. Finish P1 on confirmed merge.
+7. **G — Verify final repository and submission readiness (2–4 min).** After owner merge, verify the remote merge ID, published documents, production scope, clean local status, pushed work and visibility. Report P2 and provide [the repository link](https://github.com/Saeed-Tarabeh/BetweenTicks). Report personal explanation readiness separately from P2. Before submission, obtain owner confirmation of the ability to explain the style guide, asset plan and origins of every asset. The owner adds the lecturer if private and submits before Lesson 12. Track actual submission separately and leave P3 pending until both confirmations are recorded.
+
+### Owner verification checks for Step C
+
+Record PASS with observations, FAIL with location, expected and actual results, or UNVERIFIED with reason. Keep the Console history available throughout play.
+
+| Criterion | Setup and owner action | Expected evidence |
+|---|---|---|
+| AC3–AC4 | Start in MainMenu after compilation and imports finish. Record Console baseline. Open Credits, return and start normally. | Finished screens, functional navigation and no errors. |
+| AC3–AC4 | Play Awakening, Crossing, Trap and Last Tick in order. Observe jumping, moving platforms, idle carry, freeze, resumption, blades, door, death/retry, pause/resume and final controls. | Normal uninterrupted progression including ordinary retries. Working HUD, artwork, music and event feedback. No unintended placeholders. Record final Console counts and any warnings. |
+| AC5 | Compare Automaton alongside Awakening, Crossing, Trap and LastTick originals and relate them to production copies. | Coherent silhouettes, palette, perspective, lighting and mood. Readable production artwork. |
+| AC6 | Inspect the five files below without changing settings. | Record actual values for each. All five match. |
+| AC7 | During the menu visit compare Credits with AssetLog and use Back. Check [ArtStyle and inventory](../ArtStyle.md), [AssetLog and licences](../AssetLog.md), [environment](../../Assets/Scripts/Art/ClockworkSprites.cs), [UI](../../Assets/Scripts/UI/ClockworkUISprites.cs) and [audio](../../ArtProduction/Audio/ClockworkAudio.cs) sources. | Required credits readable and complete, Back works and provenance sources are accessible. Record deferred understanding topics under P3. |
+
+| Unity asset path | Expected Inspector settings |
+|---|---|
+| `Assets/Art/Sprites/Amber.png` | Sprite, Single, 256 PPU, Bilinear, no compression, Max Size 256 |
+| `Assets/Art/Backgrounds/Awakening.png` | Sprite, Single, 256 PPU, Bilinear, no compression, Max Size 2048, source 1672 × 941 retained |
+| `Assets/Art/UI/Fonts/Cinzel-Regular.ttf` | Dynamic, Include Font Data enabled, Rendering Mode OS Default |
+| `Assets/Audio/SFX/Jump.wav` | Force To Mono enabled, Decompress On Load, PCM |
+| `Assets/Audio/Music/TimeEngine.ogg` | Stereo retained, Force To Mono disabled, Streaming, Vorbis |
+
+Reuse the accepted historical results while applicable. Do not repeat the audit, add tests without a concrete deficiency or rebuild Windows unless evidence is invalidated or a mandatory correction requires it.
+
+### Task 6 progress · 2026-12-30
+
+- **A–B complete.** Main fast-forwarded to `3373750`. The branch started clean at that commit. MainMenu, the original artwork comparison and the Inspector checklist were ready for the owner.
+- **C–D complete.** Owner verification and reconciliation passed AC1–AC7 under the approved amendment. Historical regression and build evidence remains applicable to unchanged production files.
+- **E complete.** Owner reported initial BLOCKED solely for missing clean-start evidence in the handoff (F01). The Step A report resolved F01 without changing the reviewed snapshot. Targeted independent re-review passed 8/8 with zero mandatory findings.
+- **F in progress.** [Session 75](../DevLog.md#2026-12-30--session-75--ha04-final-asset-reconciliation-and-verification) records 9m10s cumulative AI execution through re-review. AC9 is eligible for closure after owner diff review. P1 awaits specific commit approval, commit, publication, one PR and manual owner merge.
+- **G pending.** P2 requires post-merge verification of remote main, scope, clean status and accessibility. P3 requires owner explanation readiness before submission and separate confirmation of actual submission.
