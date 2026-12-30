@@ -460,3 +460,59 @@ Instrumented checks cover formats, durations, hashes, imports, playback state, t
 ### Out of scope
 
 No new gameplay systems, puzzles, collision or physics changes, timing changes, visual redesign, additional tracks, menu music, extra inventory, settings UI, AudioMixer, adaptive soundtrack, advanced middleware, third-party packages, software installation, unrelated refactoring or configuration changes. Preserve existing artwork, fonts, build list and renderer. Keep SampleScene and MechanicsTest excluded.
+
+## Phase 6 and Phase 7 — Final Asset Reconciliation and Submission Verification
+
+**Feature 24, Task 6 — Approved on 2026-12-30.** The owner approved both documents and accepted the Phase 6 reconciliation. One task, branch and PR combine administrative closure and final verification.
+
+**AC7 and P3 amendment — Approved on 2026-12-30.** The owner approved both amended documents to continue technical closure and prepare independently for the required explanation. The owner confirmed visual direction, palette and anchor. Generation strategy and budget, procedural variations, audio synthesis, licensing and provenance locations remain unconfirmed. No educational assessment was performed.
+
+### Goal and baseline
+
+Complete the HA04 final checklist through owner verification and independent review. Preserve Tasks 1–5 (merged PRs [#16](https://github.com/Saeed-Tarabeh/BetweenTicks/pull/16) through [#20](https://github.com/Saeed-Tarabeh/BetweenTicks/pull/20)). The audited remote main is `3373750ae34a7c2772bfc6b804d03fda85d34b78`, tree `e9b9789eaed49afd260c63c90f09b72690555984`. The historical 41/41 regression pass and owner-accepted Windows build `build_5b9a0721a90c` apply while the relevant production files remain unchanged.
+
+### Required outcome and evidence
+
+Use one normal Editor playthrough and the [Task 6 checks](../Plans/ArtDirection.md#task-6--final-asset-reconciliation-and-submission-verification). Preserve the approved controls, presentation, scene wiring, tuning, room progression, death, restart and ending. Preserve fixed-step order, immediate freeze on effective input or airborne motion, grounded idle grace and ramp, passive carry, independent player physics and hazard collision, shared machinery multiplier and retained motion progress.
+
+Distinguish direct inspection, dated historical verification, owner observations, independent review and unverified limitations. Preserve the owner-reported Plus exception and training opt-out, and the lecturer's conditional CC BY 4.0 exception documented under ID 40 in [AssetLog](../AssetLog.md). Do not infer actual historical account allowance, private approvals or internal generator prompt and reference handling. Retain the previously documented graphics and cleanup diagnostics, landing-tail interruptions, limited audio automation, probe and capture limitations and Unity whitespace findings.
+
+### Task 6 acceptance criteria
+
+1. **AC1 — Integrated repository baseline.** Record clean starting status, remote and synchronized local main IDs, branch, merge base, tree and merged dependencies. Inspect intervening changes and establish applicability of reused evidence.
+2. **AC2 — Asset reconciliation and provenance.** Reference the accepted audit and existing AssetLog. All 60 logical entries, 30 imports, five generated originals and three third-party assets are accounted for. These include 22 environment assets, ten UI graphics and twenty procedural sounds. Palette changes, motion/effects and procedural textures exceed the two-category minimum. Record zero undocumented imports, missing mandatory notices or mandatory production corrections, preserving qualifications and exceptions.
+3. **AC3 — Complete owner Editor playthrough.** Obtain personal confirmation of MainMenu → The Awakening → The Crossing → The Trap → The Last Tick → final completion and usable ending controls. Use normal movement, jumping, time control, traversal, hazards and progression without debug placement or direct room loading. Ordinary deaths and retries are allowed. No unintended regression.
+4. **AC4 — Production presentation and Console.** Record observations of MainMenu, Credits, pause, HUD, all rooms and ending, including machinery, artwork, gameplay music and event feedback. Require zero unintended visible placeholders and zero Console errors throughout the route. Record counts and classify warnings.
+5. **AC5 — Generated artwork consistency.** Owner compares the original Automaton and four room images side by side against [ArtStyle](../ArtStyle.md) for palette, silhouette, perspective, light, mood and cohesion. Confirm the production copies retain that identity.
+6. **AC6 — Representative Inspector verification.** Owner records five personal Inspector observations against the plan table. All five must match. Reuse the complete metadata audit for other imports.
+7. **AC7 — Credits and provenance accessibility.** Confirm readable Credits and Back navigation, ChatGPT Images and Codex disclosure, both font acknowledgements, Lonely Echoes title, author, source, licence and conversion, and original SFX and jingle disclosure. Confirm the approved [style guide and asset plan](../ArtStyle.md), procedural production sources and [licence records](../AssetLog.md) remain accessible. Record the owner’s actual understanding confirmations and any deferred subjects accurately. Track personal explanation readiness separately under P3.
+8. **AC8 — Final homework compliance and independent review.** Map HA04 and template obligations to evidence and outcomes, separating limitations and pending publication. Check the actual diff for unintended changes. Require PASS in a separate conversation with no mandatory technical or homework findings unresolved.
+9. **AC9 — Session documentation and technical closure.** Session 75 records the audit, combination decision and rationale, significant AI work, owner-authored or explicitly confirmed personal verification, independent review and corrections, measured effort and limitations. Review AC1–AC8 and available AC9 evidence independently before appending. Check the completed entry and obtain owner diff review before commit.
+
+Technical acceptance requires AC1–AC9. Publication and submission remain separate.
+
+### Subsequent publication and submission conditions
+
+- **P1 — Git publication.** Obtain specific owner approval for changes and commit, publish the dedicated branch through the permitted workflow and prepare one PR using the repository template. Only the owner reviews and manually merges.
+- **P2 — Final repository verification.** Verify merged remote main, expected documentation, preserved production files except approved corrections, clean status, all required work pushed and repository accessibility.
+- **P3 — Owner readiness and actual submission.** Before submission, the owner confirms the ability to explain the style guide, asset plan and where every asset came from, as required by HA04. Keep this requirement unverified until personally confirmed. A separate detailed educational walkthrough may occur later. The owner submits [the repository link](https://github.com/Saeed-Tarabeh/BetweenTicks) before Lesson 12 and confirms submission separately. If private, add the lecturer as collaborator. The assignment deducts five points per late week.
+
+### Edge cases and exclusions
+
+Stop on a mandatory gameplay, asset or Console defect. Preserve reproduction evidence and report it for approved correction. Record import mismatches for owner handling. Leave missing checks unverified. Reassess changed baselines and repeat only invalidated checks. Resolve mandatory review failures and obtain independent re-review. Check documentation-only fixes against affected references.
+
+Exclude generation, acquisition, optional polish, refactoring, tuning, duplicate provenance, full audit repetition, routine builds, extra tests without concrete need, backup video production, automatic merging and assumed submission.
+
+### Task 6 technical verification · 2026-12-30
+
+The owner reported the independent result for the reviewed snapshot on `3373750`. Initial review was **BLOCKED** solely by F01 because the handoff omitted initial working-tree evidence. The contemporaneous Step A report recorded “Clean”. Targeted independent re-review passed **AC1–AC8 (8/8)** on the unchanged snapshot. No mandatory findings or production corrections remain.
+
+| Criteria | Acceptance evidence |
+|---|---|
+| AC1–AC2 | Verified branch ancestry and clean start. Owner accepted the 60/60 inventory and 30/30 import reconciliation. |
+| AC3–AC4 | Owner completed the normal Editor route including final controls, with no unintended placeholders, zero Console errors and zero warnings. |
+| AC5–AC6 | Owner confirmed consistency across all five original artworks and all five representative Inspector checks. |
+| AC7–AC8 | Owner verified Credits and Back. Provenance sources were accessible. The independent reviewer passed the amended technical checklist. |
+| AC9 | Session 75 appended with the approved personal statement. Eligible for closure after owner review of the final documentation diff. |
+
+P1–P3 remain pending. Personal explanation readiness is unverified. The independent verdict predates these Step F documentation additions.
