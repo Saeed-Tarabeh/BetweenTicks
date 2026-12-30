@@ -211,9 +211,153 @@ The Windows player reproduced the nonblocking Phase 3 D3D12 information queue, C
 
 Step 8 corrected four heading separators and five inventory range separators in this log only. The correction left asset definitions, licence text and production files unchanged.
 
+## Phase 5 — Gameplay music · Step 2
+
+**Status reconciled 2026-12-30.** Earlier pending statements in Steps 2–5 describe their original checkpoints. The owner confirmed on December 29 that the lecturer permitted this track subject to documentation.
+
+> כן ניתן להשתמש במוזיקה כל עוד אתה מתעד את זה בassetlog
+>
+> Yes, you can use the music as long as you document it in the AssetLog.
+
+ID 40 below satisfies that condition. The source, licence, 76.8-second exception, conversion, imports and hashes were verified. On December 29 the owner accepted all 21 assets, imported them manually and passed all ten Editor and all ten Windows checks on build `build_0d2476dd90fa`. The mix was accepted unchanged. The owner subsequently accepted the corrected Windows build after all six targeted checks. See [Step 8](#phase-5--step-8-correction--2026-12-30) for the independent re-review.
+
+| ID | File and method | Original and source | Licence and credit | Changes and verification | Date |
+|---|---|---|---|---|---|
+| 40 | [TimeEngine.ogg](../ArtProduction/Audio/TimeEngine.ogg) · Pack · owner download, no generation prompt | [Lonely Echoes](https://opengameart.org/content/lonely-echoes) by Tsorthan Grove · 100 BPM per listing · [preserved FLAC](../ArtSource/Audio/lonely_echoes_loop.flac) | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · attribution below | Offline FLAC to OGG/Vorbis · owner accepted the loop and manually imported [TimeEngine.ogg](../Assets/Audio/Music/TimeEngine.ogg) on 2026-12-29 | 2026-12-29 |
+
+**Preservation.** The owner authorized copying the verified Downloads original to the missing ArtSource/Audio path without overwriting. Both copies match byte for byte. The 7,659,147-byte stereo 24-bit FLAC decodes to 3,686,400 frames at 48,000 Hz (76.8 s). Decoded PCM MD5 matches STREAMINFO (`05f9b82f87b3f2abe9c2d9d5854c1345`). The owner approved the shorter loop instead of the 90–180 s target and provisional integration under CC BY 4.0 instead of CC0. Lecturer confirmation was pending at preservation. The permission recorded above supersedes that status.
+
+**Offline recipe.** Run `python -B ArtProduction/Audio/convert.py` from the repository root. The [Codex-assisted converter](../ArtProduction/Audio/convert.py) uses Python 3.13.0 ctypes and the existing UE 5.8 Win64 libsndfile 1.2.2 DLL. Local notices `Engine/Binaries/ThirdParty/libsndfile/libsndfile_v1.22.tps` and `Engine/Source/ThirdParty/Licenses/libsndfile_v1.22.LICENSE.txt` identify the library and LGPL 2.1 or 3 terms. See [Epic’s third-party terms](https://www.unrealengine.com/eula/unreal) and [libsndfile licensing](https://libsndfile.github.io/libsndfile/#licensing). Dynamic local use only. No library redistribution or Unity dependency.
+
+Encode Vorbis VBR quality 0.70 in 4,096-frame blocks, preserving stereo, 48 kHz and all frames without trimming, normalization, fades or resampling. The first whole-buffer write failed with a native stack overflow. The bounded write succeeded from the verified Downloads file. A second encode using the preserved FLAC reproduced every decoded float sample. Container serial numbers may vary. The owner accepted the 1,239,933-byte derivative. The Unity project copy matches its SHA-256.
+
+| Item | SHA-256 |
+|---|---|
+| ArtSource/Audio/lonely_echoes_loop.flac | `DE4308060DB1832E3F8D08D0CA73E95D6B772F20E9FC9C2362A0E8A89259D747` |
+| ArtProduction/Audio/TimeEngine.ogg and Assets/Audio/Music/TimeEngine.ogg | `04431AC08D2A5C1A700CC554D54C44463BFD5BD9E4173332B01190EACF548A94` |
+| Local libsndfile-1.dll | `3B84C05DAD55EF53DF93D871AF64E12BF26E5A9EF6C38E77359B17AD885BA833` |
+
+**Technical validation.** Full decode through EOF returned exactly 3,686,400 stereo frames for both files with finite samples and zero samples at or above full scale. Left/right source-to-derivative correlations were 0.999455 / 0.999602. Measurements use normalized PCM and sample peaks. The seam is the absolute difference between the last and first sample of each channel.
+
+| Signal | Peak dBFS L / R | RMS dBFS L / R | Seam L / R |
+|---|---|---|---|
+| FLAC | −8.112 / −5.022 | −24.265 / −22.039 | 0.002838 / 0.001450 |
+| OGG | −7.966 / −4.966 | −24.248 / −22.013 | 0.003967 / 0.000705 |
+
+**Owner listening acceptance · 2026-12-29.** The owner accepted the converted soundtrack’s listening quality, atmosphere and loop continuity despite the small nonzero sample difference at the seam.
+
+**Unity import verification · 2026-12-29.** After the owner’s manual import, Unity 6000.3.28f1 reported Force To Mono disabled, Streaming, Vorbis, Preserve Sample Rate and Unity compression quality 1.00 (100%). No platform overrides were present. The imported TimeEngine AudioClip uses Streaming and retains two channels, 48,000 Hz and 3,686,400 frames per channel (76.8 s). The original FLAC remains unchanged outside Assets. Steps 4–6 subsequently verified playback, packaging and Credits.
+
+## Phase 5 — Procedural audio · Step 3
+
+**Shared provenance for IDs 41–60 · 2026-12-29.** Original BetweenTicks Code assets, directed by the owner. OpenAI Codex authored the offline C# generator, synthesis settings and original jingle phrases under owner direction. See [project AI credit](#credits-the-game-must-show). No external samples, music excerpts, third-party sound packs or audio generation services. No third-party sound licence or attribution applies to these outputs. The owner accepted all 20 individual assets across all seven audition categories on 2026-12-29 and manually imported them into Unity. ID 40 was provisional during Step 3.
+
+**Recipe.** Each row links its production WAV and the matching switch case in [ClockworkAudio.cs](../ArtProduction/Audio/ClockworkAudio.cs). Exact oscillators, event offsets, partials, amplitudes, modulation, filter cutoffs and envelopes are in that case and its shared helpers. Seed is 74000 + ID for xorshift32. Production uses mono 48,000 Hz signed 16-bit little-endian PCM. The peak target is a linear fraction of full scale, independent of the later runtime gain.
+
+- Tap layers a pitch-settling metal strike, modes at 2.63× and 4.17×, and filtered friction. Air uses the difference between two low-pass filters with a cubic decay. Ring uses exponential attack and decay with optional pitch motion.
+- Tine combines felt hammer noise with partials at 1×, 1.004×, 2.006× and 3.02×. The two original phrases use different timing and chord endings. One-shots have a 1.5 ms raised-cosine entry and a release of 24% of duration capped at 120 ms.
+- Bed uses integer cycle counts, periodic pitch and gain modulation, and noise filtered after warming up on the same period. The tick loop uses eight alternating double contacts spaced 500 ms apart. Rotate loops to a low-difference sample boundary within the first 10 ms without removing frames or fading out the bed.
+
+**Reproduction.** From the repository root in a fresh Windows PowerShell process, use the installed .NET Framework C# compiler through Add-Type. No installed package or Unity runtime code is required. The generator refuses a nonempty directory. For comparison use the new temporary folder below. Original production used `ArtProduction/Audio/SFX` as the empty destination.
+
+```powershell
+Add-Type -Path .\ArtProduction\Audio\ClockworkAudio.cs
+$out = Join-Path $env:TEMP ([guid]::NewGuid().ToString())
+[ClockworkAudio]::Generate($out)
+Get-FileHash -Algorithm SHA256 -Path (Join-Path $out '*.wav') | Format-List Path, Hash
+```
+
+| ID | Production WAV | Code source | Seed | Character and key parameters | Seconds | Target | Peak dBFS | RMS dBFS | SHA-256 | Unity import and owner acceptance |
+|---:|---|---|---:|---|---:|---:|---:|---:|---|---|
+| 41 | [Footstep.wav](../ArtProduction/Audio/SFX/Footstep.wav) | [C# 41](../ArtProduction/Audio/ClockworkAudio.cs#L152) | 74041 | 180 Hz heel and 690 Hz toe | 0.21 | 0.36 | -8.87 | -27.61 | `be0e464f056ab70799a6c9a5819d15e5a57ab755c6f0336e18d9ffdf61161931` | [Verified](../Assets/Audio/SFX/Footstep.wav) · accepted 2026-12-29 |
+| 42 | [Jump.wav](../ArtProduction/Audio/SFX/Jump.wav) | [C# 42](../ArtProduction/Audio/ClockworkAudio.cs#L159) | 74042 | 290 Hz spring release and brushed lift | 0.34 | 0.37 | -8.64 | -27.66 | `df65023fe0d479acc8a57d4a927beb6b9a39f4d5a8960a8d7ba50f5840a25879` | [Verified](../Assets/Audio/SFX/Jump.wav) · accepted 2026-12-29 |
+| 43 | [Landing.wav](../ArtProduction/Audio/SFX/Landing.wav) | [C# 43](../ArtProduction/Audio/ClockworkAudio.cs#L166) | 74043 | 116 Hz sprung weight and two plate contacts | 0.39 | 0.43 | -7.33 | -26.45 | `cce8180d451a64e17675f9ae5fb21180cb0cdc0c3699c795c884eefd70c53344` | [Verified](../Assets/Audio/SFX/Landing.wav) · accepted 2026-12-29 |
+| 44 | [ShuttleLoop.wav](../ArtProduction/Audio/SFX/ShuttleLoop.wav) | [C# 44](../ArtProduction/Audio/ClockworkAudio.cs#L174) | 74044 | 84 Hz rail motor, 12 roller passes | 3 | 0.24 | -12.40 | -24.96 | `8e642e2eb9afb24ca838964ee32fe54ac02eaf44f341e7f638c24df9820e7f40` | [Verified](../Assets/Audio/SFX/ShuttleLoop.wav) · accepted 2026-12-29 |
+| 45 | [BladeLoop.wav](../ArtProduction/Audio/SFX/BladeLoop.wav) | [C# 45](../ArtProduction/Audio/ClockworkAudio.cs#L180) | 74045 | 194 Hz spindle, 14 air swishes | 2 | 0.21 | -13.56 | -24.93 | `c9f120d0e93f6149d0922a32d4254d7714c53c811f8fee4352618cf06154e967` | [Verified](../Assets/Audio/SFX/BladeLoop.wav) · accepted 2026-12-29 |
+| 46 | [DoorLoop.wav](../ArtProduction/Audio/SFX/DoorLoop.wav) | [C# 46](../ArtProduction/Audio/ClockworkAudio.cs#L186) | 74046 | 56 Hz drive and 22 chain pulses | 4 | 0.27 | -11.37 | -24.09 | `477339a0e738842287fca8de9d38d309300abfa2d69f7aa1f39110e738ec57b7` | [Verified](../Assets/Audio/SFX/DoorLoop.wav) · accepted 2026-12-29 |
+| 47 | [TickingLoop.wav](../ArtProduction/Audio/SFX/TickingLoop.wav) | [C# 47](../ArtProduction/Audio/ClockworkAudio.cs#L192) | 74047 | Alternating 721/503 Hz escapement every 0.5 s | 4 | 0.26 | -11.70 | -35.58 | `b23cd26f5740dc83890c448e4d4b7c080b188b68aead475b6602d98c75646936` | [Verified](../Assets/Audio/SFX/TickingLoop.wav) · accepted 2026-12-29 |
+| 48 | [AmbienceLoop.wav](../ArtProduction/Audio/SFX/AmbienceLoop.wav) | [C# 48](../ArtProduction/Audio/ClockworkAudio.cs#L202) | 74048 | 52 Hz air duct and 103.75 Hz distant resonance | 4 | 0.22 | -13.15 | -26.51 | `2ff944da60c3742c686e5f5aa8422a032d927eaf239cb87afc9c4f040fcbc173` | [Verified](../Assets/Audio/SFX/AmbienceLoop.wav) · accepted 2026-12-29 |
+| 49 | [Freeze.wav](../ArtProduction/Audio/SFX/Freeze.wav) | [C# 49](../ArtProduction/Audio/ClockworkAudio.cs#L209) | 74049 | Soft 104 Hz pulse and suspended 622/625 Hz glass | 0.72 | 0.32 | -9.90 | -24.10 | `03d0d481e64d83c46b30c1c6c9d22db76681765699fafe14ddd200363ea16510` | [Verified](../Assets/Audio/SFX/Freeze.wav) · accepted 2026-12-29 |
+| 50 | [Resume.wav](../ArtProduction/Audio/SFX/Resume.wav) | [C# 50](../ArtProduction/Audio/ClockworkAudio.cs#L217) | 74050 | Two-stage 397/832 Hz clutch | 0.26 | 0.34 | -9.37 | -27.06 | `1cf3f38b603266c550a5b2149de8e1c7924f5495f38f300707f4ef4a7cb78f2e` | [Verified](../Assets/Audio/SFX/Resume.wav) · accepted 2026-12-29 |
+| 51 | [Death.wav](../ArtProduction/Audio/SFX/Death.wav) | [C# 51](../ArtProduction/Audio/ClockworkAudio.cs#L224) | 74051 | 92 Hz collapsing chassis and loose pins | 0.62 | 0.47 | -6.56 | -25.38 | `b030facba94e04bf1a9a7f504703f2327227b2b5c4ebe8b021855f900bad7554` | [Verified](../Assets/Audio/SFX/Death.wav) · accepted 2026-12-29 |
+| 52 | [Restart.wav](../ArtProduction/Audio/SFX/Restart.wav) | [C# 52](../ArtProduction/Audio/ClockworkAudio.cs#L233) | 74052 | 258 Hz reset pawl with muted E-flat tine | 0.42 | 0.29 | -10.75 | -27.16 | `36584ff8b739df36d019b6b3a2d161f3a590d4f67206b67909deba61e9925256` | [Verified](../Assets/Audio/SFX/Restart.wav) · accepted 2026-12-29 |
+| 53 | [RoomComplete.wav](../ArtProduction/Audio/SFX/RoomComplete.wav) | [C# 53](../ArtProduction/Audio/ClockworkAudio.cs#L239) | 74053 | Soft E-flat to B-flat checkpoint | 0.84 | 0.38 | -8.40 | -20.38 | `95a60fb0d5d4ced41efc7b96f720d1e7e17fe376e30cb96b98bc610fae4aa9ca` | [Verified](../Assets/Audio/SFX/RoomComplete.wav) · accepted 2026-12-29 |
+| 54 | [GameStart.wav](../ArtProduction/Audio/SFX/GameStart.wav) | [C# 54](../ArtProduction/Audio/ClockworkAudio.cs#L246) | 74054 | Winding latch and A-flat open fifth | 0.95 | 0.4 | -7.96 | -21.19 | `5f7b47795995c8b266cd62521e213109706d10fc334490c6367fd85fcd1283b2` | [Verified](../Assets/Audio/SFX/GameStart.wav) · accepted 2026-12-29 |
+| 55 | [Navigate.wav](../ArtProduction/Audio/SFX/Navigate.wav) | [C# 55](../ArtProduction/Audio/ClockworkAudio.cs#L254) | 74055 | Small 877 Hz detent | 0.085 | 0.21 | -13.56 | -28.01 | `b9a9f3c08345c9331ab1b41ba3e1943126c2cf5313fd72c03e37bace2fad81a0` | [Verified](../Assets/Audio/SFX/Navigate.wav) · accepted 2026-12-29 |
+| 56 | [Confirm.wav](../ArtProduction/Audio/SFX/Confirm.wav) | [C# 56](../ArtProduction/Audio/ClockworkAudio.cs#L259) | 74056 | Firm 488/976 Hz latch | 0.155 | 0.29 | -10.75 | -27.73 | `e7cefa0006ae0f05621cdb3bc9f6661a4f67fc3434beb7e3804e0e94a0873b57` | [Verified](../Assets/Audio/SFX/Confirm.wav) · accepted 2026-12-29 |
+| 57 | [Pause.wav](../ArtProduction/Audio/SFX/Pause.wav) | [C# 57](../ArtProduction/Audio/ClockworkAudio.cs#L265) | 74057 | Damped descending catch | 0.225 | 0.28 | -11.06 | -27.16 | `00272cc9c119c10edd59d41887fb8a5a3e2b3a444a17b0f3e2323fa651223e42` | [Verified](../Assets/Audio/SFX/Pause.wav) · accepted 2026-12-29 |
+| 58 | [Unpause.wav](../ArtProduction/Audio/SFX/Unpause.wav) | [C# 58](../ArtProduction/Audio/ClockworkAudio.cs#L272) | 74058 | Lifted catch with lighter return | 0.215 | 0.28 | -11.06 | -28.35 | `27464093f91442ea8b2aba1d400b700f1750481651ecdf0a3e5f68cecff7843c` | [Verified](../Assets/Audio/SFX/Unpause.wav) · accepted 2026-12-29 |
+| 59 | [Win.wav](../ArtProduction/Audio/SFX/Win.wav) | [C# 59](../ArtProduction/Audio/ClockworkAudio.cs#L279) | 74059 | Bittersweet C–E-flat–B-flat–G over A-flat, resolving to C | 3.45 | 0.4 | -7.96 | -23.61 | `7982b15e3bf77d4a23599d899183af51351f046c920e457947695e21b070f3b7` | [Verified](../Assets/Audio/SFX/Win.wav) · accepted 2026-12-29 |
+| 60 | [Lose.wav](../ArtProduction/Audio/SFX/Lose.wav) | [C# 60](../ArtProduction/Audio/ClockworkAudio.cs#L289) | 74060 | Falling E-flat–C–B-flat over a low F | 2.12 | 0.34 | -9.37 | -22.39 | `c2863128f148a5aa033837591ca1bbd911b3aa624e6c0f1a8ddfdad7fe8ff474` | [Verified](../Assets/Audio/SFX/Lose.wav) · accepted 2026-12-29 |
+
+**Technical verification · 2026-12-29.** Matched all filenames and duration ranges to ArtStyle. A second fresh PowerShell process reproduced all 20 SHA-256 values in a separate temporary directory. All 20 hashes are distinct. Independent WAV parsing verified channels, rate, bit depth, PCM format, frame count and byte length. All clips contain signal with no clipped samples. All 15 one-shots start and end at zero. The maximum amplitude within the first and last 12 samples of each is below 1.2% of its own peak.
+
+| Loop ID | Absolute last-to-first step in PCM counts | RMS adjacent step in PCM counts |
+|---:|---:|---:|
+| 44 | 0 | 677.54 |
+| 45 | 0 | 1784.81 |
+| 46 | 1 | 698.78 |
+| 47 | 0 | 184.00 |
+| 48 | 3 | 524.44 |
+
+**Unity import verification · 2026-12-29.** Every verified row above passed the same checks in Unity 6000.3.28f1 through Pipeline. All 20 imported WAVs match their production bytes and recorded SHA-256 hashes. IDs 41–60 have distinct files and GUIDs. Each AudioImporter has Force To Mono enabled, Decompress On Load, PCM and Preserve Sample Rate with no platform overrides. Each AudioClip is mono at 48,000 Hz with the exact production sample count and duration shown above.
+
+The owner’s listening acceptance covers the individual sounds and loops. Steps 5–6 subsequently covered combined playback, clipping checks and owner acceptance of the original mix.
+
+## Phase 5 — Step 4 audio bindings · 2026-12-29
+
+The five production scenes use the existing listener and two scene roots. Run Audio keeps the first [RunAudio](../Assets/Scripts/Audio/RunAudio.cs) across loads and discards duplicates before allocating voices. Scene Audio owns [MenuAudio](../Assets/Scripts/Audio/MenuAudio.cs) and, in rooms, [RoomAudio](../Assets/Scripts/Audio/RoomAudio.cs). All clips use serialized references to the existing imports. No new audio assets, external sources or licences.
+
+| Inventory | Playback binding |
+|---|---|
+| 40 | RunAudio streams the assigned music through room changes and ordinary retries. Pause retains position. Final completion fades over 0.5 s, replay starts fresh and MainMenu stops playback. |
+| 41–43 | One local movement voice observes grounded travel with effective input, a 1.45-unit footstep interval, successful PlayerController.Jumped notifications and genuine landing edges. |
+| 44–46 | One loop per moving body. The Awakening has one shuttle and one blade, The Crossing two shuttles, The Trap two blades and The Last Tick one shuttle, one blade and one door. Local motion gates each source. |
+| 47–50 | RoomAudio observes the clock after passenger transport at +300. Ticking and moving loops use multiplier gain and 0.65–1 pitch. Ambience retains 35% of its gain at zero. Freeze and Resume share one local transition voice. |
+| 51–54, 59–60 | RunAudio separates impact, transition and jingle voices. Died, RestartStarted, Completed and entry from MainMenu drive the cues. Death replaces prior loss playback. Intermediate completion survives unloading. Final completion gives Win priority. |
+| 55–58 | One local UI voice observes [AudioSelection](../Assets/Scripts/Audio/AudioSelection.cs), accepted menu actions (corrected in Step 8) and PauseChanged. Programmatic focus restoration is silent. Resume uses the dedicated Unpause cue. |
+
+Targeted Editor probes used virtual keyboard input, controlled Play Mode placements, menu actions and AudioSource state inspection. They do not establish final mix acceptance, full route regression, Windows results or independent review. The soundtrack was provisional during Step 4.
+
+## Phase 5 — Step 5 mix and Credits evidence · 2026-12-29
+
+All 21 imported clips matched the recorded production hashes. The five scenes retain the approved serialized gains wherever applicable. Observed AudioSource gains in The Last Tick matched music 0.40, player 0.65, moving machinery and ticking at full speed 0.30, full ambience 0.15, Freeze/Resume 0.55, gameplay events 0.75, UI 0.25 and jingles 0.65. Suspended ambience reached 0.0525. No mix values changed.
+
+**Preliminary Editor measurements.** Sampled both channels of Unity’s AudioListener at 48 kHz, listener volume 1, using 4,096-sample windows during two controlled Play Mode probes. The first virtual movement inputs did not produce player cues. A separate stress probe explicitly started Footstep and Freeze on the existing voices while mechanism loops continued, then queued a jump and exercised landing, time restoration and pause. Controlled pit placement and final exit contact exercised reload, loss replacement and Win. Observed up to nine simultaneous voices, including a brief Death tail alongside Lose, Restart and loops. Only one loss voice was active. Pause left its UI cue audible and the ending faded music for Win.
+
+| Window | Peak L / R in dBFS | Maximum observed voices |
+|---|---|---:|
+| Running mechanisms, ambience and music | −17.83 / −14.53 | 6 |
+| Forced Footstep and Freeze overlap | −13.33 / −13.30 | 7 |
+| Jump, landing and time ramp | −14.02 / −13.43 | 7 |
+| Repeated death and restart | −11.48 / −11.55 | 9 |
+| Final completion | −16.64 / −17.68 | 6 |
+
+No sampled value reached full scale. Peak magnitude was 0.266703. Polling can overlap or miss samples, and these sample peaks do not establish true peak, perceived loudness or Windows output.
+
+**Owner listening acceptance · 2026-12-29.** The owner completed all ten Step 5 gameplay listening checks in the Editor and accepted the mix without adjustments. All eight gains remain unchanged. The owner also passed all ten Windows checks on the original build that day.
+
+**Attribution.** [LonelyEchoes.txt](../Assets/StreamingAssets/Licenses/LonelyEchoes.txt) contains the ID 40 source, licence and conversion disclosure and IDs 41–60 procedural credit below. UTF-8 notice SHA-256 `23CE40CB88F273FAAEB0BD5ED81EFDF15CEEC5ADD84A1DAAA5278B69C9FD3258`. Live MainMenu Credits matched its nonblank lines. Both existing font notices and earlier artwork and development disclosures remain. Step 6 Windows x64 build `build_0d2476dd90fa` packaged byte-identical copies of LonelyEchoes.txt, Cinzel-OFL.txt and SourceSans3-OFL.txt. The lecturer subsequently permitted the documented CC BY 4.0 track.
+
+**Presentation.** Corrected a truncated disclosure in the first 4:3 check. All seven final labels showed their full character counts within the available height at 1024×768, 1280×720 and 1680×720. Game View captures showed the complete panel without overlap. Back received focus, restored Credits selection on return and gameplay music stayed silent. Local evidence is under `Logs/Phase5Credits/` (ignored by Git).
+
+## Phase 5 — Step 8 correction · 2026-12-30
+
+The 6m20s same-session verification missed F01. The genuine 4m42s independent review returned FAIL (8/10). AC7 failed, which left AC10 unsatisfied at that review. In the reproduction, Start Game began loading on frame 21235 and a rejected pointer activation retriggered Confirm on 21236. Menu audio now listens for accepted actions. Pause restart and menu return notify on queue acceptance. Keyboard replay retains Restart without a button confirmation.
+
+**Correction checks.** The rejected Start regression failed before the correction and passed afterward alongside all 40 existing Edit Mode tests. In the repeated Play Mode probe, Start confirmed on frame 1345 and the rejected activation on 1346 left the confirmation frame unchanged. Virtual keyboard and pointer checks exercised Credits, Back, Start, pause, resume, restart and return. Controlled final-room checks used exit placement to verify replay and rejected actions during transitions.
+
+**Corrected Windows x64 build.** The first attempt (`build_7aadd60697a0`) warned of uncompiled changes. After refresh and compilation verification, `build_5b9a0721a90c` succeeded in 4.219 s with zero errors and warnings. Unity reported 126,676,000 bytes. The complete local folder `Builds/Phase5FinalCorrected/` contains 198 files totaling 126,915,364 bytes including Burst debug information. All three licence notices match the project copies. The original 198-file manifest still matches the accepted December 29 build.
+
+The launcher SHA-256 remains `FBD073CA59C4918EDBC6704F5393CF59021173AF11714C00DB4212C50117492B`. The corrected Assembly-CSharp.dll SHA-256 is `BA7FDAAEAD3033C7DE620CF165BC7B027A574C369349D1A8023E48F13F30A0C1`. Local evidence in `Logs/Phase5F01/` includes `manifest.csv` with every file size and SHA-256, the build reports and playback traces. The Windows smoke check covered Credits, Back and double-clicking Start Game. The process meter read zero in MainMenu and peaked at 0.2138062 in The Awakening. This does not count individual cues. Windows automation did not establish pause behaviour. The owner physically completed all six corrected Windows checks and accepted this build, including pause, resume, replay, rapid activations and the unchanged mix.
+
+**Final independent re-review · 2026-12-30 · PASS, 10/10.** Controller acceptance notifications resolved F01. Independent regression passed 41/41 with zero failures and skips. All 13 focused runtime checks passed. All 198 files in the corrected manifest were verified. Cinzel-OFL.txt, SourceSans3-OFL.txt and LonelyEchoes.txt matched their source notices byte for byte. Task 5 is technically complete and accepted. No mandatory production corrections remain. Git publication and integration are pending.
+
+Earlier evidence remains limited. Moving footsteps replaced two Landing tails after about 18 ms. The Editor stress capture covered 5.995 seconds with no clipped samples, not the entire Windows pipeline. Temporary probe callback errors and unassigned-clip warnings were isolated in guarded repeats. Historical D3D12 information-queue, ComputeBuffer disposal and 65,536-byte shutdown diagnostics remain unresolved. The 26 generated scene whitespace findings were retained. Automated audio-specific regression coverage is limited to the new F01 test. Other audio behaviours rely on runtime probes and listening checks.
+
 ## Credits the game must show
 
-Implemented in MainMenu Credits for Phase 4.
+Implemented in MainMenu Credits across Phases 4 and 5.
 
 > Automaton and environment artwork generated using OpenAI ChatGPT Images. AI-assisted asset processing and development using OpenAI Codex. Human-directed, reviewed and approved.
 
@@ -225,4 +369,12 @@ Cinzel and Source Sans 3 are licensed under the SIL Open Font License 1.1. See S
 
 > Copyright 2010-2022 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. All Rights Reserved. Source is a trademark of Adobe in the United States and/or other countries.
 
-Music selection and credit verification remain pending.
+Phase 5 music and original procedural audio credits are also in StreamingAssets/Licenses/LonelyEchoes.txt.
+
+> Lonely Echoes by Tsorthan Grove - CC BY 4.0 - https://opengameart.org/content/lonely-echoes
+>
+> https://creativecommons.org/licenses/by/4.0/
+>
+> Original FLAC converted to OGG/Vorbis for gameplay.
+>
+> Original SFX and jingles by BetweenTicks, synthesized in C# with OpenAI Codex under human direction.

@@ -64,6 +64,7 @@ public sealed class CreditsController : MonoBehaviour
         panel.gameObject.SetActive(showCredits);
         focused = showCredits ? back.gameObject : credits.gameObject;
         events.SetSelectedGameObject(focused);
+        menu.NotifyActionAccepted();
     }
 
     private void LateUpdate()

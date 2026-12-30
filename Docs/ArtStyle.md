@@ -127,7 +127,7 @@ Planned files only. Sizes in pixels unless otherwise stated. Pack filenames are 
 | 37 | Freeze Icon | FreezeIcon.png | 128² | Assets/Art/UI/ | Code | C# |
 | 38 | TitleSerif | Cinzel-Regular.ttf | Scalable | Assets/Art/UI/Fonts/ | Pack | Cinzel Regular (400), title |
 | 39 | InterfaceSans | SourceSans3-Regular.ttf and SourceSans3-Semibold.ttf | Scalable | Assets/Art/UI/Fonts/ | Pack | Source Sans 3 Regular (400), interface and credits, Semibold (600), buttons and completion heading |
-| 40 | Gameplay piano loop | TimeEngine.ogg | 90–180 s target | Assets/Audio/Music/ | Pack | Owner-selected CC0 pack (pending) |
+| 40 | Gameplay piano loop | TimeEngine.ogg | 76.8 s accepted instead of 90–180 s | Assets/Audio/Music/ | Pack | [Lonely Echoes by Tsorthan Grove](AssetLog.md#phase-5--gameplay-music--step-2) · CC BY 4.0 approved exception to CC0 |
 | 41 | Footstep | Footstep.wav | 0.1–0.5 s | Assets/Audio/SFX/ | Code | C# |
 | 42 | Jump | Jump.wav | 0.1–0.5 s | Assets/Audio/SFX/ | Code | C# |
 | 43 | Landing | Landing.wav | 0.1–0.5 s | Assets/Audio/SFX/ | Code | C# |

@@ -1,0 +1,5 @@
+Lonely Echoes by Tsorthan Grove - CC BY 4.0 - https://opengameart.org/content/lonely-echoes
+https://creativecommons.org/licenses/by/4.0/
+Original FLAC converted to OGG/Vorbis for gameplay.
+
+Original SFX and jingles by BetweenTicks, synthesized in C# with OpenAI Codex under human direction.

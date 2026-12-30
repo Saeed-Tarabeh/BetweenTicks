@@ -1601,3 +1601,49 @@ I completed the full Phase 4 Windows standalone playthrough across all four room
   - Runtime and standalone verification — 12m 18s.
   - Genuine independent review (GPT-6.3 Medium, Plan mode) — 7m 06s.
   - Documentation closure — 54s.
+
+## 2026-12-29–2026-12-30 · Session 74 · HA04 Phase 5 Audio
+
+- **Goal:** Complete Feature 24 — Art Direction, Task 5 — Audio on `ha04/phase-5-audio` while preserving gameplay, environmental timing and the existing visual presentation.
+- **Model:** GPT-6.3 (owner-reported). Medium reasoning for planning, integration, testing, reviews and correction. Low reasoning for routine setup, import verification and administrative operations. Exact effort for individual prompts or production activities outside those groups [Unknown].
+- **Key prompts:**
+  - “Keep the music implementation independent of the specific track so that replacement requires minimal changes.”
+  - “Do not substitute teleportation or controlled placements for the natural traversal.”
+  - “Do not merely increase the existing same-frame suppression interval or add an arbitrary cooldown.”
+- **What the AI produced:**
+  - Documented the [approved specification](Specs/ArtDirection.md#phase-5--audio) and [eight-step plan](Plans/ArtDirection.md#task-5--audio). The six decisions covered reproducible production, persistent and scene-local ownership, music continuity, player and machinery synchronization, event priorities and UI, and mixing across eight categories.
+  - Preserved the original FLAC of Lonely Echoes by Tsorthan Grove and verified its hash. Converted the full 76.8 seconds to stereo 48 kHz OGG/Vorbis using Python and local libsndfile. Authored a deterministic offline C# generator for 20 original mono PCM effects, loops and jingles. Reproduced their hashes and checked all 21 Unity imports against [AssetLog](AssetLog.md#phase-5--gameplay-music--step-2).
+  - Integrated persistent music and transition cues, grounded movement, jumps and landings, individually gated machinery, ticking, ambience, freeze and resume, gameplay events and menu feedback. Added soundtrack attribution, conversion and AI disclosures to Credits and the packaged notice. Checked Credits at 4:3, 16:9 and ultrawide.
+  - Ran 40 baseline Edit Mode tests and traversed all four rooms with virtual keyboard input through completion and replay. Separate probes checked wall contact, passive carry, ten reloads, five menu cycles, repeated losses and pause. Verified startup, audio output and packaging for original Windows build `build_0d2476dd90fa`.
+  - The first review accidentally ran in the implementation session and counted only as technical verification. The genuine independent review returned **FAIL, 8/10**. F01 failed AC7 and left AC10 unsatisfied. Reproduced a second Confirm when Start Game was rejected during loading. Added `MenuAudioTests.StartWhileLoadingDoesNotConfirm`, observed it fail before correction and pass afterward, and checked rapid activations, restart, return and replay.
+  - After an initial build warning, refreshed Unity and verified compilation. Corrected Windows build `build_5b9a0721a90c` completed with zero errors or warnings. Verified 198/198 manifest files. Both font notices and LonelyEchoes.txt matched their project copies byte for byte.
+  - **Final genuine independent re-review · 2026-12-30.** The owner reported F01 resolved, 41/41 regression tests passed with zero failures and skips, and 13/13 focused runtime checks passed. **PASS, 10/10** across AC1 inventory, AC2 generation and imports, AC3 ownership and music, AC4 player feedback, AC5 environmental synchronization, AC6 events and transitions, AC7 UI and pause, AC8 mixing and listening, AC9 lifecycle and regression, and AC10 Windows, Credits and independent review.
+  - **Limitations.** A footstep cut two moving landings short after about 18 ms. Historical D3D12 information-queue, ComputeBuffer disposal and 65,536-byte GPU shutdown diagnostics remain unresolved. Temporary instrumentation failures were followed by successful guarded checks. The 26 Unity-generated whitespace findings remain. No clipped samples were detected in 5.995 seconds of representative Editor output. That capture cannot establish universal clipping-free playback. Dedicated automated audio regression coverage is limited to F01. The owner's physical checks covered pause and individual confirmations that corrected Windows automation could not establish.
+- **Accepted:** The owner approved all six decisions, the shorter CC BY 4.0 track, all 21 assets, ten Editor checks, ten original Windows checks and six corrected Windows checks. The lecturer permitted use subject to AssetLog documentation, satisfied by ID 40. Task 5 is technically complete and accepted with no mandatory production corrections remaining. Git publication and integration are pending.
+- **Changed (and why):** Replaced raw button confirmation with authoritative action-acceptance notifications so rejected actions stay silent. Preserved immediate scene loads, dedicated pause and resume cues and the accepted gains.
+- **Rejected (and why):** The independent reviewer rejected the original UI confirmation behaviour because repeated activation could produce false feedback during asynchronous loading.
+- **How I verified it:** I personally listened to and accepted the gameplay soundtrack and all 20 procedurally generated sound effects and jingles. I manually imported the audio assets into Unity and configured their import settings.
+
+I verified the audio during gameplay in the Unity Editor and completed all ten listening and gameplay checks in the original Windows standalone build. I confirmed the music continuity, environmental audio synchronization, player feedback, UI sounds, death and restart feedback, completion jingles and overall audio balance.
+
+I obtained permission from the lecturer to use the CC BY 4.0 soundtrack, provided that its provenance is documented in AssetLog.
+
+After the independent review identified incorrect confirmation playback for rejected UI actions, I reviewed the correction report and personally completed all six targeted verification checks in the corrected Windows build. I confirmed that rapid repeated activations did not produce duplicate confirmations, pause and resume behaved correctly, transitions and replay remained functional, and the previously accepted audio mix was preserved.
+
+I reviewed the independent re-review report confirming all ten acceptance criteria passed and all 41 regression tests passed.
+- **Time spent:** The owner reported 32 minutes of active human work. Owner-reported GPT-6.3 execution through the final independent re-review was **85m02s** (5,102 seconds). The original 60 minutes plus two approved 15-minute contingencies authorized **90m00s**, leaving **4m58s** at that cutoff. The total excludes the overnight interruption, this administrative closure prompt and subsequent Git operations.
+  - Initial planning — 3m55s.
+  - Soundtrack licence verification — 58s.
+  - Formal specification and plan — 1m33s.
+  - Step 1 — Preflight — 4m51s.
+  - Step 2 — Soundtrack production — 4m43s.
+  - Soundtrack import verification — 1m16s.
+  - Step 3 — Procedural audio production — 4m01s.
+  - Procedural audio import verification — 1m56s.
+  - Step 4 — Runtime integration — 11m44s.
+  - Step 5 — Mixing and Credits — 6m19s.
+  - Step 6 — Runtime and Windows verification — 17m48s.
+  - Same-session technical review — 6m20s.
+  - Genuine independent review — FAIL — 4m42s.
+  - Step 8 — Corrective implementation — 12m55s.
+  - Independent re-review — PASS — 2m01s.

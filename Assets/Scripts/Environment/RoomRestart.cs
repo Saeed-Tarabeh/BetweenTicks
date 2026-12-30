@@ -20,6 +20,8 @@ public sealed class RoomRestart : MonoBehaviour
     private string destinationPath;
     private bool loading;
 
+    internal event Action RestartStarted;
+    internal event Action MenuActionAccepted;
     public bool IsTransitionPending => loading || pendingRequest != LoadRequest.None;
 
     private void OnEnable()
@@ -69,6 +71,16 @@ public sealed class RoomRestart : MonoBehaviour
         return true;
     }
 
+    internal void RequestPauseRestart()
+    {
+        if (IsTransitionPending)
+            return;
+
+        RequestRestart();
+        if (IsTransitionPending)
+            MenuActionAccepted?.Invoke();
+    }
+
     public void RequestMainMenu()
     {
         if (!isActiveAndEnabled || IsTransitionPending)
@@ -76,6 +88,7 @@ public sealed class RoomRestart : MonoBehaviour
 
         pendingRequest = LoadRequest.MainMenu;
         destinationPath = "Assets/Scenes/MainMenu.unity";
+        MenuActionAccepted?.Invoke();
     }
 
     private void Update()
@@ -99,6 +112,8 @@ public sealed class RoomRestart : MonoBehaviour
         {
             if (LoadRoom(scenePath, restarting) == null)
                 ReportLoadFailure(request, $"Unity could not start a load for '{scenePath}'");
+            else if (restarting)
+                RestartStarted?.Invoke();
         }
         catch (Exception exception) when (exception is ArgumentException or InvalidOperationException or UnityException)
         {

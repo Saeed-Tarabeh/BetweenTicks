@@ -274,6 +274,103 @@ MonoBehaviour:
   rightEdge: 27.5
   forwardOffset: 3.6
   responseSeconds: 0.12
+--- !u!1 &181485519
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 181485522}
+  - component: {fileID: 181485521}
+  - component: {fileID: 181485520}
+  m_Layer: 0
+  m_Name: Scene Audio
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &181485520
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 181485519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e210f1778762f344c9234f227b3a4f60, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RoomAudio
+  pause: {fileID: 1253341196}
+  restart: {fileID: 1038428410}
+  completion: {fileID: 1409124000}
+  death: {fileID: 1542970667}
+  player: {fileID: 1542970661}
+  clock: {fileID: 2086334131}
+  playerGain: 0.65
+  machineryGain: 0.3
+  ambienceGain: 0.15
+  timeGain: 0.55
+  finalRoom: 0
+  footstep: {fileID: 8300000, guid: dd57d375d9429874898215366e428ce2, type: 3}
+  jump: {fileID: 8300000, guid: cabca54277214a64f94f9d9d1ca536de, type: 3}
+  landing: {fileID: 8300000, guid: f4ad457b312db694ebf420c296322fd8, type: 3}
+  stride: 1.45
+  shuttleLoop: {fileID: 8300000, guid: b7f2d474b53cdf44d8edd525d8f73fe8, type: 3}
+  bladeLoop: {fileID: 8300000, guid: 5759ef5111afe6243a64bd924dece578, type: 3}
+  doorLoop: {fileID: 8300000, guid: 370fd171611c1f34c91e4db685f65b14, type: 3}
+  tickingLoop: {fileID: 8300000, guid: 7b7ed8da3b0a2d042b73203a5cafaf06, type: 3}
+  ambienceLoop: {fileID: 8300000, guid: 42116800f5d64aa43aba9c354cbc745e, type: 3}
+  freeze: {fileID: 8300000, guid: 8008ff2a47e705d43bcbff8af4fc294b, type: 3}
+  resume: {fileID: 8300000, guid: 8bf2bb803b87232459ceafe91e502f08, type: 3}
+  shuttles:
+  - {fileID: 1246580206}
+  blades:
+  - {fileID: 1194749613}
+  doors: []
+--- !u!114 &181485521
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 181485519}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbcd1a9e17bff814f8799924191a26fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuAudio
+  uiGain: 0.25
+  navigate: {fileID: 8300000, guid: 51bdb6b9a331d81499ea8f4ee8e3a3db, type: 3}
+  confirm: {fileID: 8300000, guid: 2119acf19f22faf45933a5a564394e01, type: 3}
+  pauseCue: {fileID: 8300000, guid: 7414e44a75585bb4aa2bd35562aee9ef, type: 3}
+  unpauseCue: {fileID: 8300000, guid: 3ab7f3ecf3ad7ae46b4653d83ac56dac, type: 3}
+  menu: {fileID: 0}
+  pause: {fileID: 1253341196}
+  restart: {fileID: 1038428410}
+  buttons:
+  - {fileID: 1253341199}
+  - {fileID: 1253341198}
+  - {fileID: 1253341197}
+  resume: {fileID: 1253341199}
+--- !u!4 &181485522
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 181485519}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &442901916
 GameObject:
   m_ObjectHideFlags: 0
@@ -860,6 +957,39 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1416043dfbd8fcf48b9f661b3ce49ce0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseMenuController
+--- !u!114 &1253341197 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3789497503267637762, guid: 26b6ff586e3b0c7468efabc931a805e5, type: 3}
+  m_PrefabInstance: {fileID: 1253341195}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &1253341198 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1331836737513407405, guid: 26b6ff586e3b0c7468efabc931a805e5, type: 3}
+  m_PrefabInstance: {fileID: 1253341195}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+--- !u!114 &1253341199 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2604601985737538738, guid: 26b6ff586e3b0c7468efabc931a805e5, type: 3}
+  m_PrefabInstance: {fileID: 1253341195}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
 --- !u!1 &1273216950
 GameObject:
   m_ObjectHideFlags: 0
@@ -2180,6 +2310,61 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
+--- !u!1 &2054021422
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2054021424}
+  - component: {fileID: 2054021423}
+  m_Layer: 0
+  m_Name: Run Audio
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2054021423
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2054021422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21c82048f2aa6ea4b945b47e4de0aef6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RunAudio
+  soundtrack: {fileID: 8300000, guid: 181f207e156c6bc4f8f9996330909783, type: 3}
+  musicGain: 0.4
+  eventGain: 0.75
+  jingleGain: 0.65
+  finalFade: 0.5
+  deathCue: {fileID: 8300000, guid: a14eb4c03ca1e9f43b1e686c69e283df, type: 3}
+  restartCue: {fileID: 8300000, guid: 439751309b8817b499f4346585dfebd5, type: 3}
+  roomComplete: {fileID: 8300000, guid: c716b9d1b605032449ee0b698d91006f, type: 3}
+  gameStart: {fileID: 8300000, guid: 3287d5018c9aba2489c4d1c001e44dbc, type: 3}
+  win: {fileID: 8300000, guid: 379c92239c30a5841a669cfa1342bda8, type: 3}
+  lose: {fileID: 8300000, guid: 6cc8c709f4508244db58717ae47540b1, type: 3}
+--- !u!4 &2054021424
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2054021422}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2086334129
 GameObject:
   m_ObjectHideFlags: 0
@@ -2242,3 +2427,5 @@ SceneRoots:
   - {fileID: 1409123999}
   - {fileID: 1253341195}
   - {fileID: 1515921091}
+  - {fileID: 2054021424}
+  - {fileID: 181485522}
