@@ -11,6 +11,9 @@ public sealed class MainMenuController : MonoBehaviour
     [SerializeField] private CreditsController credits;
     internal bool IsLoading => loading;
 
+    internal event Action ActionAccepted;
+    internal void NotifyActionAccepted() => ActionAccepted?.Invoke();
+
     public void StartGame()
     {
         if (loading || credits.BlocksMenu)
@@ -36,6 +39,8 @@ public sealed class MainMenuController : MonoBehaviour
         {
             ReportLoadFailure(exception.Message);
         }
+        if (loading)
+            NotifyActionAccepted();
     }
 
     public void Quit()
@@ -43,6 +48,7 @@ public sealed class MainMenuController : MonoBehaviour
         if (loading || credits.BlocksMenu)
             return;
 
+        NotifyActionAccepted();
 #if UNITY_EDITOR
         UnityEditor.EditorApplication.isPlaying = false;
 #else

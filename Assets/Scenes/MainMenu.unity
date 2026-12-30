@@ -309,8 +309,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 40}
-  m_SizeDelta: {x: 820, y: 40}
+  m_AnchoredPosition: {x: 0, y: -7}
+  m_SizeDelta: {x: 918, y: 34}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &369284321
 MonoBehaviour:
@@ -334,7 +334,7 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 23
+    m_FontSize: 22
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
@@ -354,6 +354,64 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 369284319}
   m_CullTransparentMesh: 1
+--- !u!1 &565894010
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 565894012}
+  - component: {fileID: 565894011}
+  m_Layer: 0
+  m_Name: Scene Audio
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &565894011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 565894010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbcd1a9e17bff814f8799924191a26fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MenuAudio
+  uiGain: 0.25
+  navigate: {fileID: 8300000, guid: 51bdb6b9a331d81499ea8f4ee8e3a3db, type: 3}
+  confirm: {fileID: 8300000, guid: 2119acf19f22faf45933a5a564394e01, type: 3}
+  pauseCue: {fileID: 8300000, guid: 7414e44a75585bb4aa2bd35562aee9ef, type: 3}
+  unpauseCue: {fileID: 8300000, guid: 3ab7f3ecf3ad7ae46b4653d83ac56dac, type: 3}
+  menu: {fileID: 921675972}
+  pause: {fileID: 0}
+  restart: {fileID: 0}
+  buttons:
+  - {fileID: 2075212507}
+  - {fileID: 1097771838}
+  - {fileID: 1825551542}
+  - {fileID: 1889764948}
+  resume: {fileID: 0}
+--- !u!4 &565894012
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 565894010}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &635218386
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -933,6 +991,7 @@ RectTransform:
   - {fileID: 1889764951}
   - {fileID: 2105413577}
   - {fileID: 1820216965}
+  - {fileID: 2026089244}
   - {fileID: 369284320}
   - {fileID: 1819961921}
   - {fileID: 1492725023}
@@ -941,7 +1000,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 910, y: 552}
+  m_SizeDelta: {x: 990, y: 588}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1114198607
 CanvasRenderer:
@@ -1108,8 +1167,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -150}
-  m_SizeDelta: {x: 820, y: 46}
+  m_AnchoredPosition: {x: 0, y: -173}
+  m_SizeDelta: {x: 918, y: 36}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1492725024
 MonoBehaviour:
@@ -1240,8 +1299,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -52}
-  m_SizeDelta: {x: 820, y: 139}
+  m_AnchoredPosition: {x: 0, y: -88}
+  m_SizeDelta: {x: 918, y: 128}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1819961922
 MonoBehaviour:
@@ -1323,8 +1382,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 126}
-  m_SizeDelta: {x: 820, y: 110}
+  m_AnchoredPosition: {x: 0, y: 183}
+  m_SizeDelta: {x: 918, y: 86}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1820216966
 MonoBehaviour:
@@ -1348,7 +1407,7 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 22
+    m_FontSize: 20
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
@@ -1821,7 +1880,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -217}
+  m_AnchoredPosition: {x: 0, y: -232}
   m_SizeDelta: {x: 210, y: 54}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1902690951
@@ -1902,6 +1961,148 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1902690951}
+  m_CullTransparentMesh: 1
+--- !u!1 &1932141527
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1932141529}
+  - component: {fileID: 1932141528}
+  m_Layer: 0
+  m_Name: Run Audio
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1932141528
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1932141527}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21c82048f2aa6ea4b945b47e4de0aef6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::RunAudio
+  soundtrack: {fileID: 8300000, guid: 181f207e156c6bc4f8f9996330909783, type: 3}
+  musicGain: 0.4
+  eventGain: 0.75
+  jingleGain: 0.65
+  finalFade: 0.5
+  deathCue: {fileID: 8300000, guid: a14eb4c03ca1e9f43b1e686c69e283df, type: 3}
+  restartCue: {fileID: 8300000, guid: 439751309b8817b499f4346585dfebd5, type: 3}
+  roomComplete: {fileID: 8300000, guid: c716b9d1b605032449ee0b698d91006f, type: 3}
+  gameStart: {fileID: 8300000, guid: 3287d5018c9aba2489c4d1c001e44dbc, type: 3}
+  win: {fileID: 8300000, guid: 379c92239c30a5841a669cfa1342bda8, type: 3}
+  lose: {fileID: 8300000, guid: 6cc8c709f4508244db58717ae47540b1, type: 3}
+--- !u!4 &1932141529
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1932141527}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2026089243
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2026089244}
+  - component: {fileID: 2026089246}
+  - component: {fileID: 2026089245}
+  m_Layer: 0
+  m_Name: Sound
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2026089244
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2026089243}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1114198606}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 77}
+  m_SizeDelta: {x: 918, y: 114}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2026089245
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2026089243}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FontData:
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 19
+    m_FontStyle: 0
+    m_BestFit: 0
+    m_MinSize: 10
+    m_MaxSize: 40
+    m_Alignment: 4
+    m_AlignByGeometry: 0
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: 'Lonely Echoes by Tsorthan Grove - CC BY 4.0 - https://opengameart.org/content/lonely-echoes
+
+    https://creativecommons.org/licenses/by/4.0/
+
+    Original
+    FLAC converted to OGG/Vorbis for gameplay.
+
+    Original SFX and jingles by BetweenTicks,
+    synthesized in C# with OpenAI Codex under human direction.'
+--- !u!222 &2026089246
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2026089243}
   m_CullTransparentMesh: 1
 --- !u!1 &2075212506
 GameObject:
@@ -2150,8 +2351,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 217}
-  m_SizeDelta: {x: 820, y: 60}
+  m_AnchoredPosition: {x: 0, y: 251}
+  m_SizeDelta: {x: 918, y: 56}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2105413578
 MonoBehaviour:
@@ -2175,7 +2376,7 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 40
+    m_FontSize: 38
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
@@ -2203,3 +2404,5 @@ SceneRoots:
   - {fileID: 818481288}
   - {fileID: 921675973}
   - {fileID: 2079714846}
+  - {fileID: 1932141529}
+  - {fileID: 565894012}

@@ -34,6 +34,7 @@ public sealed class PlayerController : MonoBehaviour
     public float EffectiveHorizontalInput => keyboardMove.ReadValue<Vector2>().x;
     public bool IsGrounded { get; private set; }
     public bool HasHorizontalInput => EffectiveHorizontalInput != 0f;
+    internal event System.Action Jumped;
     internal uint DisableCount { get; private set; }
 
     private void Awake()
@@ -112,6 +113,7 @@ public sealed class PlayerController : MonoBehaviour
             return;
 
         body.linearVelocityY = jumpSpeed;
+        Jumped?.Invoke();
         IsGrounded = false;
         carrier = null;
         carryPending = false;

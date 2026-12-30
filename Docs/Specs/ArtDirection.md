@@ -325,3 +325,138 @@ The ten PNG inventory names identify deterministic runtime C# graphics. Cache Bi
 ### Boundaries
 
 Observe the existing fixed-step order of death, completion, player control and grounding, environmental time, platform and blade motion, then passenger transportation. Preserve independent player physics, active frozen hazard collision and retained machinery progress. No changes to accepted cameras, environment art, geometry, puzzles, gameplay, input bindings, build list, packages or renderer. No new gameplay systems, persistent UI manager, artwork generation, audio, general framework or edits to ArtSource or ArtProduction.
+
+## Phase 5 — Audio
+
+**Status update · 2026-12-30.** The original approval and uncertainty below are historical. The lecturer permitted Lonely Echoes by Tsorthan Grove under CC BY 4.0 subject to AssetLog documentation. [ID 40](../AssetLog.md#phase-5--gameplay-music--step-2) satisfies the condition. The approved 76.8-second exception stands. The owner accepted the original Editor and Windows mix on December 29. F01 exposed a rejected activation playing Confirm. The correction uses acceptance notifications under Decision 5. The owner accepted corrected Windows build `build_5b9a0721a90c` after six checks. Independent re-review passed AC7 and AC10, bringing the final result to **PASS, 10/10**. Task 5 is technically complete and accepted. Git publication and integration are pending. No changes to the approved decisions or criteria.
+
+**Approved on 2026-12-29** by the owner for Feature 24, Task 5, Session 74, including the [eight-step plan](../Plans/ArtDirection.md#task-5--audio), six decisions, initial gains, ten criteria and provisional soundtrack. Lecturer confirmation was pending at approval.
+
+### Goal and production inventory
+
+Complete the HA04 sound for MainMenu, The Awakening, The Crossing, The Trap and The Last Tick. Keep the nostalgic, mysterious, melancholic piano and mechanical direction, player feedback and original procedural jingles. Preserve accepted Phase 1–4 work and visual presentation.
+
+[ArtStyle](../ArtStyle.md) IDs 40–60 require 21 physical outputs, one Pack and 20 Code, with zero external AI audio generations. Log each separately.
+
+| ID | File | Method | Seconds | Trigger |
+|---:|---|---|---|---|
+| 40 | TimeEngine.ogg | Pack | 76.8 | Shared gameplay soundtrack |
+| 41 | Footstep.wav | Code | 0.1–0.5 | Active grounded walking |
+| 42 | Jump.wav | Code | 0.1–0.5 | Successful jump |
+| 43 | Landing.wav | Code | 0.1–0.5 | Genuine landing |
+| 44 | ShuttleLoop.wav | Code | 1–4 | Moving platform travel |
+| 45 | BladeLoop.wav | Code | 1–4 | Blade rotation |
+| 46 | DoorLoop.wav | Code | 1–4 | Door travel |
+| 47 | TickingLoop.wav | Code | 1–4 | Environmental time movement |
+| 48 | AmbienceLoop.wav | Code | 1–4 | Gameplay atmosphere |
+| 49 | Freeze.wav | Code | 0.2–0.8 | Genuine freeze transition |
+| 50 | Resume.wav | Code | 0.2–0.8 | First positive speed after a hold |
+| 51 | Death.wav | Code | 0.2–1 | Environmental death |
+| 52 | Restart.wav | Code | 0.2–1 | Successful retry or replay |
+| 53 | RoomComplete.wav | Code | 0.2–1 | Intermediate completion |
+| 54 | GameStart.wav | Code | 0.2–1 | Accepted Start Game |
+| 55 | Navigate.wav | Code | 0.05–0.3 | Deliberate UI navigation |
+| 56 | Confirm.wav | Code | 0.05–0.3 | Ordinary accepted UI activation |
+| 57 | Pause.wav | Code | 0.05–0.3 | Enter pause |
+| 58 | Unpause.wav | Code | 0.05–0.3 | Resume gameplay |
+| 59 | Win.wav | Code | 1–4 | Final completion |
+| 60 | Lose.wav | Code | 1–4 | Loss following death impact |
+
+### Decision 1 — Reproducible production
+
+Preserve the offline deterministic C# generator, fixed parameters and seeds. Generate IDs 41–60 as mono 48 kHz 16-bit PCM WAVs for independent audition, import and hash comparison. Use original oscillators, noise, envelopes and filtering, controlled peaks, short click-preventing envelopes and seamless loops. Compose original win and lose jingles. No external samples, copied melodies or additional generation services.
+
+### Conditional soundtrack and replacement
+
+The owner selected [Lonely Echoes by Tsorthan Grove](https://opengameart.org/content/lonely-echoes) at 100 BPM. The owner accepts [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) attribution instead of CC0 and the 76.8-second loop instead of the 90–180-second target. HA04 explicitly mentions CC0 packs for acquired music. The owner contacted the lecturer and authorized provisional integration and verification. The approval required withholding any compliance claim while the response was pending. See the dated status above.
+
+Preserve the untouched owner download `lonely_echoes_loop.flac` in `ArtSource/Audio/`. Verified metadata is stereo 48 kHz, 24-bit FLAC, 3,686,400 frames, 7,659,147 bytes. Original SHA-256 is `DE4308060DB1832E3F8D08D0CA73E95D6B772F20E9FC9C2362A0E8A89259D747`. Produce `Assets/Audio/Music/TimeEngine.ogg` via the approved offline method in Step 2, subject to usage terms and successful validation.
+
+Use a replaceable serialized AudioClip with no runtime reliance on title, duration, tempo or creator. If rejected, obtain an eligible owner-selected alternative, preserve and verify its source and licence, produce and import its derivative, replace the clip and reconcile ArtStyle, AssetLog, Credits and distribution notices. Repeat music, continuity, mixing, Windows and affected independent-review checks.
+
+### Decision 2 — Hybrid ownership
+
+One narrowly scoped persistent controller owns music, transitions, restart, death, loss and completion feedback so scene replacement cannot truncate these cues. Scene-local components own player movement, machinery, ticking, ambience, freeze/resume and UI. Keep each scene’s existing AudioListener. Support direct Editor gameplay entry without MainMenu. Prevent duplicate initialization, listeners, sources and subscriptions. Reuse bounded sources, retain no destroyed room references, release local playback and subscriptions at teardown and clean up persistent ownership on Play Mode exit.
+
+### Decision 3 — Music continuity
+
+| Situation | Expected playback |
+|---|---|
+| MainMenu and Credits | No music |
+| Accepted Start Game | Begin at the start and loop continuously |
+| Freeze, grace, acceleration, progression, death or ordinary restart | Continue unchanged without restarting |
+| Pause | Suspend at current position |
+| Resume or restart from pause | Continue from retained position |
+| Final completion | Fade out for Win independently of environmental time, initially over 0.5 seconds subject to listening acceptance |
+| Replay after final completion | Restart from the beginning |
+| Return to MainMenu | Stop and reset music and terminate lingering gameplay jingles |
+
+Never delay gameplay, restart or scene loading for audio.
+
+### Decision 4 — Player and environmental synchronization
+
+Observe PlayerController grounding, effective input and actual movement. Exclude passive carry, stationary obstruction and airborne footsteps. Play Jump once on successful application, using a minimal success notification if needed. Play Landing once after genuine airborne movement. Suppress spawn, disable, death, completion and teardown artifacts. Player sounds and music remain unaffected by environmental freeze.
+
+EnvironmentalTimeController remains the sole timing authority. Retain 0.06 s idle grace and 0.50 s smoothstep acceleration. For moving machinery and ticking use current SpeedMultiplier m, volume = configured base gain × m and pitch = 0.65 + 0.35 × m.
+
+| State | Expected output |
+|---|---|
+| Frozen or GracePeriod | Zero affected gain, retaining loop progress where practical |
+| Accelerating | Scale gain and pitch with m |
+| FullSpeed | Configured gain and normal pitch |
+
+Require actual platform travel, blade rotation or door vertical movement. Dwell and obstruction silence the door independently of other machinery. Faint suspended ambience may remain. Play one restrained Freeze on genuine positive-to-zero movement and one mechanical Resume on the first positive speed after a hold. Suppress false cues on initialization, pause, death, completion and teardown.
+
+Observe completed gameplay calculations. Preserve fixed order −200 death → −150 completion → −100 player control and grounding → 0 environmental time → +100 machinery → +200 passenger transport. Preserve retained motion progress, passive carry, independent player physics and active frozen hazard collision. Do not use global time scaling for environmental freeze.
+
+### Decision 5 — Priorities, UI and pause
+
+Reuse Died, Completed and accepted transition paths with minimal notifications. Immediate Death precedes Lose. A repeated death replaces the previous loss jingle. Give automatic retries a subtle Restart. Manual restart produces no false Death or Lose. Play Room Complete once in rooms 1–3, Win once with the final fade and Game Start once per accepted start. Preserve immediate asynchronous loading. Separate bounded channels protect critical feedback from accumulating routine sounds.
+
+Keep Phase 4 uGUI and Input System behavior. Play quiet Navigate ticks for deliberate selection changes and distinct Confirm clicks for ordinary accepted buttons. Suppress initial selection, automatic focus restoration and redundant confirmation with dedicated Pause or Unpause. Escape and Resume restore playback. Pause scene-local gameplay audio with position retained while UI sounds remain available. Avoid teardown Unpause. Preserve menu, Credits, pause, completion, replay and navigation behavior.
+
+### Decision 6 — Mixing
+
+Use private serialized category gains, bounded concurrency and source-level control. Reserve generation headroom and test combined output under maximum expected overlap. Document owner listening acceptance of final tuning.
+
+| Category | Initial gain |
+|---|---:|
+| Gameplay music | 0.40 |
+| Player movement | 0.65 |
+| Environmental machinery | 0.30 |
+| Atmospheric ambience | 0.15 |
+| Freeze/resume | 0.55 |
+| Gameplay events | 0.75 |
+| UI interaction | 0.25 |
+| Win/lose jingles | 0.65 |
+
+### Imports, provenance and Credits
+
+The owner copies accepted files and manually configures Music under `Assets/Audio/Music/` as Streaming · Vorbis and SFX under `Assets/Audio/SFX/` as mono · Decompress On Load · PCM. The agent verifies and reports differences without changing settings.
+
+Record source or generator, tool and plan, parameters, processing, hashes, date, licence, credit and acceptance status per entry. Mirror the following credit in [AssetLog](../AssetLog.md), MainMenu Credits and `Assets/StreamingAssets/Licenses/LonelyEchoes.txt`. Include applicable supplied notices and update the conversion disclosure for any actual additional changes. Preserve artwork disclosures and font credits. Keep academic status in project documentation.
+
+> Lonely Echoes by Tsorthan Grove - CC BY 4.0 - https://opengameart.org/content/lonely-echoes
+>
+> https://creativecommons.org/licenses/by/4.0/
+>
+> Original FLAC converted to OGG/Vorbis for gameplay.
+
+### Acceptance criteria
+
+1. **AC1 · Inventory and provenance.** Exactly 21 audio entries, 20 WAVs and one OGG. Every entry reconciled with AssetLog. Original and derivative evidence retained.
+2. **AC2 · Generation and imports.** All 20 WAVs reproduce from recorded parameters, meet duration and format requirements and pass import checks. Music uses Streaming/Vorbis.
+3. **AC3 · Ownership and music.** Exactly one active persistent audio controller and one active listener. Music follows every state in Decision 3 without unintended restart or duplicate playback.
+4. **AC4 · Player feedback.** Footstep, Jump and Landing each trigger correctly. No passive-carry footsteps, rejected-jump sounds or spawn landings.
+5. **AC5 · Environmental synchronization.** Zero affected gain during Frozen and GracePeriod. Active-loop gain and pitch match the formulas within 0.001. Stationary or obstructed mechanisms remain silent.
+6. **AC6 · Events and transitions.** Death, Lose, Restart, Room Complete, Game Start and Win remain distinct. Repeated losses replace previous playback. No audio-induced load delay.
+7. **AC7 · UI and pause.** Navigation, confirmation, pause and unpause work without duplicate cues. Gameplay playback suspends and resumes correctly. Existing controls and focus behavior remain intact.
+8. **AC8 · Mixing and listening.** Initial gains verified. No detected clipping in representative captured stress playback. Owner accepts clarity, balance, loop seams and emotional fit in Editor and Windows.
+9. **AC9 · Lifecycle and regression.** Repeated reload and menu cycles produce no duplicate listeners, persistent controllers, growing source counts or stale subscriptions. Existing Edit Mode suite passes. Full route remains playable.
+10. **AC10 · Windows, Credits and review.** Windows build succeeds. Music and SFX play correctly. Notices are packaged and readable. Credits match provenance. Genuine independent review passes all technical criteria.
+
+Instrumented checks cover formats, durations, hashes, imports, playback state, trigger counts, multiplier calculations, resource counts, peaks and continuity. Owner listening establishes musical suitability, audible seams, mechanical character, clarity, perceived balance and jingle emotion. Both are required. Academic compliance remains separate.
+
+### Out of scope
+
+No new gameplay systems, puzzles, collision or physics changes, timing changes, visual redesign, additional tracks, menu music, extra inventory, settings UI, AudioMixer, adaptive soundtrack, advanced middleware, third-party packages, software installation, unrelated refactoring or configuration changes. Preserve existing artwork, fonts, build list and renderer. Keep SampleScene and MechanicsTest excluded.

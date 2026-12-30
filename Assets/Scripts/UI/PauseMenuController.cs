@@ -107,7 +107,7 @@ public sealed class PauseMenuController : MonoBehaviour
     public void RestartRoom()
     {
         if (paused && !roomRestart.IsTransitionPending)
-            roomRestart.RequestRestart();
+            roomRestart.RequestPauseRestart();
     }
 
     public void ReturnToMainMenu()

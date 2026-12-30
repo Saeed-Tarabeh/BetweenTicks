@@ -247,3 +247,89 @@ The 60 active minutes have cumulative targets of 7, 16, 25, 32, 38, 48, 57 and 6
 **Owner clarifications approved on 2026-12-28.** Report timebox overruns, preserve mandatory verification and mark incomplete checks as incomplete. The owner personally commits and manually merges. Codex may push the owner-approved commit to the task branch and create the PR only when separately authorized for those actions.
 
 After independent PASS and owner verification, use $devlog to record significant AI contributions, decisions, corrections, measured time and limitations. The owner supplies “How I verified it” for imports, scenes and play. Present the complete diff and DevLog for explicit approval before the owner's commit. Prepare one PR using .github/pull_request_template.md from the actual diff, eight criteria, evidence, independent verdict, limitations and AI disclosure. Only the owner reviews and manually merges. No direct push to main, automatic merge or inferred authorization. Phase 5 remains separate.
+
+## Task 5 — Audio
+
+**Step 8 update · 2026-12-30.** Retain the original plan and approval below as history. The original 60-minute allocation and two approved 15-minute contingencies total **90m00s**. Owner-reported AI execution through final independent re-review was 85m02s, leaving 4m58s at that cutoff. Administrative closure and subsequent Git operations are excluded. The pre-correction cumulative total was 70m06s. The 6m20s same-session technical check was separate from the 4m42s independent FAIL (8/10, F01 under AC7 and consequent AC10 gap).
+
+Conversion and provenance checks are complete. The lecturer's documentation condition is satisfied by [AssetLog ID 40](../AssetLog.md#phase-5--gameplay-music--step-2). The owner accepted all 21 assets, performed the manual imports and passed ten Editor and ten original Windows checks on December 29. Step 8 reproduced rejected Start Game confirmation across consecutive frames and replaced raw click confirmation with controller acceptance notifications. The owner passed all six corrected Windows checks on `build_5b9a0721a90c`. The 2m01s independent re-review on 2026-12-30 confirmed F01 resolved, 41/41 regression tests passed with no failures or skips, 13/13 focused runtime checks passed and **PASS for all ten criteria**. Task 5 is technically complete and accepted. No mandatory production corrections remain. Git publication and integration are pending.
+
+- **Specification** — [Feature 24, Phase 5](../Specs/ArtDirection.md#phase-5--audio)
+- **Milestone** — HA04 · Generative Assets · Phase 5 · Session 74
+- **Approval** — Approved on 2026-12-29 by the owner for both documents, six decisions, eight initial gains, IDs 40–60, ten criteria, eight steps and the local conversion method subject to usage terms and validation. The owner approved provisional Lonely Echoes integration under CC BY 4.0 and the shorter 76.8-second loop. Lecturer confirmation was pending at approval.
+- **Outcome** — One playable task, dedicated branch `ha04/phase-5-audio` and one PR. Preserve prior approvals, playable route and earlier verification history.
+- **Dependencies** — PR #19 merged at `e7efa9f0cc2bd732a4f272ac8d3a7ad537f9f52b` including `5ef056debf8eae236687b82fc7eab049702fd62e`, Session 73 independent PASS and owner acceptance, synchronized clean base, Unity 6000.3.28f1, Pipeline 1.0.1, owner-provided soundtrack and availability for manual imports and listening.
+
+### Expected scope
+
+| Paths | Work |
+|---|---|
+| Docs/Specs/ArtDirection.md and Docs/Plans/ArtDirection.md | Append approved Phase 5 and Task 5 in Step 1 |
+| Docs/ArtStyle.md, Docs/AssetLog.md and Docs/DevLog.md | Reconcile physical mappings, source and deviations during production, 21 records and attribution, Session 74 and subsequent session closure |
+| ArtSource/Audio/ | Owner preserves untouched FLAC |
+| ArtProduction/Audio/ | Offline conversion recipe, deterministic C# generator and accepted production outputs |
+| Assets/Audio/Music/ and Assets/Audio/SFX/ | One OGG, 20 WAVs and Unity metadata |
+| Assets/Scripts/Audio/ | Focused persistent and scene-local playback components |
+| Assets/Scripts/Player/PlayerController.cs and Assets/Scripts/Environment/RoomRestart.cs | Minimal successful-jump and accepted-transition notifications only if needed |
+| Assets/Scripts/UI/ and Assets/Scenes/ | Minimal UI integration, Credits and audio wiring in the five production scenes |
+| Assets/StreamingAssets/Licenses/LonelyEchoes.txt | Distributed music notice |
+| Assets/Tests/EditMode/ | Targeted deterministic tests where appropriate |
+
+Use the verified PowerShell C# hook path. Check Unity status, help and supported commands before driving the Editor. Recompile and inspect the Console after each implementation increment. Use supported Unity Editor or Pipeline operations for scene wiring and saves. No direct Unity YAML edits. The owner handles copying and Inspector settings. Report discrepancies without changing those settings.
+
+### Numbered implementation and owner checkpoints
+
+1. **Approval and implementation preflight · 7 min · AC1, AC9.** Obtain approval of both documents and record all decisions, provisional status and approval date. Reconfirm remote main, PR #19 ancestry and clean status. Refresh cached Git information without rewriting ProjectSettings.asset. Verify identical content and investigate separately if the discrepancy persists. Synchronize main, create the authorized task branch and preserve both approved documents. Check workspace, stopped Play Mode, compilation and Console baseline. Expect only the approved documentation diff.
+2. **Soundtrack preservation and licensing · 8 min · after 1 · AC1–AC3, AC10.** Owner copies the original FLAC to ArtSource/Audio/. Verify SHA-256 against the specification, listing, licence, attribution and provisional academic status. Check converter use terms before encoding. Preserve the recipe below, produce TimeEngine.ogg outside Unity, validate decoded format, duration, signal integrity and loop seam. Record evidence. Owner auditions the loop, copies the accepted derivative and sets Streaming/Vorbis. Independently inspect settings. Expect one traceable imported soundtrack and no runtime dependency.
+3. **Procedural WAV production · 10 min · after 2 · AC1, AC2, AC8.** Implement the deterministic offline C# generator for all 20 IDs. Check sample format, duration, non-silence, peak amplitude and loop boundaries. Regenerate and compare hashes. Record parameters and provenance per output. Owner auditions representative sounds and both jingles, copies the accepted files and sets mono, Decompress On Load and PCM. Verify all 20 imports. Expect exactly 20 reproducible WAVs.
+4. **Audio integration · 12 min · after 3 · AC3–AC7.** Implement the six increments below. Keep every increment compilable and the route playable. Inspect Game View captures after scene setup. Expect all 21 triggers connected without gameplay or presentation regression.
+5. **Mixing, Credits and owner acceptance · 8 min · after 4 · AC1, AC7, AC8, AC10.** Apply all eight initial gains from Decision 6. Stress overlapping machinery, footsteps, time changes and critical events. Check combined output for clipping. Reconcile 21 AssetLog entries, the music notice and MainMenu Credits while preserving artwork and font disclosures. Inspect legibility, focus and navigation at representative 4:3, 16:9 and ultrawide resolutions. Record requested tuning and owner acceptance against the listening checks below.
+6. **Runtime and Windows verification · 7 min · after 5 · AC1–AC10.** Execute the checks below, record actual evidence and distinguish normal traversal from controlled probes. Obtain owner Editor and standalone listening acceptance and personal verification notes.
+7. **Genuine independent review · 6 min · after 6 · AC1–AC10.** Use $review-task in a fresh independent session against the exact snapshot. Inspect ancestry, complete diff, all inventory, reproducibility, conversion, hashes, licence, credits and provisional academic status. Independently check compilation, regressions, ownership, cleanup, synchronization, mechanism motion, player, gameplay and UI triggers, Windows evidence, owner listening and preservation of prior work. Record each criterion and overall verdict. Require evidence for all ten technical criteria. A technical PASS cannot establish lecturer approval.
+8. **Corrections and closure · 2 min · after 7 · AC1–AC10.** Return failures to $implement-task, repeat affected checks and genuine independent review. Resolve blocked checks and require PASS before closure. Reconcile final inventory, hashes, credits and evidence. Use $devlog for Session 74 and subsequent sessions. Record significant AI contributions, owner decisions, corrections, measured time and limitations. The owner writes “How I verified it” for imports, scenes and play. Present the complete diff and DevLog for owner review. The owner controls commit approval and manual merge. Prepare one PR separately after commit using the repository template and actual evidence. No inferred commit, push or merge permission.
+
+### Step 2 · Approved local conversion
+
+Use existing Python 3.13 with standard-library ctypes and local libsndfile 1.2.2 at `C:\Program Files\Epic Games\UE_5.8\Engine\Binaries\ThirdParty\libsndfile\Win64\libsndfile-1.dll`. Library SHA-256 is `3B84C05DAD55EF53DF93D871AF64E12BF26E5A9EF6C38E77359B17AD885BA833`. The read-only probe opened the FLAC and confirmed format support. At planning time, successful encoding and bundled-library usage terms were unverified. Step 2 recorded both checks in AssetLog.
+
+Preserve a small offline script in ArtProduction/Audio/. Decode the original and encode OGG/Vorbis at initial quality 0.70, retaining 48 kHz stereo and the full source duration without normalization, trimming, fades or resampling. Record tool version, library hash, parameters and accepted derivative SHA-256. Check decoded duration, channels, signal, boundary and listening quality. OGG container metadata can vary between encodes, so reproduce the recipe and verify decoded output separately. Keep the library outside Unity and the repository. Do not redistribute it or install dependencies without approval.
+
+### Step 4 · Integration increments
+
+| Increment | Expected result |
+|---|---|
+| 4.1 | Persistent music and transition ownership survives scene changes without duplicates or leaked references |
+| 4.2 | Music follows Decision 3, including pause, retry, ending, replay and menu return |
+| 4.3 | Player notifications and playback distinguish accepted jumps, actual footsteps and landings |
+| 4.4 | Machinery, ticking, ambience and time cues follow Decision 4, including local stops |
+| 4.5 | Death, loss, retry, progression and ending follow priorities without delaying loads |
+| 4.6 | UI navigation, confirmation and pause feedback respect focus, input and teardown |
+
+### Steps 5–6 · Acceptance and verification
+
+Apply [AC1–AC10](../Specs/ArtDirection.md#phase-5--audio) individually. Save actual results, unexpected diagnostics and incomplete checks.
+
+| Criteria | Setup and expected evidence |
+|---|---|
+| AC1, AC2 | Reconcile 21 files with provenance, source and derivative hashes, reproducible WAVs, durations, formats and Inspector settings. |
+| AC3, AC6 | Trace source counts, cue counts and playback position through freeze, progression, death, ordinary retries, pause, final completion, replay and menu return. Confirm loss replacement and unchanged loading timing. |
+| AC4, AC5 | Compare active walking with passive carry, blocked movement, accepted and rejected jumps, spawn and landing. Sample multiplier, gain and pitch across zero, grace, ramp, interrupted ramp and full speed. Require zero affected gain at zero and active values within 0.001. Check actual shuttle, blade and door velocity, dwell and obstruction. |
+| AC7, AC8 | Exercise keyboard and pointer selection, Credits/Back, Pause, Escape and Resume. Confirm no duplicate feedback or automatic selection ticks. Verify eight gains, captured stress peaks and continuity. Record subjective acceptance separately. |
+| AC9 | Verify current compilation and no new unexplained errors or warnings. Run all 40 existing Edit Mode tests and require 40 passes. Where appropriate use $write-feature-tests for focused deterministic synthesis, gain or transition tests without unrelated restructuring. Report additional counts separately. |
+| AC9, AC10 | Complete normal traversal, lifecycle stress and Windows checks below. Compare packaged credits to the log and require genuine independent PASS. |
+
+**Normal route.** MainMenu → Credits → Back → Start Game → The Awakening → The Crossing → The Trap → The Last Tick → Game Complete → Replay → MainMenu. Include successful jumps, landings, grounded movement, passive carry, frozen blade death, pit death, automatic retry, R restart, pause, resume, pause-menu restart, door movement, dwell, obstruction and intermediate progression. Record controlled runtime probes separately.
+
+**Lifecycle.** Run ten room reloads, five gameplay-to-menu cycles, repeated pause/resume, repeated deaths before loss finishes, direct room startup and Play Mode exit/re-entry. Compare equivalent settled scenes. Expect stable source counts, one persistent controller, one listener, no stale subscriptions and clean teardown.
+
+**Windows.** Build a dedicated Phase 5 Windows player with zero build errors. Record build identifier, executable SHA-256, logs and owner results. Verify the five-scene route, music decoding and looping, freeze/resume, pause and restart continuity, death and completion, UI, Credits, packaged notices, repeated transitions and shutdown diagnostics. Track the existing D3D12 shutdown warning separately.
+
+**Owner listening in Editor and Windows.** Confirm piano clarity without masking, distinct freeze and restrained resume, clear player feedback during freeze, mechanical loops without intrusive repetition, door silence during dwell and obstruction, distinct Death/Restart/Lose, appropriate win and lose jingles, subtle menu and pause cues and no objectionable soundtrack or environmental seams. Instrumented verification cannot replace listening acceptance.
+
+### Timebox, risks and fallback
+
+Retain **60 active minutes** with cumulative targets of 7, 15, 25, 37, 45, 52, 58 and 60 minutes. Session 74 measured AI execution before the Step 1 request was 6m 26s. Account for actual planning and implementation time without inventing durations. Report overruns. Protect inventory, licensing, provenance, tests, listening, Windows evidence and independent review. Cut optional polish first.
+
+**At approval, no additional contingency was authorized.** The Step 8 update above records subsequent authorizations. Potential extra time is 5 minutes for conversion and procedural corrections, 8 for cross-scene playback, 5 for mixing and owner adjustments, 7 for runtime and Windows verification and 5 for review and corrections, totaling 30 minutes. Obtain separate approval before using additional time.
+
+The original risk list covered pending lecturer confirmation and the specification’s replacement procedure, converter permission and validation, cached Git status, immediate reload truncation, duplicate ownership, clipping, loop seams, subjective quality, prior D3D12 diagnostics and schedule pressure. Preserve technical and academic status separately.
